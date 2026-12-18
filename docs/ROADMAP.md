@@ -3,15 +3,17 @@
 ## Phase 1 — Foundation
 - [x] Create initial public landing-page concept
 - [x] Add Next.js + TypeScript starter structure
+- [x] Draft initial database schema and Row Level Security policies
 - [ ] Install dependencies and run the first local build
 - [ ] Review the landing page with the team
 - [ ] Configure hosting
+- [ ] Apply and test the database migration in Supabase
 
 ## Phase 2 — Accounts and profiles
-- [ ] Choose and configure Supabase project
-- [ ] Define privacy and data-retention requirements
-- [ ] Add sign-up, sign-in, sign-out, and profile flows
-- [ ] Add role-based access where needed
+- [ ] Configure Supabase environment variables securely
+- [ ] Test sign-up, email confirmation, sign-in, and sign-out
+- [ ] Review profile fields and privacy requirements
+- [ ] Define and safely assign moderator/admin roles
 
 ## Phase 3 — Learning and community
 - [ ] Create reviewed educational content

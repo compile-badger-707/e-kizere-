@@ -27,7 +27,10 @@ export default function HomePage() {
             <a href="#about">Ibitwerekeye</a>
             <a href="#help">Ubufasha</a>
           </nav>
-          <span className="rounded-full bg-kizere-mint px-3 py-2 text-xs font-bold text-kizere-forest">RW · EN · FR</span>
+          <div className="flex items-center gap-2">
+            <a href="/login" className="rounded-xl border border-kizere-forest px-3 py-2 text-sm font-bold text-kizere-forest">Injira</a>
+            <a href="/signup" className="rounded-xl bg-kizere-forest px-3 py-2 text-sm font-bold text-white">Iyandikishe</a>
+          </div>
         </div>
       </header>
 

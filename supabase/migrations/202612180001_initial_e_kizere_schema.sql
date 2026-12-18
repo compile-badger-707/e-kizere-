@@ -170,3 +170,8 @@ create policy "counselling_cancel_own_submitted" on public.counselling_requests 
   with check (auth.uid() = requester_id and status = 'cancelled');
 
 -- updated_at is maintained by the application for now.
+
+
+-- Prevent members from changing privileged fields such as role.
+revoke update on public.profiles from authenticated;
+grant update (display_name, preferred_language) on public.profiles to authenticated;

@@ -245,6 +245,51 @@ export default function HerPage() {
       </section>
 
       <section className="bg-white px-5 py-14">
+        <div className="mx-auto max-w-5xl">
+          <p className="font-bold uppercase tracking-widest text-kizere-green">Aho wabonera ubufasha</p>
+          <h2 className="mt-3 text-3xl font-extrabold text-kizere-forest">Ibigo na serivisi zifasha mu Rwanda</h2>
+          <p className="mt-4 max-w-3xl leading-7 text-gray-600">Aya ni amakuru y'ibanze twakuye ku mbuga z'inzego za Leta n'ibigo ubwabyo. Hamagara cyangwa ubanze ugenzure serivisi n'igihe ikorera mbere yo kujyayo. E-Kizere ntihagarariye ibi bigo kandi ntigenzura uko buri dosiye yihariye ikurikiranwa.</p>
+
+          <div className="mt-7 grid gap-4 md:grid-cols-2">
+            <article className="rounded-2xl border border-kizere-mint bg-kizere-cream p-6">
+              <span className="text-2xl" aria-hidden="true">🏥</span>
+              <h3 className="mt-3 text-xl font-extrabold text-kizere-forest">Isange One Stop Centre</h3>
+              <p className="mt-2 text-sm font-bold text-kizere-green">Ubuvuzi · Ubufasha bwo mu mutwe · Ubutabera · Kurindwa</p>
+              <p className="mt-3 leading-7 text-gray-700">Ibigo bya Isange biri ku bitaro by'uturere mu Rwanda kandi bitanga ubufasha buhuriweho ku bahuye n'ihohoterwa rishingiye ku gitsina cyangwa ihohoterwa rikorerwa abana.</p>
+              <p className="mt-4 text-sm font-bold text-kizere-forest">3029 — Isange One Stop Centre</p>
+              <p className="mt-1 text-sm text-gray-700">3512 — Kumenyesha ihohoterwa rikorerwa mu rugo cyangwa irishingiye ku gitsina</p>
+              <p className="mt-1 text-sm text-gray-700">116 — Kumenyesha ihohoterwa rikorerwa abana</p>
+              <a href="https://www.rib.gov.rw/contact-us" target="_blank" rel="noreferrer" className="mt-4 inline-block text-sm font-bold text-kizere-green underline">Reba amakuru kuri RIB</a>
+            </article>
+
+            <article className="rounded-2xl border border-kizere-mint bg-kizere-cream p-6">
+              <span className="text-2xl" aria-hidden="true">⚖️</span>
+              <h3 className="mt-3 text-xl font-extrabold text-kizere-forest">Haguruka</h3>
+              <p className="mt-2 text-sm font-bold text-kizere-green">Ubufasha mu mategeko · Ubujyanama bwo mu mutwe</p>
+              <p className="mt-3 leading-7 text-gray-700">Haguruka ivuga ko itanga ubufasha mu mategeko ku buntu ku bagore n'abakobwa, harimo inama, kubahagararira, kubohereza ku zindi serivisi n'ubufasha bwo mu mitekerereze.</p>
+              <p className="mt-4 text-sm font-bold text-kizere-forest">+250 788 300 834</p>
+              <p className="mt-1 text-sm text-gray-700">Remera, KG 182 St 19, Kigali</p>
+              <a href="https://haguruka.org.rw/legal-aid/" target="_blank" rel="noreferrer" className="mt-4 inline-block text-sm font-bold text-kizere-green underline">Soma serivisi za Haguruka</a>
+            </article>
+
+            <article className="rounded-2xl border border-kizere-mint bg-kizere-cream p-6 md:col-span-2">
+              <span className="text-2xl" aria-hidden="true">🏛️</span>
+              <h3 className="mt-3 text-xl font-extrabold text-kizere-forest">Minisiteri y'Uburinganire n'Iterambere ry'Umuryango (MIGEPROF)</h3>
+              <p className="mt-2 text-sm font-bold text-kizere-green">Amakuru n'ubufasha ku muryango, abagore, abakobwa n'uburenganzira bw'abana</p>
+              <p className="mt-3 leading-7 text-gray-700">MIGEPROF ihuza ibikorwa byo gukumira no kurwanya ihohoterwa rikorerwa abagore, abakobwa n'abana. Urubuga rwayo rutangaza umurongo utishyurwa wo kuyibazaho.</p>
+              <p className="mt-4 text-sm font-bold text-kizere-forest">9059 — Umurongo wa MIGEPROF</p>
+              <a href="https://www.migeprof.gov.rw/family-promotion-and-child-right-protection" target="_blank" rel="noreferrer" className="mt-4 inline-block text-sm font-bold text-kizere-green underline">Reba amakuru ya MIGEPROF</a>
+            </article>
+          </div>
+
+          <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm leading-6 text-amber-950">
+            <strong>Icyitonderwa cy'umutekano:</strong> Niba uri mu kaga ako kanya, ntutegereze igisubizo cya E-Kizere. Hamagara serivisi iboneye cyangwa wegere ahantu hatekanye n'umuntu wizeye niba bishoboka. Niba telefoni yawe igenzurwa, tekereza niba kuyihamagara cyangwa gusura urubuga bishobora kukongera ibyago.
+          </div>
+          <p className="mt-4 text-xs leading-5 text-gray-500">Amakuru y'iyi directory yagenzuwe ku mbuga zemewe za RIB, MIGEPROF na Haguruka ku wa 19 Ukuboza 2026. Nimero, aho serivisi zitangirwa n'uko zikora bishobora guhinduka; byemeze mbere yo kuyikoresha. Urutonde ntirurasobanura ko E-Kizere ifitanye amasezerano n'ibi bigo.</p>
+        </div>
+      </section>
+
+      <section className="bg-white px-5 py-14">
         <div className="mx-auto max-w-5xl rounded-3xl border border-kizere-mint bg-kizere-cream p-7 md:p-10">
           <h2 className="text-2xl font-extrabold text-kizere-forest">Umutekano wawe ni ingenzi</h2>
           <ul className="mt-5 list-disc space-y-3 pl-5 leading-7 text-gray-700">

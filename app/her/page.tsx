@@ -96,6 +96,7 @@ export default function HerPage() {
   const [category, setCategory] = useState<Category>("Byose");
   const [query, setQuery] = useState("");
   const [openId, setOpenId] = useState<string | null>(null);
+  const [showSupportPlan, setShowSupportPlan] = useState(false);
 
   const filteredResources = useMemo(() => {
     const normalizedQuery = query.trim().toLocaleLowerCase();
@@ -200,6 +201,46 @@ export default function HerPage() {
               <button type="button" onClick={() => { setQuery(""); setCategory("Byose"); }} className="mt-4 rounded-xl bg-kizere-forest px-4 py-2 text-sm font-bold text-white">Siba ibyo washakishije</button>
             </div>
           )}
+        </div>
+      </section>
+
+      <section className="bg-kizere-cream px-5 py-14">
+        <div className="mx-auto max-w-5xl">
+          <div className="max-w-2xl">
+            <p className="font-bold uppercase tracking-widest text-kizere-green">Ubufasha n'ubwitonzi</p>
+            <h2 className="mt-3 text-3xl font-extrabold text-kizere-forest">Ukeneye kuvugana n'umuntu wagufasha?</h2>
+            <p className="mt-4 leading-7 text-gray-600">Ntugomba gusobanura ibyakubayeho byose icyarimwe. Ushobora gutangira n'intambwe nto, wihitiyemo umuntu wizeye n'igihe cyakubera gitekanye.</p>
+          </div>
+
+          <div className="mt-7 rounded-3xl border border-kizere-mint bg-white p-6 shadow-sm md:p-8">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800">Serivisi yo gusaba ubufasha mu ibanga: ntiratangira</span>
+              <span className="text-2xl" aria-hidden="true">🤍</span>
+            </div>
+            <h3 className="mt-4 text-xl font-extrabold text-kizere-forest">Uburyo bwizewe bwo gutangira</h3>
+            <p className="mt-2 leading-7 text-gray-600">Kuri ubu, iyi website ntirakira cyangwa ngo ibike ubutumwa bw'abasaba ubufasha. Ntushyire hano amazina, nimero ya telefoni, aho uherereye cyangwa ibisobanuro by'ikibazo cyawe. Turabanza gutegura uburyo burinda amakuru yawe mbere yo gufungura iyi serivisi.</p>
+            <button
+              type="button"
+              onClick={() => setShowSupportPlan(!showSupportPlan)}
+              aria-expanded={showSupportPlan}
+              aria-controls="her-support-plan"
+              className="mt-5 rounded-xl bg-kizere-forest px-5 py-3 text-sm font-bold text-white transition hover:opacity-90"
+            >
+              {showSupportPlan ? "Hisha intambwe" : "Reba intambwe zagufasha"}
+            </button>
+
+            {showSupportPlan && (
+              <div id="her-support-plan" className="mt-5 rounded-2xl bg-kizere-cream p-5">
+                <ol className="list-decimal space-y-3 pl-5 leading-7 text-gray-700">
+                  <li><strong>Tekereza ku mutekano:</strong> hitamo igihe n'igikoresho bidashyira ubuzima bwawe mu kaga. Niba igikoresho cyawe gikurikiranwa, ntugikoreshe gushaka ubufasha igihe byakongera ibyago.</li>
+                  <li><strong>Hitamo uwo wizeye:</strong> umuntu wumva ko yakumva, akakubaha kandi atazashyira umutekano wawe mu kaga.</li>
+                  <li><strong>Vuga icyo ukeneye:</strong> ushobora kumubwira ko ukeneye kumvwa, kuguherekeza cyangwa kugufasha kugera kuri serivisi iboneye. Ntugomba kuvuga ibirenze ibyo witeguye.</li>
+                  <li><strong>Genzura serivisi:</strong> mbere yo gusangiza ikigo amakuru yawe, banza umenye niba cyemewe, uko kirinda amakuru n'uko wakivugisha mu mutekano.</li>
+                </ol>
+                <p className="mt-4 text-sm leading-6 text-gray-600">Niba uri mu kaga ako kanya, shaka ahantu hatekanye niba bishoboka kandi wegere inzego z'ubutabazi cyangwa umuntu wizeye. Ntutegereze ko E-Kizere itanga ubutabazi bwihutirwa.</p>
+              </div>
+            )}
+          </div>
         </div>
       </section>
 

@@ -1,105 +1,223 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
-const steps = [
+type Professional = {
+  id: string;
+  name: string;
+  field: string;
+  location: string;
+  mode: string;
+  languages: string;
+  description: string;
+};
+
+const demoProfessionals: Professional[] = [
   {
-    title: "Menya icyo ukeneye",
-    text: "Tekereza ku kibazo ushaka kuganiraho n'ubufasha wifuza. Ntugomba kubanza kugira ibisubizo byose cyangwa gusangiza umuntu buri kintu."
+    id: "demo-1",
+    name: "Umujyanama w'igerageza 01",
+    field: "Ubujyanama bwo mu mitekerereze",
+    location: "Kigali",
+    mode: "Kuri internet cyangwa imbonankubone",
+    languages: "Ikinyarwanda · English",
+    description: "Umwirondoro w'igerageza werekana aho hazajya hagaragara ubumenyi, aho inzobere ikorera n'uburyo itangamo serivisi."
   },
   {
-    title: "Shaka inzobere yemewe",
-    text: "Baza ikigo cy'ubuzima, umuryango wizewe cyangwa urwego rubifitiye ububasha kukuyobora ku muntu ufite ubumenyi n'impushya zikenewe mu mwuga we."
+    id: "demo-2",
+    name: "Umujyanama w'igerageza 02",
+    field: "Ubufasha mu muryango",
+    location: "Northern Province",
+    mode: "Kuri internet",
+    languages: "Ikinyarwanda · Français",
+    description: "Uyu ni umwirondoro w'igerageza gusa. Ibisobanuro by'impamyabumenyi n'ibyemezo bizashyirwamo nyuma yo kugenzurwa."
   },
   {
-    title: "Baza ibijyanye n'ibanga",
-    text: "Mbere yo gutangira, baza uko amakuru yawe arindwa, niba ibiganiro bigirwa ibanga, n'ibihe amategeko ateganya ko amakuru ashobora gusangizwa abandi."
-  },
-  {
-    title: "Hitamo utisanzuye",
-    text: "Ufite uburenganzira bwo kubaza ibibazo, gusaba ibisobanuro no guhagarika ikiganiro niba utisanzuye. Niba bishoboka, ushobora gusaba ko bakwereka ubundi buryo bw'ubufasha."
+    id: "demo-3",
+    name: "Umujyanama w'igerageza 03",
+    field: "Ubufasha ku rubyiruko",
+    location: "Eastern Province",
+    mode: "Imbonankubone",
+    languages: "Ikinyarwanda",
+    description: "Iyi karita igaragaza uko abakoresha bazajya babona inzobere n'uburyo ikorana n'abayigana."
   }
 ];
 
+const fields = ["Byose", "Ubujyanama bwo mu mitekerereze", "Ubufasha mu muryango", "Ubufasha ku rubyiruko"];
+
 export default function ProfessionalSupportPage() {
-  const [showSteps, setShowSteps] = useState(true);
+  const [query, setQuery] = useState("");
+  const [field, setField] = useState("Byose");
+  const [selected, setSelected] = useState<Professional | null>(null);
+  const [bookingFor, setBookingFor] = useState<Professional | null>(null);
+  const [date, setDate] = useState("");
+  const [mode, setMode] = useState("Kuri internet");
+  const [requestSent, setRequestSent] = useState(false);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLocaleLowerCase();
+    return demoProfessionals.filter((person) => {
+      const matchesField = field === "Byose" || person.field === field;
+      const searchable = [person.name, person.field, person.location, person.languages].join(" ").toLocaleLowerCase();
+      return matchesField && (!q || searchable.includes(q));
+    });
+  }, [query, field]);
+
+  function openBooking(person: Professional) {
+    setBookingFor(person);
+    setDate("");
+    setMode("Kuri internet");
+    setRequestSent(false);
+  }
 
   return (
     <main className="min-h-screen bg-kizere-cream">
       <header className="border-b border-gray-200 bg-white">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-5">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
           <Link href="/" className="text-xl font-extrabold text-kizere-forest">♡ E-Kizere</Link>
           <Link href="/" className="text-sm font-bold text-kizere-green">← Ahabanza</Link>
         </div>
       </header>
 
-      <section className="bg-gradient-to-br from-kizere-cream to-kizere-mint px-5 py-16 md:py-20">
-        <div className="mx-auto max-w-5xl">
+      <section className="bg-gradient-to-br from-kizere-cream to-kizere-mint px-5 py-14 md:py-18">
+        <div className="mx-auto max-w-6xl">
           <span className="inline-flex rounded-full bg-white px-4 py-2 text-sm font-bold text-kizere-green">E-Kizere Professional Support · Inkingi ya gatanu</span>
-          <div className="mt-7 text-5xl" aria-hidden="true">🤝</div>
-          <h1 className="mt-5 max-w-3xl text-4xl font-black leading-tight text-kizere-forest md:text-5xl">Ubufasha bw'inzobere, mu cyubahiro no mu mutekano.</h1>
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-gray-700">Iyi nkingi igamije gufasha abantu kumenya uko babona ubujyanama n'ubufasha bw'ababifitiye ubumenyi, no gusobanukirwa uburenganzira bwabo mu gihe bashaka ubufasha.</p>
-          <span className="mt-7 inline-flex rounded-full bg-white px-4 py-2 text-sm font-bold text-kizere-green">Biracyategurwa · Ntabwo iratangira gutanga serivisi</span>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <span className="text-5xl" aria-hidden="true">🤝</span>
+            <span className="rounded-full border border-amber-300 bg-amber-50 px-3 py-1 text-xs font-extrabold uppercase tracking-wide text-amber-900">DEMO · Igerageza gusa</span>
+          </div>
+          <h1 className="mt-5 max-w-3xl text-4xl font-black leading-tight text-kizere-forest md:text-5xl">Shaka ubufasha bw'inzobere mu cyubahiro no mu mutekano.</h1>
+          <p className="mt-5 max-w-2xl text-lg leading-8 text-gray-700">Aha ni ho umukoresha azashobora gushakisha inzobere, kureba umwirondoro wayo no gusaba gahunda yo kuganira, igihe serivisi izaba yatangiye.</p>
         </div>
       </section>
 
-      <section className="mx-auto max-w-5xl px-5 py-12">
-        <div className="rounded-3xl border border-amber-200 bg-amber-50 p-6 md:p-8">
-          <p className="text-sm font-extrabold uppercase tracking-widest text-amber-800">Icyitonderwa cy'ingenzi</p>
-          <h2 className="mt-3 text-2xl font-extrabold text-kizere-forest">E-Kizere ntiratangira kwakira cyangwa guhuza abantu n'abajyanama.</h2>
-          <p className="mt-3 leading-7 text-gray-700">Kugeza ubu nta rutonde rw'abajyanama rwemejwe, nta gahunda yo kubasaba gahunda yo kubonana ikora, kandi nta makuru y'ibanga y'abashaka ubufasha yakirwa kuri uru rupapuro. Ntitwifuza kuguha amakuru ataremezwa cyangwa kukwizeza serivisi itaraboneka.</p>
+      <section className="mx-auto max-w-6xl px-5 py-10">
+        <div className="rounded-2xl border-2 border-amber-300 bg-amber-50 p-5 md:p-6">
+          <h2 className="text-lg font-extrabold text-amber-950">⚠️ Iyi ni prototype yo kugerageza, si urutonde rw'inzobere nyazo.</h2>
+          <p className="mt-2 leading-7 text-amber-950">Amazina n'imwirondoro bigaragara hano ni iby'igerageza byahimbwe kugira ngo twubake tunagerageze imikorere. Nta muntu uri kuri uru rutonde wemejwe na E-Kizere. Gusaba gahunda ntibyohererezwa umuntu kandi nta gahunda nyayo ibikwa cyangwa yemezwa.</p>
+        </div>
+
+        <div className="mt-10">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="font-bold uppercase tracking-widest text-kizere-green">Urutonde rw'igerageza</p>
+              <h2 className="mt-2 text-3xl font-extrabold text-kizere-forest">Shakisha inzobere</h2>
+            </div>
+            <span className="rounded-full bg-white px-4 py-2 text-sm font-bold text-kizere-forest">{filtered.length} zigaragara</span>
+          </div>
+
+          <label htmlFor="professional-search" className="mt-6 block text-sm font-bold text-kizere-forest">Shakisha izina, serivisi cyangwa ahantu</label>
+          <input id="professional-search" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Urugero: Kigali, urubyiruko..." className="mt-2 w-full rounded-xl border border-gray-300 bg-white px-4 py-3 outline-none focus:border-kizere-green focus:ring-2 focus:ring-kizere-mint" />
+
+          <div className="mt-4 flex flex-wrap gap-2" aria-label="Akayunguruzo ka serivisi">
+            {fields.map((item) => (
+              <button key={item} type="button" onClick={() => setField(item)} aria-pressed={field === item} className={`rounded-full px-4 py-2 text-sm font-bold transition ${field === item ? "bg-kizere-forest text-white" : "border border-gray-300 bg-white text-kizere-forest"}`}>
+                {item}
+              </button>
+            ))}
+          </div>
+
+          <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {filtered.map((person) => (
+              <article key={person.id} className="flex flex-col rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-kizere-mint text-2xl" aria-hidden="true">👤</div>
+                  <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-extrabold text-amber-900">DEMO</span>
+                </div>
+                <h3 className="mt-4 text-lg font-extrabold text-kizere-forest">{person.name}</h3>
+                <p className="mt-1 font-semibold text-kizere-green">{person.field}</p>
+                <p className="mt-3 text-sm text-gray-600">📍 {person.location}</p>
+                <p className="mt-1 text-sm text-gray-600">🗣️ {person.languages}</p>
+                <p className="mt-4 flex-1 text-sm leading-6 text-gray-600">{person.mode}</p>
+                <div className="mt-5 flex flex-wrap gap-2">
+                  <button type="button" onClick={() => setSelected(person)} className="rounded-full border border-kizere-green px-4 py-2 text-sm font-bold text-kizere-green hover:bg-kizere-mint">Reba umwirondoro</button>
+                  <button type="button" onClick={() => openBooking(person)} className="rounded-full bg-kizere-forest px-4 py-2 text-sm font-bold text-white hover:opacity-90">Saba gahunda · DEMO</button>
+                </div>
+              </article>
+            ))}
+          </div>
+          {filtered.length === 0 && <p className="mt-6 rounded-xl bg-white p-6 text-gray-600">Nta mwirondoro uhuye n'ibyo washakishije. Gerageza irindi jambo cyangwa uhitemo “Byose”.</p>}
         </div>
 
         <div className="mt-12 grid gap-6 md:grid-cols-2">
-          <article className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-            <div className="text-3xl" aria-hidden="true">🧑‍⚕️</div>
-            <h2 className="mt-4 text-xl font-extrabold text-kizere-forest">Ubufasha bw'inzobere ni iki?</h2>
-            <p className="mt-3 leading-7 text-gray-600">Ni ubufasha butangwa n'umuntu ufite ubumenyi n'ubushobozi byemewe mu mwuga runaka, hakurikijwe inshingano n'amategeko awugenga. Bujyanye n'ikibazo ufite, ashobora kugufasha gusobanukirwa amahitamo no gutegura intambwe zikwiye.</p>
+          <article className="rounded-2xl border border-gray-200 bg-white p-6">
+            <h2 className="text-xl font-extrabold text-kizere-forest">Uko bizakora serivisi nizimara gutangira</h2>
+            <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7 text-gray-600">
+              <li>Hitamo inzobere yemejwe.</li>
+              <li>Reba ubumenyi, aho ikorera n'indimi ikoresha.</li>
+              <li>Saba umunsi n'uburyo bwo kuganira.</li>
+              <li>Inzobere cyangwa umukozi wa E-Kizere yemeze gahunda.</li>
+              <li>Uhabwe ubutumwa bwo kwemeza gahunda n'amabwiriza y'ibanga.</li>
+            </ol>
           </article>
-          <article className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-            <div className="text-3xl" aria-hidden="true">💬</div>
-            <h2 className="mt-4 text-xl font-extrabold text-kizere-forest">Bitandukaniye he na AI Companion?</h2>
-            <p className="mt-3 leading-7 text-gray-600">AI Companion ni porogaramu ishobora gutanga amakuru rusange no kugufasha gutekereza ku ntambwe wakurikiza. Ntabwo ari inzobere, ntisuzuma indwara, ntitanga ubuvuzi cyangwa ubujyanama bw'umwuga, kandi ntisimbura umuntu ubifitiye impamyabumenyi n'impushya.</p>
+          <article className="rounded-2xl border border-gray-200 bg-white p-6">
+            <h2 className="text-xl font-extrabold text-kizere-forest">Itandukaniro na AI Companion</h2>
+            <p className="mt-3 leading-7 text-gray-600">AI Companion itanga amakuru rusange gusa. Ntabwo isuzuma cyangwa ngo itange ubuvuzi n'ubujyanama bw'umwuga. Ubufasha bw'inzobere buzajya butangwa n'abantu bafite ubumenyi n'impushya bikenewe, bamaze kugenzurwa.</p>
+            <Link href="/companion" className="mt-4 inline-flex font-bold text-kizere-green underline">Jya kuri AI Companion →</Link>
           </article>
         </div>
 
-        <div className="mt-12">
-          <p className="font-bold uppercase tracking-widest text-kizere-green">Uko watangira gushaka ubufasha</p>
-          <h2 className="mt-3 text-3xl font-extrabold text-kizere-forest">Intambwe zagufasha guhitamo serivisi yizewe</h2>
-          <p className="mt-4 max-w-2xl leading-7 text-gray-600">Izi ni inama rusange. Hitamo izihuye n'ibihe urimo kandi wirinde ikintu cyose gishobora kongera ibyago kuri wowe.</p>
-          <button type="button" onClick={() => setShowSteps(!showSteps)} aria-expanded={showSteps} className="mt-6 rounded-full bg-kizere-forest px-5 py-3 text-sm font-bold text-white hover:opacity-90">
-            {showSteps ? "Hisha intambwe" : "Reba intambwe"}
-          </button>
-          {showSteps && (
-            <div className="mt-5 grid gap-4 md:grid-cols-2">
-              {steps.map((step, index) => (
-                <article key={step.title} className="rounded-2xl border border-gray-200 bg-white p-6">
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-kizere-mint font-extrabold text-kizere-forest">{index + 1}</span>
-                  <h3 className="mt-4 text-lg font-extrabold text-kizere-forest">{step.title}</h3>
-                  <p className="mt-2 leading-7 text-gray-600">{step.text}</p>
-                </article>
-              ))}
-            </div>
-          )}
-        </div>
-
-        <div className="mt-12 rounded-3xl bg-kizere-forest p-7 text-white md:p-9">
-          <p className="text-sm font-bold uppercase tracking-widest text-kizere-mint">Umutekano ubanze</p>
-          <h2 className="mt-3 text-2xl font-extrabold">Niba uri mu kaga cyangwa ukeneye ubufasha bwihutirwa</h2>
-          <p className="mt-4 leading-7 text-gray-100">Ntutegereze ko E-Kizere itangira gukora. Niba bishoboka, jya ahantu hatekanye, wegera umuntu wizeye cyangwa inzego z'ubutabazi zibifitiye ububasha. Niba igikoresho ukoresha gishobora kugenzurwa, shakisha ubufasha ukoresheje igikoresho cyangwa uburyo butagushyira mu kaga.</p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/her" className="rounded-full bg-white px-5 py-3 text-sm font-bold text-kizere-forest hover:bg-kizere-mint">Reba E-Kizere HER</Link>
-            <Link href="/help-map" className="rounded-full border border-white/50 px-5 py-3 text-sm font-bold text-white hover:bg-white/10">Reba Help Map</Link>
+        <div className="mt-10 rounded-3xl bg-kizere-forest p-7 text-white md:p-9">
+          <h2 className="text-2xl font-extrabold">Ukeneye ubufasha bwihutirwa?</h2>
+          <p className="mt-3 leading-7 text-gray-100">Ntutegereze ko iyi serivisi itangira. Niba uri mu kaga, shaka ahantu hatekanye niba bishoboka, wegere umuntu wizeye cyangwa inzego z'ubutabazi zibifitiye ububasha.</p>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <Link href="/her" className="rounded-full bg-white px-5 py-3 text-sm font-bold text-kizere-forest">Reba E-Kizere HER</Link>
+            <Link href="/help-map" className="rounded-full border border-white/50 px-5 py-3 text-sm font-bold text-white">Reba Help Map</Link>
           </div>
-          <p className="mt-4 text-sm leading-6 text-gray-200">Amakuru yo kuri Help Map ashobora kuba ataragenzurwa yose; hamagara serivisi mbere yo kuyigana. Ntabwo urwo rutonde rusimbura serivisi z'ubutabazi.</p>
         </div>
       </section>
 
-      <footer className="border-t border-gray-200 bg-white px-5 py-8">
-        <div className="mx-auto max-w-5xl text-sm leading-6 text-gray-500">
-          E-Kizere Professional Support iracyari mu cyiciro cyo kuyitegura. Ibisobanuro biri kuri uru rupapuro ni amakuru rusange gusa; si ubuvuzi, isuzuma, ubujyanama mu by'amategeko cyangwa serivisi y'ubutabazi. Nta makuru bwite wohereza cyangwa ubika kuri uru rupapuro.
+      {(selected || bookingFor) && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/60 p-4" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+          <div className="my-8 w-full max-w-xl rounded-2xl bg-white p-6 shadow-2xl md:p-8">
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <span className="text-xs font-extrabold uppercase tracking-widest text-amber-800">Igerageza gusa · DEMO</span>
+                <h2 id="dialog-title" className="mt-2 text-2xl font-extrabold text-kizere-forest">{bookingFor ? "Saba gahunda yo kugerageza" : "Umwirondoro w'igerageza"}</h2>
+              </div>
+              <button type="button" onClick={() => { setSelected(null); setBookingFor(null); }} className="rounded-full bg-gray-100 px-3 py-2 font-bold text-gray-700" aria-label="Funga">✕</button>
+            </div>
+
+            {selected && !bookingFor && (
+              <div className="mt-5">
+                <h3 className="text-xl font-bold text-kizere-forest">{selected.name}</h3>
+                <p className="mt-1 font-semibold text-kizere-green">{selected.field}</p>
+                <p className="mt-3 leading-7 text-gray-600">{selected.description}</p>
+                <div className="mt-4 space-y-2 text-sm text-gray-600"><p>📍 {selected.location}</p><p>🗣️ {selected.languages}</p><p>🗓️ {selected.mode}</p></div>
+                <p className="mt-5 rounded-xl bg-amber-50 p-4 text-sm leading-6 text-amber-950">Iyi ni data y'igerageza. Nta mwirondoro cyangwa impamyabumenyi by'uyu muntu byagenzuwe kuko atari inzobere nyayo.</p>
+                <button type="button" onClick={() => { const person = selected; setSelected(null); openBooking(person); }} className="mt-5 rounded-full bg-kizere-forest px-5 py-3 text-sm font-bold text-white">Gerageza gusaba gahunda</button>
+              </div>
+            )}
+
+            {bookingFor && (
+              <div className="mt-5">
+                <p className="text-gray-700">Ugiye kugerageza gusaba gahunda kuri <strong>{bookingFor.name}</strong>. Ntushyiremo izina ryawe, telefone, aderesi cyangwa amakuru y'ibanga.</p>
+                {requestSent ? (
+                  <div className="mt-5 rounded-xl border border-green-200 bg-green-50 p-5">
+                    <h3 className="font-extrabold text-green-900">Igerageza ryagenze neza!</h3>
+                    <p className="mt-2 leading-7 text-green-900">Urupapuro rwakiriye amakuru y'igerageza muri browser gusa. Nta busabe bwoherejwe, nta nzobere ibimenyeshejwe kandi nta gahunda nyayo yemejwe.</p>
+                  </div>
+                ) : (
+                  <form onSubmit={(e) => { e.preventDefault(); setRequestSent(true); }} className="mt-5 space-y-4">
+                    <div>
+                      <label htmlFor="demo-date" className="block text-sm font-bold text-kizere-forest">Umunsi wifuza kugeragezaho</label>
+                      <input id="demo-date" required type="date" min={new Date().toISOString().split("T")[0]} value={date} onChange={(e) => setDate(e.target.value)} className="mt-2 w-full rounded-xl border border-gray-300 px-4 py-3" />
+                    </div>
+                    <div>
+                      <label htmlFor="demo-mode" className="block text-sm font-bold text-kizere-forest">Uburyo bwo kuganira</label>
+                      <select id="demo-mode" value={mode} onChange={(e) => setMode(e.target.value)} className="mt-2 w-full rounded-xl border border-gray-300 bg-white px-4 py-3"><option>Kuri internet</option><option>Imbonankubone</option></select>
+                    </div>
+                    <button type="submit" className="w-full rounded-full bg-kizere-forest px-5 py-3 font-bold text-white">Gerageza kohereza ubusabe</button>
+                  </form>
+                )}
+              </div>
+            )}
+          </div>
         </div>
+      )}
+
+      <footer className="border-t border-gray-200 bg-white px-5 py-8">
+        <div className="mx-auto max-w-6xl text-sm leading-6 text-gray-500">E-Kizere Professional Support iracyubakwa. Iyi prototype ntitanga ubujyanama bw'umwuga, ntiyemeza inzobere kandi ntiyakira cyangwa ngo ibike ubusabe nyabwo. Serivisi nyayo izatangira ari uko inzobere, uburyo bwo kurinda amakuru n'imikorere yo kwemeza gahunda bimaze kugenzurwa.</div>
       </footer>
     </main>
   );

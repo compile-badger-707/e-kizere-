@@ -128,7 +128,7 @@ export default function HelpMapPage() {
                 <p className="mt-4 leading-7 text-gray-700">{place.description}</p>
                 <div className="mt-4 space-y-2 text-sm leading-6 text-gray-700">
                   <p><strong className="text-kizere-forest">Aderesi:</strong> {place.address}</p>
-                  {place.phone && <p><strong className="text-kizere-forest">Telefone:</strong> <a className="font-bold text-kizere-green underline" href={`tel:${place.phone.replaceAll(" ", "").replaceAll("·", "")}`}>{place.phone}</a></p>}
+                  {place.phone && <p><strong className="text-kizere-forest">Telefone:</strong> {place.phone.includes("·") ? place.phone : <a className="font-bold text-kizere-green underline" href={`tel:${place.phone.replaceAll(" ", "")}`}>{place.phone}</a>}</p>}
                   <p><strong className="text-kizere-forest">Amasaha:</strong> {place.hours}</p>
                   <p><strong className="text-kizere-forest">Abagenewe:</strong> {place.audience}</p>
                 </div>

@@ -1,39 +1,53 @@
 "use client";
 
-import { useState } from "react";
+import { FormEvent, useState } from "react";
 
-const topics = [
-  {
-    id: "feelings",
-    label: "Ndashaka kuvuga uko merewe",
-    reply: "Urakoze gufata umwanya wo kumenya uko wiyumva. Gerageza kwibaza uti: Ni iki cyatumye niyumva gutya? Ni iki nakenera muri aka kanya? Ushobora kwandika ibitekerezo byawe ahantu hizewe cyangwa ukabiganiriza umuntu wizeye. Ntugomba kubikemura byose icyarimwe.",
-  },
-  {
-    id: "calm",
-    label: "Ndashaka gutuza",
-    reply: "Reka tugerageze umwitozo woroshye: icara ahantu hatekanye, humeka buhoro winjiza umwuka, uwufate akanya gato, hanyuma uwusohore buhoro. Subiramo inshuro nke utiriwe wihatiriza. Niba bitagufasha, ushobora kugenda buhoro cyangwa ukegera umuntu wizeye.",
-  },
-  {
-    id: "relationship",
-    label: "Mfite ikibazo mu mibanire",
-    reply: "Imibanire ishobora kuzana ibyishimo n'ibibazo. Tekereza ku kintu cyabaye, uko cyakugizeho ingaruka, n'icyo wifuza ko gihinduka. Niba kuganira n'uwo bireba bidateje akaga, hitamo igihe mutuje uvuge uko wiyumva utamushinja. Niba hari ihohoterwa cyangwa iterabwoba, shyira umutekano wawe imbere ushake ubufasha bwizewe.",
-  },
-  {
-    id: "information",
-    label: "Nkeneye amakuru rusange",
-    reply: "Nshobora kugufasha gutekereza ku kibazo no kukwereka aho watangirira, ariko ubu iyi prototype ntirakoresha AI nyayo kandi ntitanga ibisubizo by'inzobere. Ku makuru ajyanye n'ubuzima, amategeko cyangwa umutekano, genzura amakuru ku rwego rw'inzobere cyangwa urwego rubifitiye ububasha.",
-  },
-  {
-    id: "support",
-    label: "Nkeneye umuntu wampa ubufasha",
-    reply: "Niba ushaka kuganira n'umuntu cyangwa kubona serivisi z'ubufasha, reba urutonde rw'ibigo n'imirongo y'ubufasha biri mu gice cya E-Kizere HER. E-Kizere ntirakira cyangwa ngo ibike ubusabe bwihariye bw'ubufasha.",
-  },
+type Message = { role: "user" | "assistant"; content: string };
+
+const starters = [
+  "Ndashaka kuvuga uko merewe.",
+  "Mfasha gutekereza ku buryo natuzamo.",
+  "Mfite ikibazo mu mibanire.",
+  "Nkeneye amakuru rusange.",
+  "Nkeneye umuntu wampa ubufasha.",
 ];
 
 export default function CompanionPage() {
-  const [selected, setSelected] = useState<string | null>(null);
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [input, setInput] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-  const chosenTopic = topics.find((topic) => topic.id === selected);
+  async function sendMessage(event?: FormEvent, preset?: string) {
+    event?.preventDefault();
+    const content = (preset ?? input).trim();
+    if (!content || loading) return;
+    if (content.length > 1200) {
+      setError("Ubutumwa burebure cyane. Bugabanye bugere ku nyuguti 1,200.");
+      return;
+    }
+
+    const nextMessages: Message[] = [...messages, { role: "user", content }];
+    setMessages(nextMessages);
+    setInput("");
+    setError("");
+    setLoading(true);
+
+    try {
+      const response = await fetch("/api/companion", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: nextMessages.slice(-8) }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Ntibyashobotse kubona igisubizo.");
+      setMessages((current) => [...current, { role: "assistant", content: data.reply }]);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Habaye ikibazo. Ongera ugerageze.");
+    } finally {
+      setLoading(false);
+    }
+  }
 
   return (
     <main className="min-h-screen bg-kizere-cream px-4 py-8 sm:px-6">
@@ -43,72 +57,105 @@ export default function CompanionPage() {
         </a>
 
         <section className="mt-6 overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm">
-          <div className="bg-kizere-forest px-6 py-8 text-white sm:px-9">
-            <p className="text-sm font-semibold uppercase tracking-wider text-kizere-mint">
-              E-Kizere
-            </p>
+          <header className="bg-kizere-forest px-6 py-8 text-white sm:px-9">
+            <p className="text-sm font-semibold uppercase tracking-wider text-kizere-mint">E-Kizere</p>
             <h1 className="mt-2 text-3xl font-black sm:text-4xl">AI Companion</h1>
             <p className="mt-3 max-w-xl leading-7 text-kizere-mint">
-              Umwanya wo gutekereza, kubona amakuru rusange no kumenya intambwe ntoya wakurikiza.
+              Umufasha wo kuganira, gutekereza no kubona amakuru rusange mu buryo bwubaha umuntu.
             </p>
             <span className="mt-5 inline-flex rounded-full bg-white/15 px-3 py-1 text-xs font-bold">
-              Prototype — iracyubakwa
+              Icyiciro cy&apos;igerageza
             </span>
-          </div>
+          </header>
 
           <div className="space-y-6 px-5 py-7 sm:px-9">
             <div className="rounded-2xl border border-kizere-mint bg-kizere-cream p-4">
               <p className="font-bold text-kizere-forest">Muraho, ikaze muri E-Kizere. ♡</p>
               <p className="mt-2 leading-7 text-gray-700">
-                Hitamo icyagufasha muri aka kanya. Nta mpamvu yo gusangiza uru rubuga
-                amazina yawe, aderesi, ijambo ry&apos;ibanga cyangwa andi makuru akuranga.
+                Andika icyo wifuza kuganiraho cyangwa uhitemo ingingo iri hasi. Ntutange amazina yawe,
+                aderesi, ijambo ry&apos;ibanga cyangwa andi makuru akuranga.
               </p>
             </div>
 
-            <div>
-              <h2 className="text-lg font-extrabold text-kizere-forest">
-                Ni iki wifuza ko tuganiraho?
-              </h2>
-              <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                {topics.map((topic) => (
-                  <button
-                    key={topic.id}
-                    type="button"
-                    onClick={() => setSelected(topic.id)}
-                    aria-pressed={selected === topic.id}
-                    className={`rounded-xl border px-4 py-4 text-left text-sm font-semibold transition hover:border-kizere-green hover:bg-kizere-cream focus:outline-none focus:ring-2 focus:ring-kizere-green ${
-                      selected === topic.id
-                        ? "border-kizere-green bg-kizere-mint text-kizere-forest"
-                        : "border-gray-200 bg-white text-gray-700"
+            {messages.length === 0 && (
+              <div>
+                <h2 className="text-lg font-extrabold text-kizere-forest">Watangirira kuri iki?</h2>
+                <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                  {starters.map((starter) => (
+                    <button
+                      key={starter}
+                      type="button"
+                      onClick={() => sendMessage(undefined, starter)}
+                      disabled={loading}
+                      className="rounded-xl border border-gray-200 px-4 py-3 text-left text-sm font-semibold text-gray-700 transition hover:border-kizere-green hover:bg-kizere-cream disabled:opacity-50"
+                    >
+                      {starter}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {messages.length > 0 && (
+              <div aria-live="polite" className="space-y-4">
+                {messages.map((message, index) => (
+                  <div
+                    key={index}
+                    className={`max-w-[92%] rounded-2xl px-4 py-3 leading-7 ${
+                      message.role === "user"
+                        ? "ml-auto bg-kizere-forest text-white"
+                        : "mr-auto border border-kizere-mint bg-kizere-cream text-gray-800"
                     }`}
                   >
-                    {topic.label}
-                  </button>
+                    <p className="mb-1 text-xs font-bold opacity-70">
+                      {message.role === "user" ? "Wowe" : "E-Kizere Companion"}
+                    </p>
+                    <p className="whitespace-pre-wrap text-sm">{message.content}</p>
+                  </div>
                 ))}
+                {loading && (
+                  <p className="text-sm text-kizere-green" role="status">E-Kizere irategura igisubizo...</p>
+                )}
               </div>
-            </div>
-
-            {chosenTopic && (
-              <section aria-live="polite" className="rounded-2xl border border-kizere-green/30 bg-kizere-mint/60 p-5">
-                <p className="text-sm font-bold text-kizere-green">Igitekerezo cyagufasha</p>
-                <p className="mt-2 leading-7 text-gray-800">{chosenTopic.reply}</p>
-                <button
-                  type="button"
-                  onClick={() => setSelected(null)}
-                  className="mt-4 text-sm font-bold text-kizere-forest underline"
-                >
-                  Hitamo ikindi
-                </button>
-              </section>
             )}
+
+            {error && (
+              <div role="alert" className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950">
+                {error}
+              </div>
+            )}
+
+            <form onSubmit={sendMessage} className="space-y-3">
+              <label htmlFor="companion-message" className="block text-sm font-bold text-kizere-forest">
+                Ubutumwa bwawe
+              </label>
+              <textarea
+                id="companion-message"
+                value={input}
+                onChange={(event) => setInput(event.target.value)}
+                maxLength={1200}
+                rows={3}
+                placeholder="Andika hano... (nturenze inyuguti 1,200)"
+                className="w-full resize-y rounded-xl border border-gray-300 p-4 text-sm text-gray-800 outline-none focus:border-kizere-green focus:ring-2 focus:ring-kizere-green/20"
+              />
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-xs text-gray-500">{input.length}/1200</span>
+                <button
+                  type="submit"
+                  disabled={loading || !input.trim()}
+                  className="rounded-xl bg-kizere-forest px-5 py-3 text-sm font-bold text-white hover:bg-kizere-green disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  {loading ? "Tegereza..." : "Ohereza"}
+                </button>
+              </div>
+            </form>
 
             <section className="rounded-2xl border border-amber-200 bg-amber-50 p-5">
               <h2 className="font-extrabold text-amber-950">Icyitonderwa cy&apos;umutekano</h2>
               <p className="mt-2 text-sm leading-6 text-amber-950">
-                Iyi ni prototype ikoresha ubutumwa bwateguwe mbere; AI nyayo ntirashyirwamo.
-                Ntabwo isuzuma indwara, itanga ubuvuzi cyangwa ngo isimbure inzobere.
-                Niba wowe cyangwa undi muntu muri mu kaga ako kanya, jya ahantu hatekanye,
-                wegere umuntu wizeye cyangwa inzego z&apos;ubutabazi zo mu gace urimo.
+                Iyi serivisi itanga amakuru rusange gusa; ntabwo isuzuma indwara, itanga ubuvuzi
+                cyangwa ngo isimbure inzobere. Niba wowe cyangwa undi muntu muri mu kaga ako kanya,
+                jya ahantu hatekanye, wegere umuntu wizeye cyangwa inzego z&apos;ubutabazi zo mu gace urimo.
               </p>
               <a href="/her" className="mt-3 inline-block text-sm font-bold text-kizere-forest underline">
                 Reba ibigo n&apos;imirongo y&apos;ubufasha →
@@ -116,8 +163,9 @@ export default function CompanionPage() {
             </section>
 
             <p className="text-center text-xs leading-5 text-gray-500">
-              Ibyo uhitamo kuri uru rupapuro bigaragarira kuri iki gikoresho gusa muri iyi prototype;
-              nta butumwa bwoherezwa kuri server cyangwa ngo bubikwe.
+              Ubutumwa ntibubikwa muri database ya E-Kizere muri iyi prototype. Bwoherezwa kuri serivisi
+              ya AI kugira ngo itange igisubizo; reba amabwiriza y&apos;ibanga ya serivisi ikoreshwa.
+              Ibiganiro bigaragara kuri iki gikoresho gusa kandi bishobora kuzimira igihe refresh ikozwe.
             </p>
           </div>
         </section>

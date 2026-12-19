@@ -119,6 +119,18 @@ export default function CompanionPage() {
               </div>
             )}
 
+            {messages.length > 0 && !loading && (
+              <div className="flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => { setMessages([]); setInput(""); setError(""); }}
+                  className="rounded-lg border border-gray-300 px-3 py-2 text-xs font-bold text-gray-600 hover:border-kizere-green hover:text-kizere-green"
+                >
+                  Tangira ikiganiro gishya
+                </button>
+              </div>
+            )}
+
             {error && (
               <div role="alert" className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950">
                 {error}

@@ -4,18 +4,21 @@ The project is moving from the planned Supabase backend to a self-managed MySQL 
 
 ## Start MySQL and phpMyAdmin in GitHub Codespaces
 
-1. Copy `.env.example` to `.env.local` and set strong local-only database passwords.
-2. Run `docker compose up -d` in the Codespaces terminal.
-3. Open the Ports tab and open port 8080 to use phpMyAdmin.
-4. Sign in to phpMyAdmin with server `mysql`, username `ekizere_user`, and the value of `MYSQL_PASSWORD`.
-5. Keep port 3306 private. Never expose the database publicly.
+1. In the Codespaces terminal, copy the example environment file:
+   `cp .env.example .env`
+2. Open `.env` in the editor and replace both placeholder passwords with strong, unique passwords. Do not commit or share this file; it is ignored by Git.
+3. Run `npm install`.
+4. Start the database services with `docker compose up -d`.
+5. Check their status with `docker compose ps`. Wait until MySQL reports healthy.
+6. Open the Ports tab and open port 8080 to use phpMyAdmin.
+7. Sign in to phpMyAdmin with server `mysql`, username `ekizere_user`, and the value of `MYSQL_PASSWORD`.
+8. Keep port 3306 private. Never expose the database publicly.
 
 ## Configure Prisma
 
-Set `DATABASE_URL` in `.env.local`, then run:
+The `.env` file is also read by Prisma. After MySQL is healthy, run:
 
 ```bash
-npm install
 npx prisma generate
 npx prisma migrate dev --name init_mysql
 ```

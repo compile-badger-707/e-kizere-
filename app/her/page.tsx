@@ -256,12 +256,12 @@ export default function HerPage() {
               <h3 className="mt-3 text-xl font-extrabold text-kizere-forest">Isange One Stop Centre</h3>
               <p className="mt-2 text-sm font-bold text-kizere-green">Ubuvuzi · Ubufasha bwo mu mutwe · Ubutabera · Kurindwa</p>
               <p className="mt-3 leading-7 text-gray-700">Ibigo bya Isange biri ku bitaro by'uturere mu Rwanda kandi bitanga ubufasha buhuriweho ku bahuye n'ihohoterwa rishingiye ku gitsina cyangwa ihohoterwa rikorerwa abana.</p>
-              <p className="mt-4 text-sm font-bold text-kizere-forest">3029 — Isange One Stop Centre</p>
-              <p className="mt-1 text-sm text-gray-700">3512 — Kumenyesha ihohoterwa rikorerwa mu rugo cyangwa irishingiye ku gitsina</p>
-              <p className="mt-1 text-sm text-gray-700">166 — Hamagara mu gihe cy'ubutabazi bwihutirwa cyangwa gutanga amakuru ku cyaha</p>
-              <p className="mt-1 text-sm text-gray-700">116 — Kumenyesha ihohoterwa rikorerwa abana</p>
+              <p className="mt-4 text-sm font-bold text-kizere-forest"><a href="tel:3029" className="underline decoration-dotted">3029 — Isange One Stop Centre</a></p>
+              <p className="mt-1 text-sm text-gray-700"><a href="tel:3512" className="underline decoration-dotted">3512 — Kumenyesha ihohoterwa rikorerwa mu rugo cyangwa irishingiye ku gitsina</a></p>
+              <p className="mt-1 text-sm text-gray-700"><a href="tel:166" className="underline decoration-dotted">166 — Ubutabazi bwihutirwa cyangwa gutanga amakuru ku cyaha</a></p>
+              <p className="mt-1 text-sm text-gray-700"><a href="tel:116" className="underline decoration-dotted">116 — Kumenyesha ihohoterwa rikorerwa abana</a></p>
               <p className="mt-2 text-xs leading-5 text-gray-600">RIB ivuga ko serivisi za Isange zitangirwa mu bigo 48, amasaha 24 kuri 24 kandi ku buntu.</p>
-              <a href="https://www.rib.gov.rw/contact-us" target="_blank" rel="noreferrer" className="mt-4 inline-block text-sm font-bold text-kizere-green underline">Reba amakuru kuri RIB</a>
+              <a href="https://www.rib.gov.rw/contact-us" target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-sm font-bold text-kizere-green underline">Reba amakuru kuri RIB</a>
             </article>
 
             <article className="rounded-2xl border border-kizere-mint bg-kizere-cream p-6">
@@ -269,8 +269,8 @@ export default function HerPage() {
               <h3 className="mt-3 text-xl font-extrabold text-kizere-forest">Haguruka</h3>
               <p className="mt-2 text-sm font-bold text-kizere-green">Ubufasha mu mategeko · Ubujyanama bwo mu mutwe</p>
               <p className="mt-3 leading-7 text-gray-700">Haguruka ivuga ko itanga ubufasha mu mategeko ku buntu ku bagore n'abakobwa, harimo inama, kubahagararira, kubohereza ku zindi serivisi n'ubufasha bwo mu mitekerereze.</p>
-              <p className="mt-4 text-sm font-bold text-kizere-forest">4311 — Umurongo wa Haguruka</p>
-              <p className="mt-1 text-sm text-gray-700">+250 788 300 834 · Remera, KG 182 St 19, Kigali</p>
+              <p className="mt-4 text-sm font-bold text-kizere-forest"><a href="tel:4311" className="underline decoration-dotted">4311 — Umurongo wa Haguruka</a></p>
+              <p className="mt-1 text-sm text-gray-700"><a href="tel:+250788300834" className="underline decoration-dotted">+250 788 300 834</a> · Remera, KG 182 St 19, Kigali</p>
               <a href="https://haguruka.org.rw/legal-aid/" target="_blank" rel="noreferrer" className="mt-4 inline-block text-sm font-bold text-kizere-green underline">Soma serivisi za Haguruka</a>
             </article>
 
@@ -279,7 +279,7 @@ export default function HerPage() {
               <h3 className="mt-3 text-xl font-extrabold text-kizere-forest">Minisiteri y'Uburinganire n'Iterambere ry'Umuryango (MIGEPROF)</h3>
               <p className="mt-2 text-sm font-bold text-kizere-green">Amakuru n'ubufasha ku muryango, abagore, abakobwa n'uburenganzira bw'abana</p>
               <p className="mt-3 leading-7 text-gray-700">MIGEPROF ihuza ibikorwa byo gukumira no kurwanya ihohoterwa rikorerwa abagore, abakobwa n'abana. Urubuga rwayo rutangaza umurongo utishyurwa wo kuyibazaho.</p>
-              <p className="mt-4 text-sm font-bold text-kizere-forest">9059 — Umurongo wa MIGEPROF</p>
+              <p className="mt-4 text-sm font-bold text-kizere-forest"><a href="tel:9059" className="underline decoration-dotted">9059 — Umurongo wa MIGEPROF</a></p>
               <a href="https://www.migeprof.gov.rw/family-promotion-and-child-right-protection" target="_blank" rel="noreferrer" className="mt-4 inline-block text-sm font-bold text-kizere-green underline">Reba amakuru ya MIGEPROF</a>
             </article>
           </div>

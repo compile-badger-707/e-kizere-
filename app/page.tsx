@@ -24,6 +24,7 @@ export default function HomePage() {
           <a href="#home" className="text-2xl font-extrabold tracking-tight text-kizere-forest">♡ E-Kizere</a>
           <nav className="hidden gap-7 text-sm font-semibold text-gray-600 md:flex">
             <a href="#services">Serivisi</a>
+            <a href="/learning">Iga</a>
             <a href="#about">Ibitwerekeye</a>
             <a href="#help">Ubufasha</a>
           </nav>
@@ -67,6 +68,9 @@ export default function HomePage() {
               <p className="mt-3 leading-7 text-gray-600">{service.description}</p>
             </article>
           ))}
+          <div className="mt-9 text-center">
+            <a href="/learning" className="inline-flex rounded-xl bg-kizere-forest px-6 py-3 font-bold text-white hover:bg-kizere-green">Sura Ikigo cy’Ubumenyi →</a>
+          </div>
         </div>
       </section>
 

@@ -23,7 +23,7 @@ export default function CommunityPage() {
             <ul className="mt-4 list-disc space-y-2 pl-5 leading-7 text-gray-600">
               <li>Ahantu ho gusangiza ibitekerezo no kungurana inama.</li>
               <li>Amategeko arengera ubuzima bwite n’icyubahiro cya buri wese.</li>
-              <li uburyo bwo gutanga raporo ku butumwa bubangamira abandi.</li>
+              <li>Uburyo bwo gutanga raporo ku butumwa bubangamira abandi.</li>
               <li>Abagenzuzi bazafasha kurinda umutekano w’abanyamuryango.</li>
             </ul>
           </article>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import PhotoBanner from "../components/PhotoBanner";
 
 export default function CommunityPage() {
   return (
@@ -11,6 +12,13 @@ export default function CommunityPage() {
       </header>
       <section className="mx-auto max-w-4xl px-5 py-16">
         <p className="text-sm font-bold uppercase tracking-widest text-kizere-green">Inkingi ya mbere</p>
+        <PhotoBanner
+          className="mt-5"
+          src="https://images.pexels.com/photos/35752214/pexels-photo-35752214.jpeg?auto=compress&cs=tinysrgb&w=1200"
+          alt="Itsinda ry'inshuti z'Abanyafurika riri kumwe mu munezero"
+          credit="Mukhtar Shuaib Mukhtar / Pexels"
+          creditHref="https://www.pexels.com/photo/group-of-happy-african-people-outdoors-35752214/"
+        />
         <div className="mt-5 rounded-3xl bg-kizere-mint p-8 md:p-12">
           <div className="text-5xl">🤝</div>
           <h1 className="mt-5 text-4xl font-black text-kizere-forest">E-Kizere Community</h1>

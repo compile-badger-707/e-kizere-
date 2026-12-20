@@ -121,10 +121,10 @@ export default function LearningPage() {
         <div className="mx-auto max-w-4xl text-center">
           <PhotoBanner
             className="mb-8"
-            src="https://images.pexels.com/photos/39523813/pexels-photo-39523813.jpeg?auto=compress&cs=tinysrgb&w=1200"
+            src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=1200&auto=format&fit=crop"
             alt="Abanyeshuri bo muri Afurika bakurikiye isomo mu ishuri"
-            credit="Constantin Amani / Pexels"
-            creditHref="https://www.pexels.com/photo/african-classroom-with-engaged-students-39523813/"
+            credit="Unsplash"
+            creditHref="https://unsplash.com/license"
           />
           <p className="font-bold uppercase tracking-widest text-kizere-green">E-Kizere Learning Center</p>
           <h1 className="mt-4 text-4xl font-black leading-tight text-kizere-forest md:text-5xl">Ubumenyi ni intambwe igana ku mpinduka.</h1>

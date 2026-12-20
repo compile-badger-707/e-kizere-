@@ -128,10 +128,10 @@ export default function HerPage() {
           </div>
           <div>
             <PhotoBanner
-              src="https://images.pexels.com/photos/3023893/pexels-photo-3023893.jpeg?auto=compress&cs=tinysrgb&w=1200"
+              src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=1200&auto=format&fit=crop"
               alt="Abagore babiri b'Abanyafurika bamwenyura bari kumwe"
-              credit="Landry Yao / Pexels"
-              creditHref="https://www.pexels.com/photo/two-women-next-to-each-other-3023893/"
+              credit="Unsplash"
+              creditHref="https://unsplash.com/license"
             />
             <div className="mt-4 rounded-2xl bg-kizere-forest p-6 text-white">
               <p className="text-sm font-bold uppercase tracking-widest text-kizere-mint">Ubutumwa bwacu</p>

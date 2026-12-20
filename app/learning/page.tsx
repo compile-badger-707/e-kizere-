@@ -1,31 +1,112 @@
-const topics = [
+"use client";
+
+import { useMemo, useState } from "react";
+
+const lessons = [
   {
+    id: "emotions",
     icon: "🌿",
+    category: "Kwiyimenya",
     title: "Kumenya amarangamutima",
-    description: "Kwiga kumenya uko wiyumva, gushyira amazina ku marangamutima no kuyagaragaza mu buryo bwubaka.",
-    points: ["Kumenya amarangamutima atandukanye", "Kuvuga uko wiyumva utikanga", "Kumva ko amarangamutima ahinduka"]
+    duration: "Iminota 5",
+    summary: "Kwiga kumenya uko wiyumva, gushyira amazina ku marangamutima no kuyagaragaza mu buryo bwubaka.",
+    sections: [
+      { heading: "Amarangamutima ni iki?", body: "Amarangamutima ni uko umutima n'ibitekerezo byacu byitabira ibiba mu buzima. Ushobora kumva ibyishimo, agahinda, ubwoba, uburakari cyangwa urujijo. Nta marangamutima agutera kuba umuntu mubi." },
+      { heading: "Uko wayamenya", body: "Fata akanya wibaze uti: Ndi kumva iki? Byatangiriye he? Ni iki gishobora kuba kibitera? Reba n'ibimenyetso byo ku mubiri, nko guhumeka vuba cyangwa kugira imbaraga nke." },
+      { heading: "Icyo wagerageza", body: "Andika ijambo rimwe risobanura uko wiyumva. Niba ubishaka, ganira n'umuntu wizeye. Ntugahatire kuvuga ibintu utiteguye kuvuga." }
+    ],
+    activity: "Ubu uramutse uhisemo ijambo rimwe risobanura uko wiyumva, ryaba irihe?"
   },
   {
+    id: "self-care",
     icon: "🧘",
+    category: "Kwiyitaho",
     title: "Kwiyitaho buri munsi",
-    description: "Uburyo bworoheje bwo kwita ku mubiri no ku bitekerezo mu buzima bwa buri munsi.",
-    points: ["Gusinzira no kuruhuka bihagije", "Gufata akanya ko guhumeka no gutuza", "Kuganira n'umuntu wizeye"]
+    duration: "Iminota 4",
+    summary: "Uburyo bworoheje bwo kwita ku mubiri no ku bitekerezo mu buzima bwa buri munsi.",
+    sections: [
+      { heading: "Kwiyitaho bisobanuye iki?", body: "Ni ibikorwa bito bifasha umubiri n'ibitekerezo kubona ibyo bikenera. Si ukwikunda birenze abandi; ni ukwemera ko nawe ukeneye kwitabwaho." },
+      { heading: "Intambwe ntoya", body: "Gerageza kuruhuka no gusinzira bihagije uko bishoboka, kunywa amazi, kurya neza, kugenda cyangwa gukora imyitozo yoroheje, no gufata akanya ko gukora ikintu kigushimisha." },
+      { heading: "Iyo bitakoroheye", body: "Ntukishyireho igitutu cyo gukora byose icyarimwe. Hitamo ikintu kimwe gito ushobora gukora uyu munsi. Niba kumva ubabaye cyangwa udafite imbaraga bikomeje kukubuza gukora ibyo usanzwe ukora, ganira n'umuntu wizeye cyangwa ushake ubufasha bw'inzobere." }
+    ],
+    activity: "Ni ikihe gikorwa kimwe cyoroheje wakora uyu munsi kugira ngo wiyiteho?"
   },
   {
+    id: "relationships",
     icon: "🤝",
+    category: "Imibanire",
     title: "Kubaka umubano mwiza",
-    description: "Ubumenyi bufasha kubana n'abandi mu bwubahane, kumvikana no gushyiraho imbibi zinoze.",
-    points: ["Kumva no kubaha ibitekerezo by'abandi", "Kuvugana mu bwubahane", "Kumenya kuvuga oya igihe bikenewe"]
+    duration: "Iminota 5",
+    summary: "Ubumenyi bufasha kubana n'abandi mu bwubahane, kumvikana no gushyiraho imbibi zinoze.",
+    sections: [
+      { heading: "Kuganira mu bwubahane", body: "Umubano mwiza ushingira ku kumva no kubaha undi, kuvuga ibitekerezo utamutesha agaciro, no kwemera ko abantu bashobora kutabona ibintu kimwe." },
+      { heading: "Gushyiraho imbibi", body: "Ufite uburenganzira bwo kuvuga uti oya, gusaba umwanya, no kuvuga ikintu utishimiye. Imbibi nziza zigaragaza ibyo wemera n'ibyo ut emera, kandi zigomba kubahiriza umutekano n'uburenganzira bwa buri wese." .replace("ut emera", "utemera") },
+      { heading: "Iyo umubano utari mwiza", body: "Niba umuntu agutera ubwoba, agukangisha cyangwa akugirira nabi, si ngombwa kubyihanganira wenyine. Shaka umuntu wizeye cyangwa serivisi ibifasha. Umutekano wawe uza mbere." }
+    ],
+    activity: "Tekereza ku buryo bumwe ushobora kuvugamo igitekerezo cyawe mu bwubahane."
   },
   {
+    id: "safety",
     icon: "🛡️",
+    category: "Umutekano",
     title: "Umutekano no gushaka ubufasha",
-    description: "Kumenya igihe ikibazo gisaba ubufasha bw'umuntu mukuru wizewe cyangwa inzobere.",
-    points: ["Kumenya umuntu wizewe wagana", "Kudasigarana ikibazo gikomeye wenyine", "Gushaka ubufasha bwihuse igihe uri mu kaga"]
+    duration: "Iminota 6",
+    summary: "Kumenya igihe ikibazo gisaba ubufasha bw'umuntu wizewe cyangwa inzobere.",
+    sections: [
+      { heading: "Menya abantu wizeye", body: "Tekereza ku muntu mukuru wizeye ushobora kuganiriza: umubyeyi, umurezi, umwarimu, umujyanama cyangwa undi muntu wizewe. Ushobora no kwandika uburyo wamugeraho." },
+      { heading: "Saba ubufasha", body: "Ntugomba gutegereza ko ikibazo gikomera. Sangiza uwo wizeye gusa ibyo wumva ushobora kuvuga. Niba umuntu wa mbere atagufashije, gerageza kugana undi muntu cyangwa serivisi ibifasha." },
+      { heading: "Mu gihe cy'akaga", body: "Niba wowe cyangwa undi muntu muri mu kaga ako kanya, jya ahantu hatekanye niba bishoboka, wegere umuntu wizewe uri hafi cyangwa inzego z'ubutabazi zo mu gace urimo. Ntutegereze igisubizo cya E-Kizere." }
+    ],
+    activity: "Ni nde muntu wizeye ushobora kugana igihe ukeneye ubufasha?"
+  },
+  {
+    id: "digital",
+    icon: "🔐",
+    category: "Umutekano",
+    title: "Umutekano wawe kuri internet",
+    duration: "Iminota 4",
+    summary: "Uko warinda amakuru yawe bwite no gukoresha imbuga nkoranyambaga witonze.",
+    sections: [
+      { heading: "Rinda amakuru bwite", body: "Irinde gushyira ku mugaragaro aderesi y'urugo, aho wiga, nimero zawe, ijambo ry'ibanga cyangwa amakuru ashobora kukugaragaza. Koresha ijambo ry'ibanga rikomeye kandi nturisangize abandi." },
+      { heading: "Tekereza mbere yo gusangiza", body: "Amakuru cyangwa amafoto umaze kohereza bishobora gukwirakwira. Banza utekereze ku ngaruka zishobora kubaho kandi wibuke ko ushobora kwanga gusangiza ikintu." },
+      { heading: "Iyo uhuye n'ikibazo", body: "Bika ibimenyetso niba kubikora bitagushyira mu kaga, koresha uburyo bwo gutanga raporo no guhagarika uwakubangamiye, kandi ubwire umuntu wizeye. Niba igikoresho cyawe gikurikiranwa, koresha igikoresho gitekanye igihe bishoboka." }
+    ],
+    activity: "Ni iyihe ntambwe imwe wakora uyu munsi kugira ngo urinde amakuru yawe kuri internet?"
+  },
+  {
+    id: "stress",
+    icon: "🌤️",
+    category: "Kwiyitaho",
+    title: "Guhangana n'ibihe by'umunaniro n'igitutu",
+    duration: "Iminota 5",
+    summary: "Kumenya ibimenyetso by'igitutu no kugerageza uburyo bworoheje bwo kwisubiraho.",
+    sections: [
+      { heading: "Menya ibimenyetso", body: "Igitutu gishobora kugaragara mu buryo butandukanye: guhangayika, kurakara, kubura ibitotsi, kunanirwa kwibanda cyangwa kumva unaniwe. Buri muntu ashobora kucyitwaramo mu buryo bwe." },
+      { heading: "Fata akaruhuko gato", body: "Niba uri ahantu hatekanye, gerageza guhumeka gahoro, kurambura umubiri, kugenda gato cyangwa kugabanya ibintu byinshi uri kugerageza gukora icyarimwe. Hitamo uburyo bukunogeye." },
+      { heading: "Shaka ubufasha igihe bikenewe", body: "Niba igitutu gikomeje cyangwa kikabangamira ubuzima bwawe bwa buri munsi, ganira n'umuntu wizeye cyangwa inzobere. Izi nama rusange ntizisimbura ubuvuzi cyangwa ubujyanama bw'umwuga." }
+    ],
+    activity: "Ni iki kigufasha gutuza mu buryo butekanye kandi butakugiraho ingaruka?"
   }
 ];
 
+const categories = ["Byose", "Kwiyimenya", "Kwiyitaho", "Imibanire", "Umutekano"];
+
 export default function LearningPage() {
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState("Byose");
+  const [openLesson, setOpenLesson] = useState<string | null>(null);
+  const [completed, setCompleted] = useState<string[]>([]);
+
+  const filteredLessons = useMemo(() => lessons.filter((lesson) => {
+    const matchesCategory = category === "Byose" || lesson.category === category;
+    const text = (lesson.title + " " + lesson.summary + " " + lesson.category).toLowerCase();
+    return matchesCategory && text.includes(query.trim().toLowerCase());
+  }), [category, query]);
+
+  function toggleComplete(id: string) {
+    setCompleted((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
+  }
+
   return (
     <main className="min-h-screen bg-kizere-cream">
       <header className="border-b border-gray-200 bg-white">
@@ -40,33 +121,89 @@ export default function LearningPage() {
           <p className="font-bold uppercase tracking-widest text-kizere-green">E-Kizere Learning Center</p>
           <h1 className="mt-4 text-4xl font-black leading-tight text-kizere-forest md:text-5xl">Ubumenyi ni intambwe igana ku mpinduka.</h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-gray-600">Amasomo magufi agufasha kwiyimenya, kwiyitaho, kubaka umubano mwiza no kumenya aho washakira ubufasha.</p>
+          <div className="mt-8 inline-flex rounded-full bg-white px-5 py-3 text-sm font-bold text-kizere-forest shadow-sm">
+            Amasomo warangije: {completed.length} / {lessons.length}
+          </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 py-16">
-        <div className="mb-9">
+      <section className="mx-auto max-w-6xl px-5 py-14">
+        <div className="mb-8">
           <h2 className="text-3xl font-extrabold text-kizere-forest">Hitamo icyo wifuza kwigaho</h2>
-          <p className="mt-3 text-gray-600">Izi ni inyigisho z'ibanze zo kwifashisha mu buzima bwa buri munsi.</p>
+          <p className="mt-3 text-gray-600">Hitamo isomo, urisome ku muvuduko wawe, hanyuma urishyire mu yo warangije.</p>
         </div>
-        <div className="grid gap-6 md:grid-cols-2">
-          {topics.map((topic) => (
-            <article key={topic.title} className="rounded-2xl border border-gray-200 bg-white p-7 shadow-sm">
-              <div className="text-4xl">{topic.icon}</div>
-              <h3 className="mt-4 text-xl font-extrabold text-kizere-forest">{topic.title}</h3>
-              <p className="mt-3 leading-7 text-gray-600">{topic.description}</p>
-              <ul className="mt-5 space-y-2 text-sm text-gray-700">
-                {topic.points.map((point) => <li key={point} className="flex gap-2"><span className="font-bold text-kizere-green">✓</span><span>{point}</span></li>)}
-              </ul>
-            </article>
+
+        <label htmlFor="lesson-search" className="mb-2 block text-sm font-bold text-kizere-forest">Shakisha isomo</label>
+        <input id="lesson-search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Andika ijambo cyangwa umutwe w'isomo..." className="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 outline-none focus:border-kizere-green focus:ring-2 focus:ring-kizere-green/20" />
+
+        <div className="mt-5 flex flex-wrap gap-2" aria-label="Shungura amasomo">
+          {categories.map((item) => (
+            <button key={item} onClick={() => setCategory(item)} className={`rounded-full px-4 py-2 text-sm font-bold transition ${category === item ? "bg-kizere-forest text-white" : "border border-gray-300 bg-white text-gray-700 hover:border-kizere-green"}`} aria-pressed={category === item}>{item}</button>
           ))}
         </div>
+
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
+          {filteredLessons.map((lesson) => {
+            const isOpen = openLesson === lesson.id;
+            const isCompleted = completed.includes(lesson.id);
+            return (
+              <article key={lesson.id} className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+                <div className="p-6">
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="text-4xl" aria-hidden="true">{lesson.icon}</span>
+                    {isCompleted && <span className="rounded-full bg-green-100 px-3 py-1 text-xs font-bold text-green-800">✓ Warangije</span>}
+                  </div>
+                  <p className="mt-4 text-xs font-bold uppercase tracking-wide text-kizere-green">{lesson.category} · {lesson.duration}</p>
+                  <h3 className="mt-2 text-xl font-extrabold text-kizere-forest">{lesson.title}</h3>
+                  <p className="mt-3 leading-7 text-gray-600">{lesson.summary}</p>
+                  <button onClick={() => setOpenLesson(isOpen ? null : lesson.id)} aria-expanded={isOpen} className="mt-5 w-full rounded-xl bg-kizere-forest px-5 py-3 font-bold text-white hover:bg-kizere-green">
+                    {isOpen ? "Funga isomo" : "Soma isomo"}
+                  </button>
+                </div>
+                {isOpen && (
+                  <div className="border-t border-gray-100 bg-kizere-cream/60 p-6">
+                    <div className="space-y-5">
+                      {lesson.sections.map((section) => (
+                        <div key={section.heading}>
+                          <h4 className="font-extrabold text-kizere-forest">{section.heading}</h4>
+                          <p className="mt-2 leading-7 text-gray-700">{section.body}</p>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="mt-6 rounded-xl border border-kizere-mint bg-white p-4">
+                      <h4 className="font-extrabold text-kizere-forest">Tekereza kuri ibi</h4>
+                      <p className="mt-2 text-sm leading-6 text-gray-700">{lesson.activity}</p>
+                      <p className="mt-2 text-xs text-gray-500">Ntugomba kwandika cyangwa gusangiza igisubizo cyawe. Ushobora kugitekerezaho wenyine.</p>
+                    </div>
+                    <button onClick={() => toggleComplete(lesson.id)} className={`mt-5 w-full rounded-xl px-5 py-3 font-bold ${isCompleted ? "border border-kizere-forest bg-white text-kizere-forest" : "bg-kizere-green text-white hover:bg-kizere-forest"}`}>
+                      {isCompleted ? "Kuramo mu masomo narangije" : "Narangije iri somo"}
+                    </button>
+                  </div>
+                )}
+              </article>
+            );
+          })}
+        </div>
+
+        {filteredLessons.length === 0 && (
+          <div className="mt-8 rounded-2xl border border-dashed border-gray-300 bg-white p-8 text-center">
+            <p className="font-bold text-kizere-forest">Nta somo ribonetse.</p>
+            <p className="mt-2 text-sm text-gray-600">Gerageza irindi jambo cyangwa uhitemo “Byose”.</p>
+            <button onClick={() => { setQuery(""); setCategory("Byose"); }} className="mt-4 rounded-xl bg-kizere-forest px-5 py-2 font-bold text-white">Siba ibyo washakishije</button>
+          </div>
+        )}
       </section>
 
       <section className="bg-kizere-mint px-5 py-14">
-        <div className="mx-auto max-w-4xl text-center">
-          <h2 className="text-2xl font-extrabold text-kizere-forest">Ntugomba kunyura muri byose wenyine.</h2>
-          <p className="mt-4 leading-7 text-gray-700">Niba wowe cyangwa undi muntu ari mu kaga ako kanya, shaka ubufasha bwihuse ku nzego z'ubutabazi cyangwa ku muntu mukuru wizewe uri hafi. Izi nyigisho ntizisimbura ubufasha bw'inzobere.</p>
-          <a href="/" className="mt-6 inline-flex rounded-xl bg-kizere-forest px-6 py-3 font-bold text-white">Garuka ahabanza</a>
+        <div className="mx-auto max-w-4xl">
+          <h2 className="text-2xl font-extrabold text-kizere-forest">Ukeneye ubufasha burenze aya masomo?</h2>
+          <p className="mt-4 leading-7 text-gray-700">Izi nyigisho zitanga amakuru rusange gusa. Ntizisuzuma indwara, ntizivura kandi ntizisimbura ubufasha bw'inzobere. Ushobora kureba amakuru y'ubufasha kuri E-Kizere HER, Help Map cyangwa Professional Support. Ibyo bice na byo biracyari prototype kandi amakuru agomba kugenzurwa mbere yo kuyakoresha.</p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a href="/her" className="rounded-xl bg-kizere-forest px-5 py-3 font-bold text-white">E-Kizere HER</a>
+            <a href="/help-map" className="rounded-xl border border-kizere-forest bg-white px-5 py-3 font-bold text-kizere-forest">Help Map</a>
+            <a href="/professional-support" className="rounded-xl border border-kizere-forest bg-white px-5 py-3 font-bold text-kizere-forest">Professional Support</a>
+          </div>
+          <p className="mt-6 text-sm leading-6 text-gray-700">Niba wowe cyangwa undi muntu ari mu kaga ako kanya, shaka ahantu hatekanye, wegere umuntu wizeye cyangwa inzego z'ubutabazi zo mu gace urimo. Ntutegereze igisubizo cya E-Kizere.</p>
         </div>
       </section>
 

@@ -92,10 +92,10 @@ export default function ProfessionalSupportPage() {
           <p className="mt-5 max-w-2xl text-lg leading-8 text-gray-700">Aha ni ho umukoresha azashobora gushakisha inzobere, kureba umwirondoro wayo no gusaba gahunda yo kuganira, igihe serivisi izaba yatangiye.</p>
           </div>
           <PhotoBanner
-            src="https://images.pexels.com/photos/5699451/pexels-photo-5699451.jpeg?auto=compress&cs=tinysrgb&w=1200"
+            src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=1200&auto=format&fit=crop"
             alt="Umujyanama w'umugore ateze amatwi umuntu mu biro bituje"
-            credit="Alex Green / Pexels"
-            creditHref="https://www.pexels.com/photo/black-patient-and-psychologist-discussing-problem-in-office-5699451/"
+            credit="Unsplash"
+            creditHref="https://unsplash.com/license"
           />
         </div>
       </section>

@@ -36,7 +36,7 @@ export default function HomePage() {
           </div>
           <div className="relative overflow-hidden rounded-3xl bg-kizere-forest shadow-xl">
             <img
-              src="https://images.pexels.com/photos/27582213/pexels-photo-27582213.jpeg?auto=compress&cs=tinysrgb&w=1200"
+              src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=1200&auto=format&fit=crop"
               alt="Urubyiruko rw’inshuti ruri kumwe mu munezero"
               className="h-[360px] w-full object-cover md:h-[480px]"
               loading="eager"
@@ -48,7 +48,7 @@ export default function HomePage() {
               <p className="mt-3 text-sm text-kizere-mint">— E-Kizere</p>
             </div>
           </div>
-          <p className="text-right text-xs text-gray-500 md:col-start-2">Ifoto: Kwizera Theogene / <a className="underline" href="https://www.pexels.com/photo/three-young-people-posing-for-a-photo-together-27582213/" target="_blank" rel="noreferrer">Pexels</a></p>
+          <p className="text-right text-xs text-gray-500 md:col-start-2">Ifoto: Unsplash · <a className="underline" href="https://unsplash.com/license" target="_blank" rel="noreferrer">Reba uruhushya</a></p>
         </div>
       </section>
 

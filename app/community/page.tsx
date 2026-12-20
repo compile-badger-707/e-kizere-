@@ -14,10 +14,10 @@ export default function CommunityPage() {
         <p className="text-sm font-bold uppercase tracking-widest text-kizere-green">Inkingi ya mbere</p>
         <PhotoBanner
           className="mt-5"
-          src="https://images.pexels.com/photos/35752214/pexels-photo-35752214.jpeg?auto=compress&cs=tinysrgb&w=1200"
+          src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1200&auto=format&fit=crop"
           alt="Itsinda ry'inshuti z'Abanyafurika riri kumwe mu munezero"
-          credit="Mukhtar Shuaib Mukhtar / Pexels"
-          creditHref="https://www.pexels.com/photo/group-of-happy-african-people-outdoors-35752214/"
+          credit="Unsplash"
+          creditHref="https://unsplash.com/license"
         />
         <div className="mt-5 rounded-3xl bg-kizere-mint p-8 md:p-12">
           <div className="text-5xl">🤝</div>

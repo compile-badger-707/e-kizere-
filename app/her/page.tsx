@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import PhotoBanner from "../components/PhotoBanner";
 import { useMemo, useState } from "react";
 
 type Resource = {
@@ -125,9 +126,17 @@ export default function HerPage() {
             <p className="mt-6 text-lg leading-8 text-gray-700">E-Kizere HER igamije guteza imbere umutekano, icyubahiro, ubuzima bwiza n'amahirwe y'abagore n'abakobwa.</p>
             <span className="mt-7 inline-flex rounded-full bg-white px-4 py-2 text-sm font-bold text-kizere-green">Prototype · Amakuru rusange arimo</span>
           </div>
-          <div className="rounded-3xl bg-kizere-forest p-8 text-white shadow-xl md:p-10">
-            <p className="text-sm font-bold uppercase tracking-widest text-kizere-mint">Ubutumwa bwacu</p>
-            <p className="mt-5 text-2xl font-bold leading-relaxed">“Ijwi ryawe rifite agaciro. Ukwiriye kubahwa, kumvwa no kugira amahitamo atekanye.”</p>
+          <div>
+            <PhotoBanner
+              src="https://images.pexels.com/photos/3023893/pexels-photo-3023893.jpeg?auto=compress&cs=tinysrgb&w=1200"
+              alt="Abagore babiri b'Abanyafurika bamwenyura bari kumwe"
+              credit="Landry Yao / Pexels"
+              creditHref="https://www.pexels.com/photo/two-women-next-to-each-other-3023893/"
+            />
+            <div className="mt-4 rounded-2xl bg-kizere-forest p-6 text-white">
+              <p className="text-sm font-bold uppercase tracking-widest text-kizere-mint">Ubutumwa bwacu</p>
+              <p className="mt-3 text-xl font-bold leading-relaxed">“Ijwi ryawe rifite agaciro. Ukwiriye kubahwa, kumvwa no kugira amahitamo atekanye.”</p>
+            </div>
           </div>
         </div>
       </section>

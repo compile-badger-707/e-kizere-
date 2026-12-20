@@ -34,11 +34,21 @@ export default function HomePage() {
               <a href="#help" className="rounded-xl border border-kizere-forest bg-white px-6 py-3 font-bold text-kizere-forest">Shaka ubufasha</a>
             </div>
           </div>
-          <div className="rounded-3xl bg-kizere-forest p-9 text-white shadow-xl md:p-12">
-            <div className="text-5xl text-kizere-gold">♡</div>
-            <p className="mt-10 text-3xl font-bold leading-snug">“Intambwe ntoya na yo ishobora gutangira urugendo rushya.”</p>
-            <p className="mt-5 text-kizere-mint">— E-Kizere</p>
+          <div className="relative overflow-hidden rounded-3xl bg-kizere-forest shadow-xl">
+            <img
+              src="https://images.pexels.com/photos/27582213/pexels-photo-27582213.jpeg?auto=compress&cs=tinysrgb&w=1200"
+              alt="Urubyiruko rwo mu Rwanda ruri kumwe"
+              className="h-[360px] w-full object-cover md:h-[480px]"
+              loading="eager"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-kizere-forest/95 via-kizere-forest/20 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 p-7 text-white md:p-9">
+              <span className="inline-flex rounded-full bg-white/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white backdrop-blur">Umuryango · Icyizere · Ubufasha</span>
+              <p className="mt-4 max-w-md text-2xl font-bold leading-snug md:text-3xl">“Intambwe ntoya na yo ishobora gutangira urugendo rushya.”</p>
+              <p className="mt-3 text-sm text-kizere-mint">— E-Kizere</p>
+            </div>
           </div>
+          <p className="text-right text-xs text-gray-500 md:col-start-2">Ifoto: Kwizera Theogene / <a className="underline" href="https://www.pexels.com/photo/three-young-people-posing-for-a-photo-together-27582213/" target="_blank" rel="noreferrer">Pexels</a></p>
         </div>
       </section>
 

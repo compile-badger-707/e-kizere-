@@ -37,7 +37,7 @@ export default function HomePage() {
           <div className="relative overflow-hidden rounded-3xl bg-kizere-forest shadow-xl">
             <img
               src="https://images.pexels.com/photos/27582213/pexels-photo-27582213.jpeg?auto=compress&cs=tinysrgb&w=1200"
-              alt="Urubyiruko rwo mu Rwanda ruri kumwe"
+              alt="Urubyiruko rw’inshuti ruri kumwe mu munezero"
               className="h-[360px] w-full object-cover md:h-[480px]"
               loading="eager"
             />

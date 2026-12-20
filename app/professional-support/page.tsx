@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import PhotoBanner from "../components/PhotoBanner";
 import { useMemo, useState } from "react";
 
 type Professional = {
@@ -80,7 +81,8 @@ export default function ProfessionalSupportPage() {
       </header>
 
       <section className="bg-gradient-to-br from-kizere-cream to-kizere-mint px-5 py-14 md:py-18">
-        <div className="mx-auto max-w-6xl">
+        <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-2 md:items-center">
+          <div>
           <span className="inline-flex rounded-full bg-white px-4 py-2 text-sm font-bold text-kizere-green">E-Kizere Professional Support · Inkingi ya gatanu</span>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <span className="text-5xl" aria-hidden="true">🤝</span>
@@ -88,6 +90,13 @@ export default function ProfessionalSupportPage() {
           </div>
           <h1 className="mt-5 max-w-3xl text-4xl font-black leading-tight text-kizere-forest md:text-5xl">Shaka ubufasha bw'inzobere mu cyubahiro no mu mutekano.</h1>
           <p className="mt-5 max-w-2xl text-lg leading-8 text-gray-700">Aha ni ho umukoresha azashobora gushakisha inzobere, kureba umwirondoro wayo no gusaba gahunda yo kuganira, igihe serivisi izaba yatangiye.</p>
+          </div>
+          <PhotoBanner
+            src="https://images.pexels.com/photos/5699451/pexels-photo-5699451.jpeg?auto=compress&cs=tinysrgb&w=1200"
+            alt="Umujyanama w'umugore ateze amatwi umuntu mu biro bituje"
+            credit="Alex Green / Pexels"
+            creditHref="https://www.pexels.com/photo/black-patient-and-psychologist-discussing-problem-in-office-5699451/"
+          />
         </div>
       </section>
 

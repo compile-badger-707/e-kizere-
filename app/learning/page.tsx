@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import PhotoBanner from "../components/PhotoBanner";
 
 const lessons = [
   {
@@ -118,6 +119,13 @@ export default function LearningPage() {
 
       <section className="bg-gradient-to-br from-kizere-cream to-kizere-mint px-5 py-16 md:py-20">
         <div className="mx-auto max-w-4xl text-center">
+          <PhotoBanner
+            className="mb-8"
+            src="https://images.pexels.com/photos/39523813/pexels-photo-39523813.jpeg?auto=compress&cs=tinysrgb&w=1200"
+            alt="Abanyeshuri bo muri Afurika bakurikiye isomo mu ishuri"
+            credit="Constantin Amani / Pexels"
+            creditHref="https://www.pexels.com/photo/african-classroom-with-engaged-students-39523813/"
+          />
           <p className="font-bold uppercase tracking-widest text-kizere-green">E-Kizere Learning Center</p>
           <h1 className="mt-4 text-4xl font-black leading-tight text-kizere-forest md:text-5xl">Ubumenyi ni intambwe igana ku mpinduka.</h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-gray-600">Amasomo magufi agufasha kwiyimenya, kwiyitaho, kubaka umubano mwiza no kumenya aho washakira ubufasha.</p>

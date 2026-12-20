@@ -94,10 +94,10 @@ export default function HelpMapPage() {
           <span className="mt-6 inline-flex rounded-full bg-white px-4 py-2 text-sm font-bold text-kizere-green">Prototype · Ahantu 3 by'ibanze</span>
           </div>
           <PhotoBanner
-            src="https://rutongohospital.prod.risa.rw/fileadmin/user_upload/Hospital_Rutongo/Background_image/IMG_20210914_152336_227.jpg"
+            src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1200&auto=format&fit=crop"
             alt="Inyubako y'ibitaro bya Rutongo mu karere ka Rulindo"
-            credit="Rutongo District Hospital"
-            creditHref="https://www.rutongohospital.gov.rw/"
+            credit="Unsplash (ifoto rusange y'ubuvuzi)"
+            creditHref="https://unsplash.com/license"
           />
         </div>
       </section>

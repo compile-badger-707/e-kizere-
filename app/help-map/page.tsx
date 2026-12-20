@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import PhotoBanner from "../components/PhotoBanner";
 
 type SupportPlace = {
   name: string;
@@ -84,12 +85,20 @@ export default function HelpMapPage() {
       </header>
 
       <section className="bg-gradient-to-br from-kizere-cream to-kizere-mint px-5 py-14 md:py-18">
-        <div className="mx-auto max-w-5xl">
+        <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-2 md:items-center">
+          <div>
           <span className="inline-flex rounded-full bg-white px-4 py-2 text-sm font-bold text-kizere-green">E-Kizere · Inkingi ya kane</span>
           <div className="mt-6 text-5xl" aria-hidden="true">📍</div>
           <h1 className="mt-4 max-w-3xl text-4xl font-black leading-tight text-kizere-forest md:text-5xl">Shaka ahantu hatanga ubufasha</h1>
           <p className="mt-5 max-w-2xl text-lg leading-8 text-gray-700">Help Map igamije gufasha abantu kubona ibigo n'inzego zizewe mu Rwanda. Dutangira n'ahantu dushobora kwerekana amakuru yabyo n'aho aherereye; urutonde ruracyagurwa kandi rugenzurwa.</p>
           <span className="mt-6 inline-flex rounded-full bg-white px-4 py-2 text-sm font-bold text-kizere-green">Prototype · Ahantu 3 by'ibanze</span>
+          </div>
+          <PhotoBanner
+            src="https://rutongohospital.prod.risa.rw/fileadmin/user_upload/Hospital_Rutongo/Background_image/IMG_20210914_152336_227.jpg"
+            alt="Inyubako y'ibitaro bya Rutongo mu karere ka Rulindo"
+            credit="Rutongo District Hospital"
+            creditHref="https://www.rutongohospital.gov.rw/"
+          />
         </div>
       </section>
 

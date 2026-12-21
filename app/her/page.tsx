@@ -110,12 +110,7 @@ export default function HerPage() {
 
   return (
     <main className="min-h-screen bg-kizere-cream">
-      <header className="border-b border-gray-200 bg-white">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-5">
-          <Link href="/" className="text-xl font-extrabold text-kizere-forest">♡ E-Kizere</Link>
-          <Link href="/" className="text-sm font-bold text-kizere-green">← Ahabanza</Link>
-        </div>
-      </header>
+
 
       <section className="bg-gradient-to-br from-kizere-cream to-kizere-mint px-5 py-16 md:py-20">
         <div className="mx-auto grid max-w-5xl gap-10 md:grid-cols-2 md:items-center">

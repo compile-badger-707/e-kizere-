@@ -26,7 +26,7 @@ export default function SiteNavigation() {
           E-Kizere
         </Link>
 
-        <nav className="hidden items-center gap-4 lg:flex">
+        <nav className="hidden items-center gap-3 overflow-x-auto whitespace-nowrap xl:flex">
           {pillarLinks.map((item) => (
             <Link
               key={item.href}

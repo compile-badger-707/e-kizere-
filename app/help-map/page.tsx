@@ -12,7 +12,7 @@ const supportLines = [
     name: "Isange One Stop Centre — Rutongo District Hospital",
     detail: "Ubufasha ku bahuye n'ihohoterwa, harimo ubuvuzi n'ubufasha bwo mu mitekerereze. Hamagara mbere wemeze amasaha n'uko serivisi itangwa.",
     phone: "+250781730987",
-    website: "https://www.rutongohospital.gov.rw/1/services/clinical-service/isange-one-stop-center",
+    website: "https://www.rutongohospital.gov.rw/",
   },
   {
     name: "MIGEPROF",

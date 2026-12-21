@@ -19,11 +19,21 @@ export default function HomePage() {
       <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4">
           <a href="/" className="flex items-center gap-2 text-2xl font-black tracking-tight text-kizere-deep"><span className="grid h-9 w-9 place-items-center rounded-xl bg-kizere-teal text-white">♡</span>E-Kizere</a>
-          <nav className="hidden items-center gap-7 text-sm font-semibold text-slate-600 lg:flex">
+          <nav className="hidden items-center gap-5 text-sm font-semibold text-slate-600 lg:flex">
             <a className="hover:text-kizere-teal" href="#about">Ibitwerekeye</a>
-            <a className="hover:text-kizere-teal" href="#services">Serivisi zacu</a>
-            <a className="hover:text-kizere-teal" href="#approach">Uko dufasha</a>
-            <a className="hover:text-kizere-teal" href="#faq">Ibibazo</a>
+            <a className="hover:text-kizere-teal" href="/companion">AI Companion</a>
+            <a className="hover:text-kizere-teal" href="/her">E-Kizere HER</a>
+            <a className="hover:text-kizere-teal" href="/help-map">Help Map</a>
+            <details className="relative">
+              <summary className="cursor-pointer list-none hover:text-kizere-teal">Izindi serivisi ▾</summary>
+              <div className="absolute right-0 mt-3 grid min-w-56 gap-1 rounded-xl border border-slate-200 bg-white p-2 text-sm shadow-xl">
+                <a className="rounded-lg px-3 py-2 hover:bg-kizere-pale hover:text-kizere-teal" href="/community">E-Kizere Community</a>
+                <a className="rounded-lg px-3 py-2 hover:bg-kizere-pale hover:text-kizere-teal" href="/professional-support">Professional Support</a>
+                <a className="rounded-lg px-3 py-2 hover:bg-kizere-pale hover:text-kizere-teal" href="/learning">Learning Center</a>
+                <a className="rounded-lg px-3 py-2 hover:bg-kizere-pale hover:text-kizere-teal" href="#approach">Uko dufasha</a>
+                <a className="rounded-lg px-3 py-2 hover:bg-kizere-pale hover:text-kizere-teal" href="#faq">Ibibazo</a>
+              </div>
+            </details>
           </nav>
           <div className="flex items-center gap-2">
             <a href="/login" className="hidden rounded-xl border border-kizere-teal px-4 py-2.5 text-sm font-bold text-kizere-deep transition hover:bg-kizere-pale sm:inline-flex">Injira</a>

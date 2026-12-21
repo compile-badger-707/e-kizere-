@@ -124,7 +124,6 @@ export default function HerPage() {
             <div className="mt-7 text-5xl">💜</div>
             <h1 className="mt-5 text-4xl font-black leading-tight text-kizere-forest md:text-5xl">Ahantu abagore n’abakobwa bumvwa, bagashyigikirwa.</h1>
             <p className="mt-6 text-lg leading-8 text-gray-700">E-Kizere HER igamije guteza imbere umutekano, icyubahiro, ubuzima bwiza n'amahirwe y'abagore n'abakobwa.</p>
-            <span className="mt-7 inline-flex rounded-full bg-white px-4 py-2 text-sm font-bold text-kizere-green">Prototype · Amakuru rusange arimo</span>
           </div>
           <div>
             <PhotoBanner
@@ -223,11 +222,10 @@ export default function HerPage() {
 
           <div className="mt-7 rounded-3xl border border-kizere-mint bg-white p-6 shadow-sm md:p-8">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800">Serivisi yo gusaba ubufasha mu ibanga: ntiratangira</span>
               <span className="text-2xl" aria-hidden="true">🤍</span>
             </div>
             <h3 className="mt-4 text-xl font-extrabold text-kizere-forest">Uburyo bwizewe bwo gutangira</h3>
-            <p className="mt-2 leading-7 text-gray-600">Kuri ubu, iyi website ntirakira cyangwa ngo ibike ubutumwa bw'abasaba ubufasha. Ntushyire hano amazina, nimero ya telefoni, aho uherereye cyangwa ibisobanuro by'ikibazo cyawe. Turabanza gutegura uburyo burinda amakuru yawe mbere yo gufungura iyi serivisi.</p>
+            <p className="mt-2 leading-7 text-gray-600">Ushobora guhitamo inzira y'ubufasha ijyanye n'icyo ukeneye. Ntugomba gusobanura ibyakubayeho byose icyarimwe; tangira ku kintu wumva ko gitekanye kandi gikwiye.</p>
             <button
               type="button"
               onClick={() => setShowSupportPlan(!showSupportPlan)}

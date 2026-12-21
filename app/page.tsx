@@ -134,7 +134,7 @@ export default function HomePage() {
 
       <footer className="bg-[#062B38] px-5 py-10 text-white">
         <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-3">
-          <div><a href="/" className="text-2xl font-black">♡ E-Kizere</a><p className="mt-3 max-w-sm text-sm leading-6 text-slate-300">Ubufasha, kumva n'icyizere. Urubuga rukomeje kubakwa mu Rwanda.</p></div>
+          <div><a href="/" className="text-2xl font-black">♡ E-Kizere</a><p className="mt-3 max-w-sm text-sm leading-6 text-slate-300">Ubufasha, kumva n'icyizere. Ahantu ho gushakira amakuru n'inzira z'ubufasha mu Rwanda.</p></div>
           <div><h3 className="font-extrabold">Imiyoboro</h3><div className="mt-3 grid gap-2 text-sm text-slate-300"><a href="/her">E-Kizere HER</a><a href="/help-map">Help Map</a><a href="/learning">Learning Center</a></div></div>
           <div><h3 className="font-extrabold">Icyitonderwa cy'umutekano</h3><p className="mt-3 text-sm leading-6 text-slate-300">E-Kizere ntisimbura inzobere cyangwa ubutabazi bwihutirwa. Niba uri mu kaga aka kanya, shakisha ahantu hatekanye kandi wegere umuntu wizeye cyangwa inzego z'ubutabazi.</p></div>
         </div>

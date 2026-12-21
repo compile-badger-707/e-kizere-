@@ -39,7 +39,7 @@ export default function SiteNavigation() {
           ))}
         </nav>
 
-        <details className="relative lg:hidden">
+        <details className="relative xl:hidden">
           <summary className="cursor-pointer list-none rounded-xl border border-[#2A9D8F] px-4 py-2 text-sm font-bold text-[#264653]">
             Serivisi ▾
           </summary>

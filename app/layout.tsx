@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import SiteNavigation from "./components/SiteNavigation";
 
 export const metadata: Metadata = {
   title: "E-Kizere | Icyizere gitangirira hano",
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="rw">
-      <body>{children}</body>
+      <body><SiteNavigation />{children}</body>
     </html>
   );
 }

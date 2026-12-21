@@ -63,9 +63,6 @@ export default function CompanionPage() {
             <p className="mt-3 max-w-xl leading-7 text-kizere-mint">
               Umufasha wo kuganira, gutekereza no kubona amakuru rusange mu buryo bwubaha umuntu.
             </p>
-            <span className="mt-5 inline-flex rounded-full bg-white/15 px-3 py-1 text-xs font-bold">
-              Icyiciro cy&apos;igerageza
-            </span>
           </header>
 
           <div className="space-y-6 px-5 py-7 sm:px-9">
@@ -175,9 +172,7 @@ export default function CompanionPage() {
             </section>
 
             <p className="text-center text-xs leading-5 text-gray-500">
-              Ubutumwa ntibubikwa muri database ya E-Kizere muri iyi prototype. Bwoherezwa kuri serivisi
-              ya AI kugira ngo itange igisubizo; reba amabwiriza y&apos;ibanga ya serivisi ikoreshwa.
-              Ibiganiro bigaragara kuri iki gikoresho gusa kandi bishobora kuzimira igihe refresh ikozwe.
+              Ibiganiro byo kuri iyi paji biguma muri browser ukoresha kandi bishobora kuzimira igihe refresh ikozwe. Ubutumwa bwoherezwa kuri serivisi ya AI kugira ngo itange igisubizo. Ntutange amakuru akuranga cyangwa ay’ibanga.
             </p>
           </div>
         </section>

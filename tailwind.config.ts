@@ -9,17 +9,17 @@ const config: Config = {
     extend: {
       colors: {
         kizere: {
-          deep: "#073B4C",
-          forest: "#073B4C",
-          teal: "#176B87",
-          green: "#176B87",
-          blue: "#247B91",
-          soft: "#DCEEF2",
-          pale: "#F1F7F8",
-          mint: "#DCEEF2",
-          cream: "#F5F7F8",
-          ink: "#172B35",
-          gold: "#F97360"
+          deep: "#264653",
+          forest: "#264653",
+          teal: "#2A9D8F",
+          green: "#2A9D8F",
+          blue: "#74D3CE",
+          soft: "#D1F4F2",
+          pale: "#F5FFFE",
+          mint: "#D1F4F2",
+          cream: "#F5FFFE",
+          ink: "#264653",
+          gold: "#74D3CE"
         }
       }
     }

@@ -41,7 +41,7 @@ export async function POST(request: NextRequest) {
   const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey) {
     return NextResponse.json(
-      { error: "AI Companion ntirashyirwamo API key. Iki gice kiracyategurwa." },
+      { error: "AI Companion ntishoboye kwakira ubutumwa muri aka kanya. Ongera ugerageze nyuma cyangwa ukoreshe Help Map ushake ubufasha." },
       { status: 503 },
     );
   }

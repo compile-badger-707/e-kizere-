@@ -7,8 +7,8 @@ const organizations = [
     area: "Rulindo · Intara y'Amajyaruguru",
     description: "Ubufasha ku bahuye n'ihohoterwa, harimo kwakirwa, ubuvuzi n'ubufasha bwo mu mitekerereze. Hamagara mbere wemeze ko serivisi iboneka n'amasaha.",
     phone: "+250781730987",
-    link: "https://www.rutongohospital.gov.rw/1/services/clinical-service/isange-one-stop-center",
-    linkText: "Amakuru ya Isange kuri Rutongo Hospital"
+    link: "https://www.rutongohospital.gov.rw/",
+    linkText: "Urubuga rwa Rutongo Hospital — amakuru ya Isange"
   },
   {
     name: "RIB — Rwanda Investigation Bureau",

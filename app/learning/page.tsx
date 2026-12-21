@@ -110,12 +110,7 @@ export default function LearningPage() {
 
   return (
     <main className="min-h-screen bg-kizere-cream">
-      <header className="border-b border-gray-200 bg-white">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
-          <a href="/" className="text-2xl font-extrabold text-kizere-forest">♡ E-Kizere</a>
-          <a href="/" className="rounded-xl border border-kizere-forest px-4 py-2 text-sm font-bold text-kizere-forest">← Ahabanza</a>
-        </div>
-      </header>
+
 
       <section className="bg-gradient-to-br from-kizere-cream to-kizere-mint px-5 py-16 md:py-20">
         <div className="mx-auto max-w-4xl text-center">

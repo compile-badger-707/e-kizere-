@@ -20,8 +20,8 @@ export default function HomePage() {
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4">
           <a href="/" className="flex items-center gap-2 text-2xl font-black tracking-tight text-kizere-deep"><span className="grid h-9 w-9 place-items-center rounded-xl bg-kizere-teal text-white">♡</span>E-Kizere</a>
           <nav aria-label="Inkingi za E-Kizere" className="hidden items-center gap-3 overflow-x-auto whitespace-nowrap text-xs font-bold text-slate-600 xl:flex">
-            <a className="hover:text-kizere-teal" href="/community">Community</a>
-            <a className="hover:text-kizere-teal" href="/her">HER</a>
+            <a className="hover:text-kizere-teal" href="/community">E-Kizere Community</a>
+            <a className="hover:text-kizere-teal" href="/her">E-Kizere HER</a>
             <a className="hover:text-kizere-teal" href="/companion">AI Companion</a>
             <a className="hover:text-kizere-teal" href="/help-map">Help Map</a>
             <a className="hover:text-kizere-teal" href="/professional-support">Professional Support</a>

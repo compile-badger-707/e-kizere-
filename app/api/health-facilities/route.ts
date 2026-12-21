@@ -16,24 +16,17 @@ const LAYERS = [
 export async function GET() {
   try {
     const all: Array<{
-      id: string;
-      name: string;
-      type: string;
-      district: string;
-      province: string;
-      latitude: number;
-      longitude: number;
-      category: string;
-      source: string;
+      id: string; name: string; type: string; district: string; province: string;
+      latitude: number; longitude: number; category: string; source: string;
     }> = [];
 
     for (const layer of LAYERS) {
       let offset = 0;
-      for (let page = 0; page < 5; page += 1) {
-        const url = new URL(`${SERVICE}/${layer.id}/query`);
+      for (let page = 0; page < 10; page += 1) {
+        const url = new URL(SERVICE + "/" + layer.id + "/query");
         url.search = new URLSearchParams({
           where: "1=1",
-          outFields: "*",
+          outFields: "objectid,facility_code,facility_name,province_name,district_name,latitude,longitude,type,category",
           returnGeometry: "true",
           outSR: "4326",
           resultOffset: String(offset),
@@ -42,44 +35,44 @@ export async function GET() {
           f: "geojson",
         }).toString();
 
-        const response = await fetch(url, {
-          next: { revalidate: 43200 },
-          headers: { Accept: "application/geo+json, application/json" },
-        });
-        if (!response.ok) throw new Error(`Health facilities source returned ${response.status}`);
+        const response = await fetch(url, { next: { revalidate: 43200 } });
+        if (!response.ok) throw new Error("GIS source returned " + response.status);
         const data = await response.json();
+        if (data.error) throw new Error(data.error.message || "GIS query failed");
         const features = Array.isArray(data.features) ? data.features : [];
+
         for (const feature of features) {
           const p = feature.properties ?? {};
-          const coordinates = feature.geometry?.coordinates ?? [];
-          const longitude = Number(p.longitude ?? coordinates[0]);
-          const latitude = Number(p.latitude ?? coordinates[1]);
-          const name = String(p.facility_name ?? p.Hospital_Name ?? p.Health_Center_Name ?? p.name ?? "").trim();
+          const coords = feature.geometry?.coordinates ?? [];
+          const latitude = Number(p.latitude ?? coords[1]);
+          const longitude = Number(p.longitude ?? coords[0]);
+          const name = String(p.facility_name ?? "").trim();
           if (!name || !Number.isFinite(latitude) || !Number.isFinite(longitude)) continue;
           if (latitude < -3.2 || latitude > -0.8 || longitude < 28.5 || longitude > 31.2) continue;
           all.push({
-            id: `${layer.id}-${p.objectid ?? p.OBJECTID ?? p.facility_code ?? all.length}`,
+            id: layer.id + "-" + (p.objectid ?? p.facility_code ?? all.length),
             name,
-            type: String(p.type ?? p.category ?? p.hf_type ?? layer.label ?? "Ikigo cy'ubuzima"),
-            district: String(p.district_name ?? p.District ?? p.district ?? ""),
-            province: String(p.province_name ?? p.Province ?? p.province ?? ""),
+            type: String(p.type || p.category || layer.label),
+            district: String(p.district_name || ""),
+            province: String(p.province_name || ""),
             latitude,
             longitude,
-            category: String(p.category ?? ""),
+            category: String(p.category || ""),
             source: "Rwanda Health Facilities GIS",
           });
         }
         offset += features.length;
-        if (features.length < 2000 || !data.exceededTransferLimit) break;
+        if (features.length < 2000) break;
       }
     }
 
     const unique = Array.from(new Map(all.map((item) => [item.id, item])).values());
     return NextResponse.json(
-      { facilities: unique, count: unique.length, source: "Rwanda Health Facilities GIS / Rwanda Master Health Facility Registry" },
+      { facilities: unique, count: unique.length, source: "Rwanda Health Facilities GIS" },
       { headers: { "Cache-Control": "public, s-maxage=43200, stale-while-revalidate=86400" } }
     );
-  } catch {
+  } catch (error) {
+    console.error("Health facilities lookup failed:", error);
     return NextResponse.json(
       { error: "Amakuru y'ibigo by'ubuzima ntiyabonetse muri aka kanya. Ongera ugerageze nyuma." },
       { status: 502 }

@@ -91,7 +91,7 @@ export default function HelpMapPage() {
           <div className="mt-6 text-5xl" aria-hidden="true">📍</div>
           <h1 className="mt-4 max-w-3xl text-4xl font-black leading-tight text-kizere-forest md:text-5xl">Shaka ahantu hatanga ubufasha</h1>
           <p className="mt-5 max-w-2xl text-lg leading-8 text-gray-700">Help Map igamije gufasha abantu kubona ibigo n'inzego zizewe mu Rwanda. Dutangira n'ahantu dushobora kwerekana amakuru yabyo n'aho aherereye; urutonde ruracyagurwa kandi rugenzurwa.</p>
-          <span className="mt-6 inline-flex rounded-full bg-white px-4 py-2 text-sm font-bold text-kizere-green">Prototype · Ahantu 3 by'ibanze</span>
+          <span className="mt-6 inline-flex rounded-full bg-white px-4 py-2 text-sm font-bold text-kizere-green">Ibigo by'ubuzima n'ubufasha mu Rwanda</span>
           </div>
           <PhotoBanner
             src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1200&auto=format&fit=crop"
@@ -113,12 +113,12 @@ export default function HelpMapPage() {
           <div className="border-b border-[#D1F4F2] bg-[#F5FFFE] p-5 sm:p-6">
             <p className="text-xs font-extrabold uppercase tracking-widest text-[#2A9D8F]">Ikarita y'u Rwanda</p>
             <h2 className="mt-2 text-2xl font-black text-[#264653]">Reba u Rwanda n'aho ubufasha bushobora kuboneka</h2>
-            <p className="mt-2 text-sm leading-6 text-[#264653]">Iyi ni ikarita nyayo ya OpenStreetMap igaragaza u Rwanda n'uturere turukikije. Ahantu E-Kizere imaze gushyira ku rutonde turayerekana hasi; kanda kuri “Reba aho giherereye” kugira ngo ufungure aho hantu kuri map.</p>
+            <p className="mt-2 text-sm leading-6 text-[#264653]">Ikarita n'urutonde byaturutse muri Rwanda Master Health Facility Registry ya Minisiteri y'Ubuzima. Ushobora gushakisha ibigo, kureba ubwoko bwabyo n'akarere biherereyemo.</p>
           </div>
-          <iframe title="Ikarita y'u Rwanda kuri OpenStreetMap" src="https://www.openstreetmap.org/export/embed.html?bbox=28.8%2C-2.9%2C30.9%2C-1.0&layer=mapnik" className="h-[360px] w-full border-0 sm:h-[480px]" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+          <iframe title="Ikarita y'u Rwanda kuri OpenStreetMap" src="https://facilities.moh.gov.rw/facilities" className="h-[360px] w-full border-0 sm:h-[480px]" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
           <div className="flex flex-wrap items-center justify-between gap-3 p-4 text-sm">
-            <span className="text-gray-600">Ikarita y'ibanze: OpenStreetMap. Ntabwo ari urutonde rw'ibigo byose byemejwe.</span>
-            <a href="https://www.openstreetmap.org/#map=8/-1.9403/29.8739" target="_blank" rel="noopener noreferrer" className="font-bold text-[#2A9D8F] underline">Fungura ikarita yose ↗</a>
+            <span className="text-gray-600">Inkomoko: Rwanda Master Health Facility Registry, Minisiteri y'Ubuzima.</span>
+            <a href="https://facilities.moh.gov.rw/facilities" target="_blank" rel="noopener noreferrer" className="font-bold text-[#2A9D8F] underline">Fungura registry y'ibigo byose ↗</a>
           </div>
         </section>
 
@@ -166,11 +166,11 @@ export default function HelpMapPage() {
 
         <section className="mt-10 rounded-2xl border border-gray-200 bg-white p-6">
           <h2 className="text-lg font-extrabold text-kizere-forest">Icyitonderwa ku makuru</h2>
-          <p className="mt-2 text-sm leading-6 text-gray-600">E-Kizere ntiragenzura ku giti cyayo buri serivisi, abakozi cyangwa amasaha y'ibigo. Amakuru yerekanwa ashingiye ku mbuga z'ibigo byavuzwe kandi ashobora guhinduka. Hamagara ikigo mbere yo kujyayo. Kugaragara hano ntibivuze ko ikigo gifitanye ubufatanye na E-Kizere. Ntiturasoza kugenzura no kwemeza urutonde rw'igihugu hose.</p>
+          <p className="mt-2 text-sm leading-6 text-gray-600">Amakuru y'ibigo by'ubuzima akomoka muri Rwanda Master Health Facility Registry ya Minisiteri y'Ubuzima. Amakuru amwe ashobora guhinduka cyangwa kubura telefone; hamagara ikigo mbere yo kujyayo. Kugaragara kuri registry ntibivuze ko ikigo gifitanye ubufatanye na E-Kizere.</p>
         </section>
       </section>
 
-      <footer className="bg-kizere-forest px-5 py-7 text-center text-xs text-white">E-Kizere Help Map · Prototype iri kubakwa</footer>
+      <footer className="bg-kizere-forest px-5 py-7 text-center text-xs text-white">E-Kizere Help Map · Rwanda</footer>
     </main>
   );
 }

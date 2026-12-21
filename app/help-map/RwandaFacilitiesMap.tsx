@@ -20,9 +20,9 @@ declare global {
 
 const districts = [
   "Bugesera","Burera","Gakenke","Gasabo","Gatsibo","Gicumbi","Gisagara","Huye","Kamonyi","Karongi",
-  "Kayonza","Kicukiro"," of Nyarugenge","Kirehe","Muhanga","Ngoma","Ngororero","Nyabihu","Nyagatare",
+  "Kayonza","Kicukiro","Kirehe","Muhanga","Ngoma","Ngororero","Nyabihu","Nyagatare",
   "Nyamagabe","Nyamasheke","Nyanza","Nyarugenge","Nyaruguru","Rubavu","Ruhango","Rulindo","Rusizi","Rutsiro","Rwamagana"
-].filter((value) => value !== " of Nyarugenge");
+];
 
 export default function RwandaFacilitiesMap() {
   const mapElement = useRef<HTMLDivElement>(null);

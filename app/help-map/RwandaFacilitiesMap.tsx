@@ -3,26 +3,22 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
 type Facility = {
-  id: string;
-  name: string;
-  type: string;
-  district: string;
-  province: string;
-  latitude: number;
-  longitude: number;
-  category: string;
-  source: string;
+  id: string; name: string; type: string; district: string; province: string;
+  latitude: number; longitude: number; category: string; source: string;
 };
 
-declare global {
-  interface Window { L?: any; }
-}
+declare global { interface Window { L?: any; } }
 
 const districts = [
   "Bugesera","Burera","Gakenke","Gasabo","Gatsibo","Gicumbi","Gisagara","Huye","Kamonyi","Karongi",
   "Kayonza","Kicukiro","Kirehe","Muhanga","Musanze","Ngoma","Ngororero","Nyabihu","Nyagatare",
   "Nyamagabe","Nyamasheke","Nyanza","Nyarugenge","Nyaruguru","Rubavu","Ruhango","Rulindo","Rusizi","Rutsiro","Rwamagana"
 ];
+
+function normalizeDistrict(value: string) {
+  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase()
+    .replace(/\bdistrict\b/g, "").replace(/\bakarere ka\b/g, "").replace(/\s+/g, " ").trim();
+}
 
 export default function RwandaFacilitiesMap() {
   const mapElement = useRef<HTMLDivElement>(null);
@@ -65,10 +61,16 @@ export default function RwandaFacilitiesMap() {
       if (cancelled || !window.L || !mapElement.current || mapInstance.current) return;
       const L = window.L;
       const map = L.map(mapElement.current, { scrollWheelZoom: false }).setView([-1.94, 29.87], 8);
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      const satellite = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+        attribution: "Tiles &copy; Esri — Source: Esri, Maxar, Earthstar Geographics",
+        maxZoom: 19,
+      });
+      const street = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-        maxZoom: 18,
-      }).addTo(map);
+        maxZoom: 19,
+      });
+      satellite.addTo(map);
+      L.control.layers({ "Ifoto yo mu kirere": satellite, "Ikarita isanzwe": street }, undefined, { position: "topright" }).addTo(map);
       mapInstance.current = map;
       markersLayer.current = L.layerGroup().addTo(map);
       setMapReady(true);
@@ -94,7 +96,7 @@ export default function RwandaFacilitiesMap() {
   const filtered = useMemo(() => {
     const term = query.trim().toLocaleLowerCase();
     return facilities.filter((item) => {
-      const matchesDistrict = district === "Akarere kose" || item.district.toLocaleLowerCase() === district.toLocaleLowerCase();
+      const matchesDistrict = district === "Akarere kose" || normalizeDistrict(item.district) === normalizeDistrict(district);
       const matchesType = type === "Byose" || item.type.toLocaleLowerCase().includes(type.toLocaleLowerCase()) || item.category.toLocaleLowerCase().includes(type.toLocaleLowerCase());
       const text = [item.name, item.type, item.district, item.province].join(" ").toLocaleLowerCase();
       return matchesDistrict && matchesType && (!term || text.includes(term));
@@ -109,20 +111,18 @@ export default function RwandaFacilitiesMap() {
     filtered.forEach((item) => {
       const marker = L.circleMarker([item.latitude, item.longitude], {
         radius: item.type.toLocaleLowerCase().includes("hospital") || item.type.toLocaleLowerCase().includes("ibitaro") ? 6 : 4,
-        color: "#264653",
-        weight: 1,
-        fillColor: "#2A9D8F",
-        fillOpacity: 0.85,
+        color: "#264653", weight: 1, fillColor: "#2A9D8F", fillOpacity: 0.85,
       });
-      marker.bindPopup(`<strong>${item.name.replace(/[&<>"']/g, "")}</strong><br/>${item.type.replace(/[&<>"']/g, "")}<br/>${item.district.replace(/[&<>"']/g, "")}, Rwanda`);
+      marker.bindPopup("<strong>" + item.name.replace(/[&<>"']/g, "") + "</strong><br/>" +
+        item.type.replace(/[&<>"']/g, "") + "<br/>" +
+        item.district.replace(/[&<>"']/g, "") + ", Rwanda");
       marker.addTo(layer);
     });
   }, [filtered, mapReady]);
 
   function focusFacility(item: Facility) {
     mapInstance.current?.setView([item.latitude, item.longitude], 15);
-    const L = window.L;
-    if (L && markersLayer.current) {
+    if (window.L && markersLayer.current) {
       markersLayer.current.eachLayer((marker: any) => {
         const point = marker.getLatLng();
         if (Math.abs(point.lat - item.latitude) < 0.00001 && Math.abs(point.lng - item.longitude) < 0.00001) marker.openPopup();
@@ -148,18 +148,21 @@ export default function RwandaFacilitiesMap() {
         </label>
       </div>
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-sm">
-        <p className="font-bold text-[#264653]" aria-live="polite">{loading ? "Turimo gushaka ibigo..." : `Ibigo ${filtered.length} byabonetse`}</p>
+        <p className="font-bold text-[#264653]" aria-live="polite">{loading ? "Turimo gushaka ibigo..." : "Ibigo " + filtered.length + " byabonetse"}</p>
         <button type="button" onClick={() => { setQuery(""); setDistrict("Akarere kose"); setType("Byose"); mapInstance.current?.setView([-1.94, 29.87], 8); }} className="rounded-full border border-[#2A9D8F] px-4 py-2 font-bold text-[#264653]">Subiza ku ntangiriro</button>
       </div>
       {error && <p role="alert" className="mt-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-950">{error}</p>}
-      <div ref={mapElement} className="mt-4 h-[420px] w-full rounded-2xl border border-[#D1F4F2] bg-[#EAF6F5] sm:h-[560px]" aria-label="Ikarita y'u Rwanda igaragaza ibigo by'ubuzima" />
-      <p className="mt-2 text-xs leading-5 text-gray-500">Kanda ku kadomo kari ku ikarita kugira ngo ubone izina ry'ikigo. Amakuru y'ibigo atangwa n'ububiko bwa GIS bw'ibigo by'ubuzima mu Rwanda; si urutonde rw'ibigo by'ubufasha bwo mu mutwe byonyine.</p>
+      <div className="mt-4 overflow-hidden rounded-2xl border border-[#D1F4F2]">
+        <div className="bg-[#264653] px-4 py-2 text-sm font-bold text-white">Ikarita y'u Rwanda · Ifoto yo mu kirere n'imihanda</div>
+        <div ref={mapElement} className="h-[420px] w-full bg-[#EAF6F5] sm:h-[560px]" aria-label="Ikarita y'u Rwanda igaragaza ibigo by'ubuzima" />
+      </div>
+      <p className="mt-2 text-xs leading-5 text-gray-500">Hinduranya hagati y'ifoto yo mu kirere n'ikarita isanzwe ukoresheje akamenyetso kari hejuru iburyo. Kanda ku kadomo kari ku ikarita kugira ngo ubone izina ry'ikigo. Amakuru aturuka muri Rwanda Health Facilities GIS.</p>
       <div className="mt-5 grid gap-3 sm:grid-cols-2">
         {filtered.slice(0, 40).map((item) => (
           <button key={item.id} type="button" onClick={() => focusFacility(item)} className="rounded-xl border border-[#D1F4F2] bg-white p-4 text-left transition hover:border-[#2A9D8F] hover:shadow-sm">
             <span className="text-xs font-bold uppercase tracking-wide text-[#2A9D8F]">{item.type}</span>
             <span className="mt-1 block font-extrabold text-[#264653]">{item.name}</span>
-            <span className="mt-1 block text-sm text-gray-600">{item.district}{item.province ? ` · ${item.province}` : ""}</span>
+            <span className="mt-1 block text-sm text-gray-600">{item.district}{item.province ? " · " + item.province : ""}</span>
             <span className="mt-2 inline-block text-xs font-bold text-[#2A9D8F]">Erekeza ku ikarita →</span>
           </button>
         ))}

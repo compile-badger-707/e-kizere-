@@ -205,7 +205,7 @@ export default function LearningPage() {
       <section className="bg-kizere-mint px-5 py-14">
         <div className="mx-auto max-w-4xl">
           <h2 className="text-2xl font-extrabold text-kizere-forest">Ukeneye ubufasha burenze aya masomo?</h2>
-          <p className="mt-4 leading-7 text-gray-700">Izi nyigisho zitanga amakuru rusange gusa. Ntizisuzuma indwara, ntizivura kandi ntizisimbura ubufasha bw'inzobere. Ushobora kureba amakuru y'ubufasha kuri E-Kizere HER, Help Map cyangwa Professional Support. Ibyo bice na byo biracyari prototype kandi amakuru agomba kugenzurwa mbere yo kuyakoresha.</p>
+          <p className="mt-4 leading-7 text-gray-700">Izi nyigisho zitanga amakuru rusange gusa. Ntizisuzuma indwara, ntizivura kandi ntizisimbura ubufasha bw'inzobere. Ushobora kureba amakuru y'ubufasha kuri E-Kizere HER, Help Map cyangwa Professional Support. Ku makuru y'ibigo, aho biherereye n'uburyo bwo kubigeraho, reba amakuru yemewe kuri buri gice.</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a href="/her" className="rounded-xl bg-kizere-forest px-5 py-3 font-bold text-white">E-Kizere HER</a>
             <a href="/help-map" className="rounded-xl border border-kizere-forest bg-white px-5 py-3 font-bold text-kizere-forest">Help Map</a>

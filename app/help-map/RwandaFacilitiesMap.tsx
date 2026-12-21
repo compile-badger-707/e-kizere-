@@ -33,6 +33,7 @@ export default function RwandaFacilitiesMap() {
   const [district, setDistrict] = useState("Akarere kose");
   const [type, setType] = useState("Byose");
   const [loading, setLoading] = useState(true);
+  const [mapReady, setMapReady] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -70,6 +71,7 @@ export default function RwandaFacilitiesMap() {
       }).addTo(map);
       mapInstance.current = map;
       markersLayer.current = L.layerGroup().addTo(map);
+      setMapReady(true);
     };
     addCss();
     if (window.L) init();
@@ -115,7 +117,7 @@ export default function RwandaFacilitiesMap() {
       marker.bindPopup(`<strong>${item.name.replace(/[&<>"']/g, "")}</strong><br/>${item.type.replace(/[&<>"']/g, "")}<br/>${item.district.replace(/[&<>"']/g, "")}, Rwanda`);
       marker.addTo(layer);
     });
-  }, [filtered]);
+  }, [filtered, mapReady]);
 
   function focusFacility(item: Facility) {
     mapInstance.current?.setView([item.latitude, item.longitude], 15);

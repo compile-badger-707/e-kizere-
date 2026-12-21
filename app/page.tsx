@@ -27,7 +27,7 @@ export default function HomePage() {
             <a className="hover:text-kizere-teal" href="/professional-support">Professional Support</a>
             <a className="hover:text-kizere-teal" href="/learning">Learning Center</a>
           </nav>
-          <details className="relative lg:hidden">
+          <details className="relative xl:hidden">
             <summary className="cursor-pointer list-none rounded-xl border border-kizere-teal px-3 py-2 text-sm font-bold text-kizere-deep">Serivisi ▾</summary>
             <div className="absolute right-0 z-50 mt-2 grid min-w-56 gap-1 rounded-xl border border-slate-200 bg-white p-2 text-sm font-semibold text-slate-700 shadow-xl">
               <a className="rounded-lg px-3 py-2 hover:bg-kizere-pale" href="/companion">AI Companion</a>

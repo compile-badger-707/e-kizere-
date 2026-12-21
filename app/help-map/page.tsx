@@ -109,6 +109,19 @@ export default function HelpMapPage() {
           <a href="tel:3512" className="mt-3 inline-flex rounded-xl bg-kizere-forest px-4 py-2 text-sm font-bold text-white">Hamagara 3512</a>
         </div>
 
+        <section className="mt-10 overflow-hidden rounded-3xl border border-[#D1F4F2] bg-white shadow-sm">
+          <div className="border-b border-[#D1F4F2] bg-[#F5FFFE] p-5 sm:p-6">
+            <p className="text-xs font-extrabold uppercase tracking-widest text-[#2A9D8F]">Ikarita y'u Rwanda</p>
+            <h2 className="mt-2 text-2xl font-black text-[#264653]">Reba u Rwanda n'aho ubufasha bushobora kuboneka</h2>
+            <p className="mt-2 text-sm leading-6 text-[#264653]">Iyi ni ikarita nyayo ya OpenStreetMap igaragaza u Rwanda n'uturere turukikije. Ahantu E-Kizere imaze gushyira ku rutonde turayerekana hasi; kanda kuri “Reba aho giherereye” kugira ngo ufungure aho hantu kuri map.</p>
+          </div>
+          <iframe title="Ikarita y'u Rwanda kuri OpenStreetMap" src="https://www.openstreetmap.org/export/embed.html?bbox=28.8%2C-2.9%2C30.9%2C-1.0&layer=mapnik" className="h-[360px] w-full border-0 sm:h-[480px]" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+          <div className="flex flex-wrap items-center justify-between gap-3 p-4 text-sm">
+            <span className="text-gray-600">Ikarita y'ibanze: OpenStreetMap. Ntabwo ari urutonde rw'ibigo byose byemejwe.</span>
+            <a href="https://www.openstreetmap.org/#map=8/-1.9403/29.8739" target="_blank" rel="noopener noreferrer" className="font-bold text-[#2A9D8F] underline">Fungura ikarita yose ↗</a>
+          </div>
+        </section>
+
         <div className="mt-10">
           <h2 className="text-2xl font-extrabold text-kizere-forest">Ibigo n'inzego biri ku rutonde</h2>
           <p className="mt-2 text-sm leading-6 text-gray-600">Shakisha izina, akarere cyangwa ubwoko bwa serivisi. Kanda ku murongo w'ikigo urebe amakuru yacyo y'umwimerere.</p>
@@ -142,7 +155,7 @@ export default function HelpMapPage() {
                   <p><strong className="text-kizere-forest">Abagenewe:</strong> {place.audience}</p>
                 </div>
                 <div className="mt-5 flex flex-wrap gap-3">
-                  <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.address)}`} target="_blank" rel="noopener noreferrer" className="rounded-xl bg-kizere-forest px-4 py-2 text-sm font-bold text-white hover:bg-kizere-green">Reba aho giherereye ↗</a>
+                  <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${place.name}, ${place.address}, Rwanda`)}`} target="_blank" rel="noopener noreferrer" className="rounded-xl bg-kizere-forest px-4 py-2 text-sm font-bold text-white hover:bg-kizere-green">Reba aho giherereye ↗</a>
                   <a href={place.source} target="_blank" rel="noopener noreferrer" className="rounded-xl border border-kizere-forest px-4 py-2 text-sm font-bold text-kizere-forest hover:bg-kizere-cream">{place.sourceLabel} ↗</a>
                 </div>
               </article>

@@ -4,22 +4,22 @@
 
 :root {
   color-scheme: light;
-  --kizere-deep: #073B4C;
-  --kizere-teal: #176B87;
-  --kizere-blue: #247B91;
-  --kizere-soft: #DCEEF2;
-  --kizere-pale: #F1F7F8;
-  --kizere-ink: #172B35;
+  --kizere-deep: #264653;
+  --kizere-teal: #2A9D8F;
+  --kizere-blue: #74D3CE;
+  --kizere-soft: #D1F4F2;
+  --kizere-pale: #F5FFFE;
+  --kizere-ink: #264653;
 }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  background: #ffffff;
+  background: var(--kizere-pale);
   color: var(--kizere-ink);
   font-family: Arial, Helvetica, sans-serif;
 }
 a { color: inherit; text-decoration: none; }
 button, input, textarea, select { font: inherit; }
-::selection { background: #B9DFE8; color: #073B4C; }
+::selection { background: #74D3CE; color: #264653; }

@@ -29,10 +29,10 @@ export default function HelpMapPage() {
         <div className="mx-auto max-w-7xl">
           <span className="inline-flex rounded-full bg-white px-4 py-2 text-sm font-bold text-[#2A9D8F]">E-Kizere · Inkingi ya kane</span>
           <h1 className="mt-5 max-w-3xl text-4xl font-black leading-tight md:text-5xl">Help Map — Shaka ubufasha hafi yawe</h1>
-          <p className="mt-5 max-w-3xl text-lg leading-8">Ikarita igufasha kubona ibigo by'ubuzima mu turere tw'u Rwanda, gushakisha ikigo no kureba aho giherereye. Hitamo akarere cyangwa ubwoko bw'ikigo kugira ngo ubone amakuru akwegereye.</p>
+          <p className="mt-5 max-w-3xl text-lg leading-8">Ikarita igaragaza ibitaro bikuru, ibitaro by'uturere n'ibigo byihariye bitanga ubufasha mu Rwanda. Shakisha izina ry'ikigo cyangwa uhitemo akarere kugira ngo urebe ibitaro biri aho.</p>
           <div className="mt-7 flex flex-wrap gap-3">
             <a href="#ikarita" className="rounded-xl bg-[#264653] px-5 py-3 font-bold text-white">Fungura ikarita ↓</a>
-            <a href="https://facilities.moh.gov.rw/facilities" target="_blank" rel="noopener noreferrer" className="rounded-xl border border-[#2A9D8F] bg-white px-5 py-3 font-bold text-[#264653]">Rwanda Health Facility Registry ↗</a>
+            <a href="https://www.moh.gov.rw/affiliates-teaching-hospitals/hospitals" target="_blank" rel="noopener noreferrer" className="rounded-xl border border-[#2A9D8F] bg-white px-5 py-3 font-bold text-[#264653]">Urutonde rw'ibitaro rwa Minisiteri y'Ubuzima ↗</a>
           </div>
         </div>
       </section>
@@ -47,11 +47,11 @@ export default function HelpMapPage() {
         <section id="ikarita" className="scroll-mt-24 overflow-hidden rounded-3xl border border-[#D1F4F2] bg-white shadow-sm">
           <div className="border-b border-[#D1F4F2] bg-white p-5 sm:p-7">
             <p className="text-xs font-extrabold uppercase tracking-widest text-[#2A9D8F]">Ikarita y'u Rwanda</p>
-            <h2 className="mt-2 text-2xl font-black md:text-3xl">Ibitaro, ibigo nderabuzima, amavuriro na farumasi</h2>
-            <p className="mt-2 max-w-3xl text-sm leading-6 text-gray-600">Amakuru n'aho ibigo biherereye biva muri Rwanda Health Facilities GIS. Kanda ku kadomo kari ku ikarita kugira ngo urebe izina ry'ikigo; koresha gushakisha no guhitamo akarere kugira ngo ugabanye urutonde.</p>
+            <h2 className="mt-2 text-2xl font-black md:text-3xl">Ibitaro bikuru n'ibitaro by'uturere</h2>
+            <p className="mt-2 max-w-3xl text-sm leading-6 text-gray-600">Ikarita igaragaza ibitaro bikuru n'ibitaro by'uturere gusa. Kanda ku kadomo kugira ngo ubone amakuru n'umuyoboro wo gufungura aho kiri muri Google Maps. Ushobora no gushakisha izina cyangwa guhitamo akarere.</p>
           </div>
           <div className="p-4 sm:p-6"><RwandaFacilitiesMap /></div>
-          <div className="border-t border-[#D1F4F2] bg-[#F5FFFE] p-4 text-xs leading-5 text-gray-600">Inkomoko y'amakuru: Rwanda Health Facilities GIS na Rwanda Master Health Facility Registry, Minisiteri y'Ubuzima. Ikarita igaragaza ibigo by'ubuzima; ntabwo yemeza ko buri kigo gitanga serivisi zihariye z'ubuzima bwo mu mutwe.</div>
+          <div className="border-t border-[#D1F4F2] bg-[#F5FFFE] p-4 text-xs leading-5 text-gray-600">Inkomoko y'amakuru y'ibitaro: Rwanda Health Facilities GIS na Minisiteri y'Ubuzima. Serivisi zihariye z'ubuzima bwo mu mutwe zigomba kwemezwa n'ikigo mbere yo kugisura.</div>
         </section>
 
         <section className="mt-10">
@@ -63,6 +63,7 @@ export default function HelpMapPage() {
                 <p className="mt-3 text-sm leading-6 text-gray-600">{item.detail}</p>
                 <a href={`tel:${item.phone}`} className="mt-5 inline-flex rounded-xl bg-[#264653] px-4 py-2.5 text-sm font-bold text-white">Hamagara {item.phone}</a>
                 <a href={item.website} target="_blank" rel="noopener noreferrer" className="mt-3 block text-sm font-bold text-[#2A9D8F] underline">Urubuga rwemewe ↗</a>
+                <a href={"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(item.name + ", Rwanda")} target="_blank" rel="noopener noreferrer" className="mt-2 block text-sm font-bold text-[#2A9D8F] underline">Reba aho giherereye muri Google Maps ↗</a>
               </article>
             ))}
           </div>

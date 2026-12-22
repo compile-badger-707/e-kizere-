@@ -25,15 +25,34 @@ const supportLines = [
 export default function HelpMapPage() {
   return (
     <main className="min-h-screen bg-[#F5FFFE] text-[#264653]">
-      <section className="bg-gradient-to-br from-[#D1F4F2] to-[#F5FFFE] px-5 py-14 md:py-20">
-        <div className="mx-auto max-w-7xl">
-          <span className="inline-flex rounded-full bg-white px-4 py-2 text-sm font-bold text-[#2A9D8F]">E-Kizere · Inkingi ya kane</span>
-          <h1 className="mt-5 max-w-3xl text-4xl font-black leading-tight md:text-5xl">Help Map — Shaka ubufasha hafi yawe</h1>
-          <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1600&q=85" alt="Aerial view of Kigali city, Rwanda" className="mt-7 h-56 w-full rounded-3xl object-cover shadow-lg md:h-72" />
-          <p className="mt-5 max-w-3xl text-lg leading-8">Ikarita igaragaza ibitaro bikuru, ibitaro by'uturere n'ibigo byihariye bitanga ubufasha mu Rwanda. Shakisha izina ry'ikigo cyangwa uhitemo akarere kugira ngo urebe ibitaro biri aho.</p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <a href="#ikarita" className="rounded-xl bg-[#264653] px-5 py-3 font-bold text-white">Fungura ikarita ↓</a>
-            <a href="https://www.moh.gov.rw/affiliates-teaching-hospitals/hospitals" target="_blank" rel="noopener noreferrer" className="rounded-xl border border-[#2A9D8F] bg-white px-5 py-3 font-bold text-[#264653]">Urutonde rw'ibitaro rwa Minisiteri y'Ubuzima ↗</a>
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#D1F4F2] via-[#F5FFFE] to-white px-5 py-14 md:py-20">
+        <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#74D3CE]/20 blur-3xl" />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+          <div>
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#74D3CE]/60 bg-white/90 px-4 py-2 text-sm font-bold text-[#2A9D8F] shadow-sm">
+              <span className="h-2 w-2 rounded-full bg-[#2A9D8F]" /> E-Kizere · Help Map
+            </span>
+            <h1 className="mt-6 max-w-xl text-4xl font-black leading-[1.12] tracking-tight text-[#264653] md:text-5xl">Ubufasha buri hafi yawe.</h1>
+            <p className="mt-5 max-w-xl text-lg leading-8 text-[#45656B]">Shakisha ibitaro n'ahandi hatangirwa ubufasha mu Rwanda. Reba aho biherereye ku ikarita, umenye amakuru y'ibanze, maze uhitemo aho wahera.</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href="#ikarita" className="inline-flex items-center rounded-xl bg-[#264653] px-5 py-3.5 font-bold text-white shadow-lg shadow-[#264653]/15 transition hover:-translate-y-0.5 hover:bg-[#2A9D8F]">Shakisha ku ikarita <span className="ml-2">↓</span></a>
+              <a href="https://www.moh.gov.rw/affiliates-teaching-hospitals/hospitals" target="_blank" rel="noopener noreferrer" className="inline-flex items-center rounded-xl border border-[#74D3CE] bg-white/90 px-5 py-3.5 font-bold text-[#264653] transition hover:bg-[#D1F4F2]">Ibitaro byemewe ↗</a>
+            </div>
+            <p className="mt-5 text-xs font-medium leading-5 text-[#60777D]">Amakuru yo kugufasha kumenya aho wahera — hamagara ikigo mbere yo kugisura.</p>
+          </div>
+          <div className="relative">
+            <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-[#74D3CE]/50 to-[#264653]/10 blur-xl" />
+            <div className="relative overflow-hidden rounded-[1.75rem] border-4 border-white shadow-2xl shadow-[#264653]/15">
+              <img src="https://images.pexels.com/photos/31466702/pexels-photo-31466702/free-photo-of-aerial-view-of-kigali-s-modern-skyline.jpeg?auto=compress&dpr=1&h=1000&w=1600" alt="Aerial view of Kigali's modern skyline in Rwanda" className="h-[300px] w-full object-cover sm:h-[390px] lg:h-[460px]" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#16343D]/65 via-transparent to-transparent" />
+              <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4 text-white">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#D1F4F2]">Rwanda</p>
+                  <p className="mt-1 text-2xl font-black">Kigali n'igihugu cyose</p>
+                </div>
+                <span className="rounded-full border border-white/30 bg-white/15 px-3 py-2 text-xs font-semibold backdrop-blur">Shaka ubufasha</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>

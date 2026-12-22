@@ -116,7 +116,7 @@ export default function LearningPage() {
         <div className="mx-auto max-w-4xl text-center">
           <PhotoBanner
             className="mb-8"
-            src="https://images.pexels.com/photos/6214729/pexels-photo-6214729.jpeg?auto=compress&cs=tinysrgb&w=1400"
+            src="/images/services/learning.jpg"
             alt="Abanyeshuri bo muri Afurika bakurikiye isomo mu ishuri"
             credit="Unsplash"
             creditHref="https://unsplash.com/license"

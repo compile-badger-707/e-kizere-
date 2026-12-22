@@ -1,5 +1,6 @@
 import Link from "next/link";
 import PhotoBanner from "../components/PhotoBanner";
+import CommunityFeed from "./CommunityFeed";
 
 const principles = [
   ["Kubahana", "Buri muntu agira agaciro. Irinde gusebanya, guca imanza, gutoteza cyangwa guhatira undi kuvuga ibyo atiteguye."],
@@ -24,6 +25,7 @@ export default function CommunityPage() {
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           {principles.map(([title, body]) => <article key={title} className="rounded-2xl border border-[#D1F4F2] bg-white p-6"><h3 className="text-lg font-extrabold">{title}</h3><p className="mt-3 leading-7 text-gray-600">{body}</p></article>)}
         </div>
+        <CommunityFeed />
         <div className="mt-9 rounded-3xl bg-[#264653] p-7 text-white md:p-9">
           <h2 className="text-2xl font-black">Nturi wenyine.</h2>
           <p className="mt-3 max-w-2xl leading-7 text-[#D1F4F2]">Niba ukeneye kuvuga ku kibazo kigukomereye, ushobora gutangira usoma amakuru ya E-Kizere HER, kuganira na AI Companion cyangwa gushaka ikigo cy'ubufasha kiri hafi yawe.</p>

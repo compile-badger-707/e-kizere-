@@ -16,60 +16,32 @@ const faqs = [
 export default function HomePage() {
   return (
     <main className="min-h-screen bg-white text-kizere-ink">
-      <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4">
-          <a href="/" className="flex items-center gap-2 text-2xl font-black tracking-tight text-kizere-deep"><span className="grid h-9 w-9 place-items-center rounded-xl bg-kizere-teal text-white">♡</span>E-Kizere</a>
-          <nav aria-label="Inkingi za E-Kizere" className="hidden items-center gap-3 overflow-x-auto whitespace-nowrap text-xs font-bold text-slate-600 xl:flex">
-            <a className="hover:text-kizere-teal" href="/community">E-Kizere Community</a>
-            <a className="hover:text-kizere-teal" href="/her">E-Kizere HER</a>
-            <a className="hover:text-kizere-teal" href="/companion">AI Companion</a>
-            <a className="hover:text-kizere-teal" href="/help-map">Help Map</a>
-            <a className="hover:text-kizere-teal" href="/professional-support">Professional Support</a>
-            <a className="hover:text-kizere-teal" href="/learning">Learning Center</a>
+      <header className="absolute left-0 right-0 top-4 z-40 px-4">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-full border border-white/70 bg-white px-5 py-3 shadow-xl md:px-7">
+          <a href="/" className="flex shrink-0 items-center gap-2 text-xl font-black tracking-tight text-kizere-deep"><span className="grid h-9 w-9 place-items-center rounded-full bg-kizere-teal text-xl text-white">♡</span><span>E-Kizere</span></a>
+          <nav aria-label="Main navigation" className="hidden items-center gap-4 overflow-x-auto whitespace-nowrap text-xs font-bold text-slate-600 lg:flex">
+            <a className="hover:text-kizere-teal" href="/community">Community</a><a className="hover:text-kizere-teal" href="/her">HER</a><a className="hover:text-kizere-teal" href="/companion">AI Companion</a><a className="hover:text-kizere-teal" href="/help-map">Help Map</a><a className="hover:text-kizere-teal" href="/professional-support">Professional Support</a><a className="hover:text-kizere-teal" href="/learning">Learning</a>
           </nav>
-          <details className="relative xl:hidden">
-            <summary className="cursor-pointer list-none rounded-xl border border-kizere-teal px-3 py-2 text-sm font-bold text-kizere-deep">Serivisi ▾</summary>
-            <div className="absolute right-0 z-50 mt-2 grid min-w-56 gap-1 rounded-xl border border-slate-200 bg-white p-2 text-sm font-semibold text-slate-700 shadow-xl">
-              <a className="rounded-lg px-3 py-2 hover:bg-kizere-pale" href="/companion">AI Companion</a>
-              <a className="rounded-lg px-3 py-2 hover:bg-kizere-pale" href="/her">E-Kizere HER</a>
-              <a className="rounded-lg px-3 py-2 hover:bg-kizere-pale" href="/help-map">Help Map</a>
-              <a className="rounded-lg px-3 py-2 hover:bg-kizere-pale" href="/community">E-Kizere Community</a>
-              <a className="rounded-lg px-3 py-2 hover:bg-kizere-pale" href="/professional-support">Professional Support</a>
-              <a className="rounded-lg px-3 py-2 hover:bg-kizere-pale" href="/learning">Learning Center</a>
-            </div>
-          </details>
-          <div className="flex items-center gap-2">
-            <a href="/login" className="hidden rounded-xl border border-kizere-teal px-4 py-2.5 text-sm font-bold text-kizere-deep transition hover:bg-kizere-pale sm:inline-flex">Injira</a>
-            <a href="/signup" className="rounded-xl bg-kizere-teal px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-kizere-deep">Iyandikishe</a>
-          </div>
+          <div className="flex shrink-0 items-center gap-2"><a href="/login" className="hidden rounded-full border border-kizere-deep px-4 py-2 text-xs font-bold text-kizere-deep transition hover:bg-kizere-pale sm:inline-flex">Injira</a><a href="/signup" className="rounded-full bg-kizere-deep px-4 py-2.5 text-xs font-bold text-white transition hover:bg-kizere-teal">Iyandikishe</a></div>
         </div>
       </header>
 
-      <section className="relative isolate overflow-hidden bg-kizere-deep text-white">
+      <section className="relative isolate flex min-h-[720px] items-center overflow-hidden bg-kizere-deep pb-20 pt-32 text-white md:min-h-[760px]">
         <div className="absolute inset-0 -z-10">
-          <img src="https://images.pexels.com/photos/6147067/pexels-photo-6147067.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Inshuti ziri kumwe" className="h-full w-full object-cover opacity-25" />
-          <div className="absolute inset-0 bg-gradient-to-r from-kizere-deep via-kizere-deep/90 to-kizere-blue/65" />
+          <img src="/images/services/friendship.jpg" alt="Young people sharing friendship and support" className="h-full w-full object-cover object-center" />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(42,157,143,0.98)_0%,rgba(42,157,143,0.92)_30%,rgba(38,70,83,0.45)_58%,rgba(15,35,42,0.25)_100%)]" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#173943]/75 via-transparent to-[#173943]/10" />
         </div>
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 md:grid-cols-[1.05fr_.95fr] md:py-28">
-          <div>
-            <span className="inline-flex rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[.18em] text-cyan-100">UBUFASHA · KUMVA · ICYIZERE</span>
-            <h1 className="mt-6 max-w-2xl text-4xl font-black leading-tight tracking-tight md:text-6xl">Nturi wenyine.<br/><span className="text-cyan-200">Hari icyizere.</span></h1>
-            <p className="mt-6 max-w-xl text-lg leading-8 text-slate-100">Ahantu ushobora gushakira amakuru yizewe, kumva ko utari wenyine no kumenya inzira zagufasha gutera intambwe ikurikira.</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#services" className="rounded-xl bg-white px-6 py-3.5 font-extrabold text-kizere-deep shadow-lg transition hover:-translate-y-0.5">Menya uko twafasha <span aria-hidden="true">→</span></a>
-              <a href="/help-map" className="rounded-xl border border-white/50 bg-white/10 px-6 py-3.5 font-bold text-white backdrop-blur transition hover:bg-white/20">Shaka aho wafashirizwa</a>
-            </div>
-            <p className="mt-6 text-xs text-cyan-100/80">Urubuga rwubakiwe urubyiruko n'abantu bose bashaka amakuru n'ubufasha.</p>
-          </div>
-          <div className="relative mx-auto w-full max-w-lg">
-            <div className="absolute -inset-4 rounded-[2rem] border border-white/20" />
-            <img src="https://images.pexels.com/photos/6147067/pexels-photo-6147067.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Urubyiruko rw'inshuti ruri kumwe" className="relative h-[330px] w-full rounded-[1.7rem] object-cover shadow-2xl md:h-[430px]" />
-            <div className="absolute -bottom-5 left-4 right-4 rounded-2xl border border-white/20 bg-white/95 p-5 text-kizere-deep shadow-xl sm:left-8 sm:right-8">
-              <p className="text-xs font-extrabold uppercase tracking-widest text-kizere-teal">Ubutumwa bwa E-Kizere</p>
-              <p className="mt-2 text-lg font-bold">“Kuganira ni intambwe ya mbere yo gushaka ubufasha.”</p>
-            </div>
+        <div className="mx-auto w-full max-w-7xl px-5">
+          <div className="max-w-2xl">
+            <span className="inline-flex rounded-full border border-white/50 bg-white/75 px-4 py-2 text-[11px] font-extrabold uppercase tracking-[.13em] text-kizere-deep shadow-sm">UBUFASHA N'ICYIZERE · MU RWANDA</span>
+            <h1 className="mt-7 text-4xl font-black leading-[1.12] tracking-tight text-[#153B46] drop-shadow-sm sm:text-5xl md:text-6xl lg:text-7xl">Nturi wenyine.<br/>Hari <span className="text-white">icyizere.</span></h1>
+            <p className="mt-6 max-w-xl text-base font-medium leading-8 text-white drop-shadow-md sm:text-lg">E-Kizere ni urubuga ruguhuza n'amakuru yizewe, umuryango ugushyigikira n'inzira zagufasha kwita ku buzima bwo mu mutwe.</p>
+            <div className="mt-8 flex flex-wrap gap-3"><a href="/community" className="rounded-xl bg-[#173943] px-6 py-4 text-sm font-extrabold text-white shadow-xl transition hover:-translate-y-0.5 hover:bg-[#102D36]">Tangira kuganira</a><a href="/help-map" className="rounded-xl border border-white/80 bg-white/10 px-6 py-4 text-sm font-extrabold text-white shadow-lg backdrop-blur-sm transition hover:bg-white/20">Shaka ubufasha hafi yawe</a></div>
+            <p className="mt-6 text-xs font-semibold text-white/90">Kumva · Gushyigikira · Kugarura icyizere</p>
           </div>
         </div>
+        <div className="absolute bottom-0 left-0 right-0 border-t border-white/10 bg-[#15191B]/95 text-white"><div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-8 gap-y-3 px-5 py-5 text-xs font-semibold sm:text-sm"><span>♡ Umwanya wo kumvwa no gushyigikirwa</span><span className="hidden text-teal-300 sm:inline">•</span><span>Amakuru yizewe ku buzima bwo mu mutwe</span><span className="hidden text-teal-300 sm:inline">•</span><span>Inzira zo kubona ubufasha mu Rwanda</span></div></div>
       </section>
 
       <section id="about" className="mx-auto grid max-w-7xl gap-10 px-5 py-20 md:grid-cols-2 md:items-center">

@@ -95,7 +95,7 @@ export default async function DashboardPage() {
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#A9E8DF]">Aho utangirira</p>
             <h1 className="mt-3 text-3xl font-black leading-tight sm:text-4xl">Muraho, {displayName} 👋</h1>
             <p className="mt-4 max-w-xl text-base leading-7 text-white/80 sm:text-lg">
-              Ikaze muri E-Kizere. Hano ushobora kubona serivisi zagufasha, kwiga no gushaka inkunga mu gihe uyikeneye.
+              E-Kizere ni urubuga rugamije guteza imbere imyumvire myiza ku buzima bwo mu mutwe, guha abantu icyizere no kubafasha kubona inkunga n'ubufasha igihe babikeneye. Ni ahantu umuntu ashobora kwisanzura, kumva ko atari wenyine no kubona inzira imufasha gukomeza ubuzima afite icyizere.
             </p>
             <a href="#serivisi" className="mt-7 inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 font-bold text-[#264653] transition hover:bg-[#D1F4F2]">
               Reba serivisi zose <span aria-hidden="true">↓</span>

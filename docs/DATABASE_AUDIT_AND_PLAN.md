@@ -1,22 +1,29 @@
 # E-Kizere Database Audit and PostgreSQL Plan
 
 ## Decision
-Supabase PostgreSQL is the single source of truth for application data and authentication.
+Supabase PostgreSQL is the single source of truth for application data and authentication. MySQL and Prisma have been removed from the active application configuration.
 
-## Audit findings (2026-12-22)
-- The app uses Supabase Auth through `@supabase/ssr` in browser and server clients.
-- `middleware.ts` refreshes Supabase sessions.
-- Two SQL files exist in `supabase/migrations` and both define `public.profiles` and the `handle_new_user` trigger:
-  - `0001_profiles.sql` uses `full_name` and creates permissive self-update policies.
-  - `202612180001_initial_e_kizere_schema.sql` expects `display_name`, adds application tables, and creates a trigger with the same name.
-- Applying both migrations in order is unsafe: the second migration attempts to create an existing profiles table and enum types; schema expectations also differ.
-- The second migration contains a trigger that expects `display_name` in auth metadata. Signup currently sends both `display_name` and `full_name`.
-- The repo also contains a MySQL/Prisma schema and Docker setup. These conflict with the confirmed PostgreSQL direction and should be treated as legacy until safely retired.
-- `.env.example` currently documents MySQL variables but does not document the Supabase public URL and anon key used by the app.
-- No live connection to the user's Supabase project was available during this repository audit. Therefore, migration application status, live table definitions, RLS state, backups, and Auth settings remain unverified.
+## Repository cleanup completed (2026-12-22)
+- `.env.example` now documents Supabase URL and publishable/anon key, plus optional server-side AI/admin variables.
+- `package.json` no longer includes Prisma dependencies or database scripts.
+- Removed the MySQL Docker Compose setup, Prisma client helper, Prisma schema, and obsolete MySQL setup guide.
+- Updated the README and added Supabase setup guidance.
+- `.gitignore` already excludes `.env.local`; keep real values there and never commit it.
+- This cleanup changes the GitHub repository only. It does not connect the live Supabase project or apply database migrations.
+
+## Migration conflict requiring live inspection
+Two SQL files remain in `supabase/migrations` and both define `public.profiles` and the `handle_new_user` trigger:
+- `0001_profiles.sql` uses `full_name` and creates permissive self-update policies.
+- `202612180001_initial_e_kizere_schema.sql` creates `profiles` with `display_name`, adds application tables, and creates a trigger with the same name.
+
+Applying both migrations in order is unsafe: the second migration attempts to create an existing profiles table and enum types; schema expectations and policies also differ. Do not run either file blindly or change historical migration files until the live migration history is known.
+
+The later migration's signup trigger expects `display_name` in auth metadata. Signup currently sends both `display_name` and `full_name`.
+
+No live connection to the user's Supabase project was available during this repository audit. Migration application status, live table definitions, RLS state, backups, and Auth settings remain unverified.
 
 ## Safety rule
-Do not run either existing SQL file again, delete tables, reset the project, or modify live data until the actual Supabase project's migration history and current schema have been inspected.
+Do not run either existing SQL file again, delete tables, reset the project, or modify live data until the actual Supabase project's migration history and current schema have been inspected. Prepare a forward-only reconciliation migration for the actual live state and test it on a separate development project first.
 
 ## Target database domains
 1. Authentication and profiles
@@ -39,11 +46,11 @@ Do not run either existing SQL file again, delete tables, reset the project, or 
 - Add retention, consent, backup, and incident-response policies before public launch.
 
 ## Next safe steps
-1. Identify the Supabase project currently used by the deployed app without sharing credentials.
-2. In Supabase Dashboard, inspect Database > Migrations and Database > Tables.
-3. Record whether `profiles`, `community_posts`, `community_reports`, `learning_resources`, `support_locations`, `counselling_requests`, and `her_resources` exist.
-4. Inspect existing policies and triggers before creating a reconciliation migration.
-5. Create one forward-only migration that upgrades the actual current schema; do not rewrite migration history.
+1. Open the intended Supabase project and inspect Database > Migrations and Database > Tables.
+2. Record whether `profiles`, `community_posts`, `community_reports`, `learning_resources`, `support_locations`, `counselling_requests`, and `her_resources` exist.
+3. Inspect existing columns, policies, triggers, grants, and migration history.
+4. Determine which historical migration, if any, has already been applied.
+5. Create one forward-only reconciliation migration for the actual live schema; do not rewrite migration history.
 6. Test signup, email confirmation, login, profile read/update, and RLS using separate member and admin test accounts.
 7. Only then build additional feature tables and application integrations.
 

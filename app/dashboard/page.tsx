@@ -9,6 +9,7 @@ const services = [
     title: "E-Kizere Community",
     subtitle: "Sangira ibitekerezo, wumve abandi, kandi ubone ko utari wenyine.",
     href: "/community",
+    image: "https://images.pexels.com/photos/5384362/pexels-photo-5384362.jpeg?auto=compress&cs=tinysrgb&w=1000", imageAlt: "Young friends supporting each other", 
     symbol: "♡",
     tone: "bg-[#E7F8F5]",
     action: "Jya muri Community",
@@ -18,6 +19,7 @@ const services = [
     title: "E-Kizere HER",
     subtitle: "Ahantu hihariye hibanda ku mibereho n'ubuzima bw'abakobwa n'abagore bakiri bato.",
     href: "/her",
+    image: "https://images.pexels.com/photos/31527739/pexels-photo-31527739.jpeg?auto=compress&cs=tinysrgb&w=1000", imageAlt: "Women standing together with confidence", 
     symbol: "✿",
     tone: "bg-[#FFF0F4]",
     action: "Fungura HER",
@@ -27,6 +29,7 @@ const services = [
     title: "AI Companion",
     subtitle: "Ganira n'umufasha wa AI ugufasha gutekereza no gusobanukirwa uko wiyumva.",
     href: "/companion",
+    image: "https://images.pexels.com/photos/5921962/pexels-photo-5921962.jpeg?auto=compress&cs=tinysrgb&w=1000", imageAlt: "Young people talking and listening", 
     symbol: "✧",
     tone: "bg-[#EEF2FF]",
     action: "Tangira kuganira",
@@ -36,6 +39,7 @@ const services = [
     title: "Help Map",
     subtitle: "Reba ahantu ushobora gushakira ubufasha n'inkunga mu Rwanda.",
     href: "/help-map",
+    image: "https://images.pexels.com/photos/31466706/pexels-photo-31466706.jpeg?auto=compress&cs=tinysrgb&w=1000", imageAlt: "Kigali city view", 
     symbol: "⌖",
     tone: "bg-[#FFF7E8]",
     action: "Reba ikarita",
@@ -45,6 +49,7 @@ const services = [
     title: "Professional Support",
     subtitle: "Shaka amakuru ajyanye no kubona ubufasha bw'abanyamwuga.",
     href: "/professional-support",
+    image: "https://images.pexels.com/photos/6140685/pexels-photo-6140685.jpeg?auto=compress&cs=tinysrgb&w=1000", imageAlt: "A group standing together in support", 
     symbol: "＋",
     tone: "bg-[#EAF4FF]",
     action: "Shaka ubufasha",
@@ -54,6 +59,7 @@ const services = [
     title: "Learning Center",
     subtitle: "Soma kandi wige ku buzima bwo mu mutwe, kwiyitaho no kubaka icyizere.",
     href: "/learning",
+    image: "https://images.pexels.com/photos/6214729/pexels-photo-6214729.jpeg?auto=compress&cs=tinysrgb&w=1000", imageAlt: "Young person in a library", 
     symbol: "▤",
     tone: "bg-[#F1F5E9]",
     action: "Tangira kwiga",
@@ -116,6 +122,7 @@ export default async function DashboardPage() {
           <div className="mt-7 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {services.map((service) => (
               <article key={service.href} className="group flex min-h-[245px] flex-col rounded-3xl border border-[#D8ECE9] bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-[#74D3CE] hover:shadow-lg">
+                <img src={service.image} alt={service.imageAlt} className="mb-5 h-40 w-full rounded-2xl object-cover" loading="lazy" />
                 <div className="flex items-start justify-between">
                   <span className={`grid h-12 w-12 place-items-center rounded-2xl text-2xl font-bold text-[#264653] ${service.tone}`} aria-hidden="true">{service.symbol}</span>
                   <span className="text-xs font-bold tracking-widest text-[#9AB0B2]">{service.number}</span>

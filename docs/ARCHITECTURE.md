@@ -12,12 +12,14 @@ E-Kizere is a Rwanda-first, multilingual digital support platform. The initial i
 - Connections to qualified counsellors
 - Future E-Kizere Councils
 
-## Initial technology
+## Active technology
 - Next.js App Router + TypeScript
-- Tailwind CSS for styling
-- Supabase (PostgreSQL, authentication, and storage) — to be connected later
-- OpenStreetMap with Leaflet — after support locations are verified
-- Vercel or another compatible host — deployment to be configured
+- Tailwind CSS
+- Supabase PostgreSQL and Supabase Auth as the only application database/authentication platform
+- OpenStreetMap with Leaflet for the support map
+- Vercel or another compatible host for deployment
+
+MySQL, Prisma, and a self-managed Docker database are not part of the active architecture.
 
 ## Important boundaries
 - Do not publish unverified support locations or professional credentials.
@@ -27,4 +29,4 @@ E-Kizere is a Rwanda-first, multilingual digital support platform. The initial i
 - Build and test one module at a time.
 
 ## Current status
-The repository contains an initial static HTML concept and a Next.js starter scaffold. Authentication, database, community, map, AI, and counselling integrations are not implemented yet.
+The repository contains the Next.js application, Supabase browser/server clients, authentication routes, and a PostgreSQL migration draft. Supabase environment configuration must be present in the local/deployment environment for live connection. The database migration history and live schema still require inspection before applying SQL. Community database features depend on the required tables and RLS policies being present in the live Supabase project.

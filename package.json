@@ -6,18 +6,14 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint .",
-    "db:generate": "prisma generate",
-    "db:migrate": "prisma migrate dev",
-    "db:studio": "prisma studio"
+    "lint": "eslint ."
   },
   "dependencies": {
     "@supabase/ssr": "^0.6.1",
     "@supabase/supabase-js": "^2.57.0",
     "next": "15.5.9",
     "react": "19.1.1",
-    "react-dom": "19.1.1",
-    "@prisma/client": "^6.19.0"
+    "react-dom": "19.1.1"
   },
   "devDependencies": {
     "@types/node": "^22.15.30",
@@ -28,7 +24,6 @@
     "tailwindcss": "^3.4.17",
     "typescript": "^5.8.3",
     "postcss": "^8.5.6",
-    "autoprefixer": "^10.4.21",
-    "prisma": "^6.19.0"
+    "autoprefixer": "^10.4.21"
   }
 }

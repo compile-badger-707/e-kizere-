@@ -97,7 +97,7 @@ export default function RwandaFacilitiesMap() {
     const term = query.trim().toLocaleLowerCase();
     return facilities.filter((item) => {
       const matchesDistrict = district === "Akarere kose" || normalizeDistrict(item.district) === normalizeDistrict(district);
-      const matchesKind = facilityKind === "Byose" || (facilityKind === "Ibitaro by'Akarere" && item.category === "Ibitaro by'Akarere") || (facilityKind === "Ibigo byihariye bya mental health" && item.category === "Ikigo cyihariye cya mental health") || (facilityKind === "Ibigo nderabuzima" && item.category === "Ikigo nderabuzima");
+      const matchesKind = facilityKind === "Byose" || (facilityKind === "Ibitaro by'Akarere" && item.category === "Ibitaro by'Akarere") || (facilityKind === "Ibigo bifite serivisi za mental health" && item.category === "Ikigo gitanga serivisi za mental health") || (facilityKind === "Ibigo nderabuzima" && item.category === "Ikigo nderabuzima");
       const text = [item.name, item.type, item.district, item.province, item.sector, item.cell].join(" ").toLocaleLowerCase();
       return matchesDistrict && matchesKind && (!term || text.includes(term));
     });
@@ -109,7 +109,7 @@ export default function RwandaFacilitiesMap() {
     layer.clearLayers();
     const L = window.L;
     filtered.forEach((item) => {
-      const specialist = item.category === "Ikigo cyihariye cya mental health";
+      const specialist = item.category === "Ikigo gitanga serivisi za mental health";
       const districtHospital = item.category === "Ibitaro by'Akarere";
       const marker = L.circleMarker([item.latitude, item.longitude], {
         radius: specialist ? 9 : districtHospital ? 7 : 5,
@@ -146,7 +146,7 @@ export default function RwandaFacilitiesMap() {
         </label>
         <label className="text-sm font-bold text-[#264653]">Ubwoko bw’ikigo
           <select value={facilityKind} onChange={(e) => setFacilityKind(e.target.value)} className="mt-2 w-full rounded-xl border border-[#D1F4F2] bg-white px-4 py-3">
-            <option>Byose</option><option>Ibitaro by'Akarere</option><option>Ibigo byihariye bya mental health</option><option>Ibigo nderabuzima</option>
+            <option>Byose</option><option>Ibitaro by'Akarere</option><option>Ibigo bifite serivisi za mental health</option><option>Ibigo nderabuzima</option>
           </select>
         </label>
       </div>
@@ -159,7 +159,7 @@ export default function RwandaFacilitiesMap() {
         <div className="bg-[#264653] px-4 py-3 text-sm font-bold text-white">Ikarita y’ibigo bitanga ubufasha bw’ubuzima bwo mu mutwe mu Rwanda</div>
         <div ref={mapElement} className="h-[420px] w-full bg-[#EAF6F5] sm:h-[560px]" aria-label="Ikarita y'u Rwanda igaragaza ibitaro bikuru n'ibitaro by'uturere" />
       </div>
-      <div className="mt-3 flex flex-wrap gap-3 text-xs font-semibold text-gray-600"><span className="inline-flex items-center gap-2"><i className="h-3 w-3 rounded-full bg-[#E07A5F]" /> Ibigo byihariye bya mental health</span><span className="inline-flex items-center gap-2"><i className="h-3 w-3 rounded-full bg-[#2A9D8F]" /> Ibitaro by’Akarere</span><span className="inline-flex items-center gap-2"><i className="h-3 w-3 rounded-full bg-[#74D3CE]" /> Ibigo nderabuzima n’ibindi bitanga serivisi</span></div>
+      <div className="mt-3 flex flex-wrap gap-3 text-xs font-semibold text-gray-600"><span className="inline-flex items-center gap-2"><i className="h-3 w-3 rounded-full bg-[#E07A5F]" /> Ibigo bifite serivisi za mental health</span><span className="inline-flex items-center gap-2"><i className="h-3 w-3 rounded-full bg-[#2A9D8F]" /> Ibitaro by’Akarere</span><span className="inline-flex items-center gap-2"><i className="h-3 w-3 rounded-full bg-[#74D3CE]" /> Ibigo nderabuzima n’ibindi bitanga serivisi</span></div>
       <p className="mt-2 text-xs leading-5 text-gray-500">Kanda ku kadomo urebe amakuru y’ikigo n’icyerekezo. RBC yemeza ko ibitaro by’Akarere bisuzuma kandi bivura ibibazo bya mental health; ku bigo nderabuzima, hamagara wemeze serivisi zihari.</p>
       <div className="mt-5 grid gap-3 sm:grid-cols-2">
         {filtered.slice(0, 40).map((item) => (

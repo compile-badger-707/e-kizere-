@@ -17,7 +17,7 @@ export default function CommunityPage() {
           <p className="text-sm font-extrabold uppercase tracking-widest text-[#2A9D8F]">Inkingi ya mbere · E-Kizere</p>
           <h1 className="mt-4 text-4xl font-black md:text-5xl">E-Kizere Community</h1>
           <p className="mt-5 max-w-3xl text-lg leading-8">Umuryango ushingiye ku kumva, kubahana no gufashanya. Dushyira imbere ibiganiro byubaka, umutekano n'icyubahiro cya buri muntu.</p>
-          <PhotoBanner className="mt-8" src="/images/services/community.jpg" alt="Itsinda ry'inshuti riri kumwe" credit="Unsplash" creditHref="https://unsplash.com/license" />
+          <PhotoBanner className="mt-8" src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1600&q=85" alt="Itsinda ry'inshuti riri kumwe" credit="Unsplash" creditHref="https://unsplash.com/license" />
         </div>
       </section>
       <section className="mx-auto max-w-6xl px-5 py-12">

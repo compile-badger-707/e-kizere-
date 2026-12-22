@@ -39,7 +39,7 @@ export async function GET() {
       const searchableName = name.toLocaleLowerCase();
 
       const isDistrictHospital = classification.includes("district hospital");
-      const isReferralOrProvincial = classification.includes("referral") || classification.includes("provincial") || classification.includes("teaching hospital");
+      const isReferralOrProvincial = classification.includes("referral") || classification.includes("reference") || classification.includes("provincial") || classification.includes("teaching hospital");
       const isHealthCentre = classification.includes("health center") || classification.includes("health centre");
       const isSpecialistMentalHealth = /mental|neuropsychi|psychotherapeut|caraes|isange|icyizere/i.test(searchableName + " " + classification);
       const isRbcMentalHealthProvider = /chuk|chub|butare university|kigali university teaching|rwanda military|kibungo|kibuye|ruhengeri/i.test(searchableName);

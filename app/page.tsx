@@ -1,10 +1,10 @@
 const pillars = [
-  { icon: "🤝", title: "E-Kizere Community", description: "Umwanya wubakiye ku kumva, kubahana no gufashanya mu buryo butekanye.", href: "/community" },
-  { icon: "💜", title: "E-Kizere HER", description: "Amakuru n'ubuyobozi bigamije gushyigikira abakobwa n'abagore.", href: "/her" },
-  { icon: "🌱", title: "AI Companion", description: "Umufasha w'ikoranabuhanga utanga amakuru rusange n'ubuyobozi bw'ibanze.", href: "/companion" },
-  { icon: "📍", title: "Help Map", description: "Shaka ibigo n'ahantu hatanga ubufasha mu Rwanda.", href: "/help-map" },
-  { icon: "🫶", title: "Professional Support", description: "Menya inzira zo kugera ku bajyanama n'inzobere.", href: "/professional-support" },
-  { icon: "📚", title: "Learning Center", description: "Amasomo n'ibikoresho byagufasha gusobanukirwa no kwiyubaka.", href: "/learning" }
+  { icon: "🤝", title: "E-Kizere Community", description: "Umwanya wubakiye ku kumva, kubahana no gufashanya mu buryo butekanye.", image: "https://images.pexels.com/photos/5384362/pexels-photo-5384362.jpeg?auto=compress&cs=tinysrgb&w=1000", href: "/community" },
+  { icon: "💜", title: "E-Kizere HER", description: "Amakuru n'ubuyobozi bigamije gushyigikira abakobwa n'abagore.", image: "https://images.pexels.com/photos/31527739/pexels-photo-31527739.jpeg?auto=compress&cs=tinysrgb&w=1000", href: "/her" },
+  { icon: "🌱", title: "AI Companion", description: "Umufasha w'ikoranabuhanga utanga amakuru rusange n'ubuyobozi bw'ibanze.", image: "https://images.pexels.com/photos/5921962/pexels-photo-5921962.jpeg?auto=compress&cs=tinysrgb&w=1000", href: "/companion" },
+  { icon: "📍", title: "Help Map", description: "Shaka ibigo n'ahantu hatanga ubufasha mu Rwanda.", image: "https://images.pexels.com/photos/31466706/pexels-photo-31466706.jpeg?auto=compress&cs=tinysrgb&w=1000", href: "/help-map" },
+  { icon: "🫶", title: "Professional Support", description: "Menya inzira zo kugera ku bajyanama n'inzobere.", image: "https://images.pexels.com/photos/6140685/pexels-photo-6140685.jpeg?auto=compress&cs=tinysrgb&w=1000", href: "/professional-support" },
+  { icon: "📚", title: "Learning Center", description: "Amasomo n'ibikoresho byagufasha gusobanukirwa no kwiyubaka.", image: "https://images.pexels.com/photos/6214729/pexels-photo-6214729.jpeg?auto=compress&cs=tinysrgb&w=1000", href: "/learning" }
 ];
 
 const faqs = [
@@ -97,6 +97,7 @@ export default function HomePage() {
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {pillars.map((pillar, index) => (
               <a key={pillar.title} href={pillar.href} className="group rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-kizere-teal/40 hover:shadow-xl">
+                <img src={pillar.image} alt={pillar.title} className="mb-5 h-44 w-full rounded-2xl object-cover" loading="lazy" />
                 <div className="flex items-center justify-between"><span className="grid h-14 w-14 place-items-center rounded-2xl bg-kizere-pale text-3xl">{pillar.icon}</span><span className="text-xs font-bold text-kizere-teal">0{index + 1}</span></div>
                 <h3 className="mt-6 text-xl font-extrabold text-kizere-deep">{pillar.title}</h3>
                 <p className="mt-3 min-h-[72px] leading-7 text-slate-600">{pillar.description}</p>

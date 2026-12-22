@@ -10,31 +10,38 @@ Kinyarwanda first, with English and French planned throughout the experience.
 ## Technology
 - Next.js 15 + React 19 + TypeScript
 - Tailwind CSS
-- MySQL 8 + Prisma ORM planned for database and authentication
-- OpenStreetMap / Leaflet planned for the verified support map
-- Vercel or another compatible host planned for deployment
+- Supabase PostgreSQL and Supabase Auth
+- OpenStreetMap / Leaflet for the support map
+- Vercel or another compatible host for deployment
 
 ## Getting started
 
 1. Install Node.js (LTS).
-2. Install dependencies: `npm install`
-3. Start the development server: `npm run dev`
-4. Open `http://localhost:3000`
+2. Install dependencies: `npm install`.
+3. Copy `.env.example` to `.env.local`.
+4. Add your Supabase Project URL and publishable/anon key to `.env.local`.
+5. Start the development server: `npm run dev`.
+6. Open `http://localhost:3000`.
+
+Never commit `.env.local`, API keys, or passwords. The browser may use only the Supabase publishable/anon key; never expose a Supabase secret or service-role key.
 
 ## Project folders
 
-- `app/` — Next.js pages and global styles
+- `app/` — Next.js pages and API routes
 - `components/` — reusable interface components
-- `lib/` — shared utilities and integrations
+- `lib/supabase/` — Supabase browser and server clients
+- `supabase/migrations/` — reviewed PostgreSQL schema migrations
 - `types/` — shared TypeScript types
 - `public/` — static assets
-- `docs/` — architecture and development roadmap
+- `docs/` — architecture and development guidance
 
-## Current status
+## Database decision
 
-The repository has an initial landing-page concept (`index.html`) and a Next.js starter application (`app/`). MySQL development configuration is scaffolded. Authentication, community, AI, support map, and counselling features are not connected yet.
+Supabase PostgreSQL is the single application database for E-Kizere. MySQL, Docker database services, and Prisma are not part of the active architecture.
 
-See [Architecture](docs/ARCHITECTURE.md) and [Roadmap](docs/ROADMAP.md).
+Before applying SQL migrations to a live Supabase project, inspect its migration history, tables, triggers, and Row Level Security policies. Do not rerun old migrations or reset a project that may contain data.
+
+See [Supabase setup](docs/SUPABASE_SETUP.md), [Database audit](docs/DATABASE_AUDIT_AND_PLAN.md), [Architecture](docs/ARCHITECTURE.md), and [Roadmap](docs/ROADMAP.md).
 
 ## Safety and privacy
 

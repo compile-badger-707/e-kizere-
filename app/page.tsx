@@ -1,10 +1,10 @@
 const pillars = [
-  { icon: "🤝", title: "E-Kizere Community", description: "Umwanya wubakiye ku kumva, kubahana no gufashanya mu buryo butekanye.", image: "https://images.pexels.com/photos/5384362/pexels-photo-5384362.jpeg?auto=compress&cs=tinysrgb&w=1000", href: "/community" },
-  { icon: "💜", title: "E-Kizere HER", description: "Amakuru n'ubuyobozi bigamije gushyigikira abakobwa n'abagore.", image: "https://images.pexels.com/photos/31527739/pexels-photo-31527739.jpeg?auto=compress&cs=tinysrgb&w=1000", href: "/her" },
-  { icon: "🌱", title: "AI Companion", description: "Umufasha w'ikoranabuhanga utanga amakuru rusange n'ubuyobozi bw'ibanze.", image: "https://images.pexels.com/photos/5921962/pexels-photo-5921962.jpeg?auto=compress&cs=tinysrgb&w=1000", href: "/companion" },
-  { icon: "📍", title: "Help Map", description: "Shaka ibigo n'ahantu hatanga ubufasha mu Rwanda.", image: "https://images.pexels.com/photos/31466706/pexels-photo-31466706.jpeg?auto=compress&cs=tinysrgb&w=1000", href: "/help-map" },
-  { icon: "🫶", title: "Professional Support", description: "Menya inzira zo kugera ku bajyanama n'inzobere.", image: "https://images.pexels.com/photos/6140685/pexels-photo-6140685.jpeg?auto=compress&cs=tinysrgb&w=1000", href: "/professional-support" },
-  { icon: "📚", title: "Learning Center", description: "Amasomo n'ibikoresho byagufasha gusobanukirwa no kwiyubaka.", image: "https://images.pexels.com/photos/6214729/pexels-photo-6214729.jpeg?auto=compress&cs=tinysrgb&w=1000", href: "/learning" }
+  { icon: "🤝", title: "E-Kizere Community", description: "Umwanya wubakiye ku kumva, kubahana no gufashanya mu buryo butekanye.", image: "/images/services/community.jpg", href: "/community" },
+  { icon: "💜", title: "E-Kizere HER", description: "Amakuru n'ubuyobozi bigamije gushyigikira abakobwa n'abagore.", image: "/images/services/her.jpg", href: "/her" },
+  { icon: "🌱", title: "AI Companion", description: "Umufasha w'ikoranabuhanga utanga amakuru rusange n'ubuyobozi bw'ibanze.", image: "/images/services/ai-companion.jpg", href: "/companion" },
+  { icon: "📍", title: "Help Map", description: "Shaka ibigo n'ahantu hatanga ubufasha mu Rwanda.", image: "/images/services/help-map.jpg", href: "/help-map" },
+  { icon: "🫶", title: "Professional Support", description: "Menya inzira zo kugera ku bajyanama n'inzobere.", image: "/images/services/support.jpg", href: "/professional-support" },
+  { icon: "📚", title: "Learning Center", description: "Amasomo n'ibikoresho byagufasha gusobanukirwa no kwiyubaka.", image: "/images/services/learning.jpg", href: "/learning" }
 ];
 
 const faqs = [

@@ -35,7 +35,7 @@ export default function SignupPage() {
           <input required type="email" value={email} onChange={e=>setEmail(e.target.value)} autoComplete="email" className="mt-2 w-full rounded-xl border border-gray-300 px-4 py-3 outline-none focus:border-kizere-green" />
         </label>
         <label className="block text-sm font-semibold text-gray-700">Ijambo ry'ibanga (nibura inyuguti 8)
-          <input required minLength={8} type="password" value={password} onChange={e=>setPassword(e.target.value)} autoComplete="new-password" className="mt-2 w-full rounded-xl border border-gray-300 px-4 py-3 outline-none focus:border-kizere-green" />
+          <input required minLength={8} type="password" value={password} onChange={e=>setPassword(e.target.value)} autoComplete="new-password" suppressHydrationWarning className="mt-2 w-full rounded-xl border border-gray-300 px-4 py-3 outline-none focus:border-kizere-green" />
         </label>
         {message && <p role="status" className="rounded-lg bg-kizere-mint p-3 text-sm text-kizere-forest">{message}</p>}
         <button disabled={loading} className="w-full rounded-xl bg-kizere-forest px-5 py-3 font-bold text-white disabled:opacity-60">{loading ? "Turimo kubika..." : "Iyandikishe"}</button>

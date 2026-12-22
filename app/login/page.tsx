@@ -28,7 +28,7 @@ export default function LoginPage() {
           <input required type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} className="mt-2 w-full rounded-xl border border-gray-300 px-4 py-3 outline-none focus:border-kizere-green" />
         </label>
         <label className="block text-sm font-semibold text-gray-700">Ijambo ry'ibanga
-          <input required type="password" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} className="mt-2 w-full rounded-xl border border-gray-300 px-4 py-3 outline-none focus:border-kizere-green" />
+          <input required type="password" autoComplete="current-password" suppressHydrationWarning value={password} onChange={e=>setPassword(e.target.value)} className="mt-2 w-full rounded-xl border border-gray-300 px-4 py-3 outline-none focus:border-kizere-green" />
         </label>
         {message && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{message}</p>}
         <button disabled={loading} className="w-full rounded-xl bg-kizere-forest px-5 py-3 font-bold text-white disabled:opacity-60">{loading ? "Turimo kwinjiza..." : "Injira"}</button>

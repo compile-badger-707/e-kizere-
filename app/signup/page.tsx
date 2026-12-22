@@ -14,7 +14,7 @@ export default function SignupPage() {
       const supabase = createClient();
       const { error } = await supabase.auth.signUp({
         email, password,
-        options: { data: { full_name: name }, emailRedirectTo: window.location.origin + "/auth/confirm" }
+        options: { data: { display_name: name, full_name: name }, emailRedirectTo: window.location.origin + "/auth/confirm" }
       });
       if (error) throw error;
       setMessage("Turakoze! Reba muri email yawe ukande ku murongo wo kwemeza konti.");

@@ -41,8 +41,9 @@ export async function GET() {
       const isDistrictHospital = classification.includes("district hospital");
       const isReferralOrProvincial = classification.includes("referral") || classification.includes("provincial") || classification.includes("teaching hospital");
       const isHealthCentre = classification.includes("health center") || classification.includes("health centre");
-      const isSpecialistMentalHealth = /mental|neuropsychi|psychotherapeut|caraes|isange/i.test(searchableName + " " + classification);
-      if (!name || !(isDistrictHospital || isReferralOrProvincial || isHealthCentre || isSpecialistMentalHealth)) return [];
+      const isSpecialistMentalHealth = /mental|neuropsychi|psychotherapeut|caraes|isange|icyizere/i.test(searchableName + " " + classification);
+      const isRbcMentalHealthProvider = /chuk|chub|butare university|kigali university teaching|rwanda military|kibungo|kibuye|ruhengeri/i.test(searchableName);
+      if (!name || !(isDistrictHospital || isReferralOrProvincial || isHealthCentre || isSpecialistMentalHealth || isRbcMentalHealthProvider)) return [];
 
       const coords = feature.geometry?.coordinates ?? [];
       const latitude = Number(p.lat ?? coords[1]);
@@ -50,8 +51,8 @@ export async function GET() {
       if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) return [];
       if (latitude < -3.2 || latitude > -0.8 || longitude < 28.5 || longitude > 31.2) return [];
 
-      const category = isSpecialistMentalHealth
-        ? "Ikigo cyihariye cya mental health"
+      const category = (isSpecialistMentalHealth || isRbcMentalHealthProvider)
+        ? "Ikigo gitanga serivisi za mental health"
         : isDistrictHospital
           ? "Ibitaro by'Akarere"
           : isReferralOrProvincial
@@ -69,8 +70,8 @@ export async function GET() {
         latitude,
         longitude,
         category,
-        mentalHealthStatus: isSpecialistMentalHealth || isDistrictHospital
-          ? "Serivisi za mental health zigaragazwa n'amasoko yemewe"
+        mentalHealthStatus: isSpecialistMentalHealth || isRbcMentalHealthProvider || isDistrictHospital
+          ? "RBC igaragaza serivisi za mental health kuri iki cyiciro cy'ikigo"
           : "Ahantu wahera usaba ubufasha; hamagara wemeze serivisi zihari",
         source: String(p.source || "Rwanda Health Facilities GIS — Ministry of Health"),
       }];

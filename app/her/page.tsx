@@ -122,7 +122,7 @@ export default function HerPage() {
           </div>
           <div>
             <PhotoBanner
-              src="/images/services/her.jpg"
+              src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=1600&q=85"
               alt="Abagore babiri b'Abanyafurika bamwenyura bari kumwe"
               credit="Unsplash"
               creditHref="https://unsplash.com/license"

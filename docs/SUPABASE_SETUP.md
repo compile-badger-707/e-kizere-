@@ -1,24 +1,52 @@
-# Supabase setup — E-Kizere
+# Supabase PostgreSQL setup
 
-Supabase is not connected to a live project yet. Complete these steps before account creation can work.
+Supabase PostgreSQL is the only application database used by E-Kizere.
 
-1. Create a Supabase project using the free tier.
-2. In Project Settings → API, copy the Project URL and publishable/anon key.
-3. Copy .env.example to .env.local in your local project.
-4. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in .env.local.
-5. Open the Supabase SQL Editor and run supabase/migrations/0001_profiles.sql.
-6. In Authentication → URL Configuration, set the Site URL and allow the local and production /auth/confirm callback URLs.
-7. Run npm install, then npm run dev.
-8. Test sign-up with an email address you can access, confirm the email, sign in, and sign out.
+## 1. Configure local environment
 
-Never put a Supabase service-role key in browser code or commit secrets to GitHub. The anon/publishable key is intended for client use when Row Level Security is correctly enabled.
+1. Open the E-Kizere repository in GitHub Codespaces.
+2. Copy the example file: `cp .env.example .env.local`.
+3. In Supabase Dashboard, open **Project Settings → API**.
+4. Copy the Project URL into `NEXT_PUBLIC_SUPABASE_URL`.
+5. Copy the publishable key (or legacy anon key) into `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+6. Save `.env.local`. Never commit or share it.
 
-## Current implementation
+Use only the publishable/anon key in browser code. Never put a Supabase secret key or service-role key in a `NEXT_PUBLIC_` variable or in the repository.
 
-- Sign-up page: /signup
-- Sign-in page: /login
-- Protected dashboard: /dashboard
-- Email confirmation callback: /auth/confirm
-- Profile table and row-level security: supabase/migrations/0001_profiles.sql
+## 2. Start the app
 
-Do not collect sensitive counselling or health details in this initial profile table.
+Run:
+
+```bash
+npm install
+npm run dev
+```
+
+Open port 3000 in Codespaces. If the server was already running when you changed `.env.local`, stop it with Ctrl+C and restart it so Next.js reloads the environment.
+
+## 3. Configure Auth URLs
+
+In Supabase Dashboard → Authentication → URL Configuration, set the correct local development URL and the deployed production URL. Add the exact auth callback route used by the app to the redirect allowlist. Do not use a wildcard production redirect.
+
+## 4. Database migrations — important
+
+Do not run the existing SQL files blindly. The repository currently has two historical migrations that both create `public.profiles` and the `handle_new_user` trigger, but they disagree about the profile name column (`full_name` versus `display_name`) and policies.
+
+Before applying any migration:
+- Inspect the live Supabase project's migration history.
+- Inspect the current tables, columns, triggers, grants, and RLS policies.
+- Determine whether either historical migration has already been applied.
+- Prepare a forward-only reconciliation migration for the actual live state.
+- Test the migration on a separate development project before production.
+
+Do not delete live tables, reset the project, or re-run a migration just to make the dashboard look clean. See [Database audit](DATABASE_AUDIT_AND_PLAN.md) for the known conflict and safe next steps.
+
+## 5. Environment variables
+
+- `NEXT_PUBLIC_SUPABASE_URL`: Supabase project URL.
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`: Supabase publishable/anon key.
+- `OPENAI_API_KEY`: optional server-side key for the AI Companion; leave empty until intentionally configured.
+- `OPENAI_MODEL`: model name used by the server-side AI route.
+- `EKIZERE_ADMIN_EMAILS`: optional server-side allowlist; it does not replace database authorization policies.
+
+Never share credentials in chat or screenshots. Never expose a Supabase secret/service-role key in browser code.

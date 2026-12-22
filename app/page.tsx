@@ -47,7 +47,7 @@ export default function HomePage() {
 
       <section className="relative isolate overflow-hidden bg-kizere-deep text-white">
         <div className="absolute inset-0 -z-10">
-          <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=1800&auto=format&fit=crop" alt="Inshuti ziri kumwe" className="h-full w-full object-cover opacity-25" />
+          <img src="https://images.pexels.com/photos/6147067/pexels-photo-6147067.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Inshuti ziri kumwe" className="h-full w-full object-cover opacity-25" />
           <div className="absolute inset-0 bg-gradient-to-r from-kizere-deep via-kizere-deep/90 to-kizere-blue/65" />
         </div>
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 md:grid-cols-[1.05fr_.95fr] md:py-28">
@@ -63,7 +63,7 @@ export default function HomePage() {
           </div>
           <div className="relative mx-auto w-full max-w-lg">
             <div className="absolute -inset-4 rounded-[2rem] border border-white/20" />
-            <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1200&auto=format&fit=crop" alt="Urubyiruko rw'inshuti ruri kumwe" className="relative h-[330px] w-full rounded-[1.7rem] object-cover shadow-2xl md:h-[430px]" />
+            <img src="https://images.pexels.com/photos/6147067/pexels-photo-6147067.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Urubyiruko rw'inshuti ruri kumwe" className="relative h-[330px] w-full rounded-[1.7rem] object-cover shadow-2xl md:h-[430px]" />
             <div className="absolute -bottom-5 left-4 right-4 rounded-2xl border border-white/20 bg-white/95 p-5 text-kizere-deep shadow-xl sm:left-8 sm:right-8">
               <p className="text-xs font-extrabold uppercase tracking-widest text-kizere-teal">Ubutumwa bwa E-Kizere</p>
               <p className="mt-2 text-lg font-bold">“Kuganira ni intambwe ya mbere yo gushaka ubufasha.”</p>

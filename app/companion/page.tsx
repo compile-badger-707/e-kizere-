@@ -58,7 +58,7 @@ export default function CompanionPage() {
 
         <section className="mt-6 overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm">
           <header className="bg-kizere-forest px-6 py-8 text-white sm:px-9">
-            <img src="https://images.pexels.com/photos/5921962/pexels-photo-5921962.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="A young person having a supportive conversation" className="mb-5 h-44 w-full rounded-2xl object-cover sm:h-56" />
+            <img src="/images/services/ai-companion.jpg" alt="A young person having a supportive conversation" className="mb-5 h-44 w-full rounded-2xl object-cover sm:h-56" />
             <p className="text-sm font-semibold uppercase tracking-wider text-kizere-mint">E-Kizere</p>
             <h1 className="mt-2 text-3xl font-black sm:text-4xl">AI Companion</h1>
             <p className="mt-3 max-w-xl leading-7 text-kizere-mint">

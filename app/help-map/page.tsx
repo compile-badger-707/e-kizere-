@@ -29,6 +29,7 @@ export default function HelpMapPage() {
         <div className="mx-auto max-w-7xl">
           <span className="inline-flex rounded-full bg-white px-4 py-2 text-sm font-bold text-[#2A9D8F]">E-Kizere · Inkingi ya kane</span>
           <h1 className="mt-5 max-w-3xl text-4xl font-black leading-tight md:text-5xl">Help Map — Shaka ubufasha hafi yawe</h1>
+          <img src="https://images.pexels.com/photos/31466706/pexels-photo-31466706.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Aerial view of Kigali city, Rwanda" className="mt-7 h-56 w-full rounded-3xl object-cover shadow-lg md:h-72" />
           <p className="mt-5 max-w-3xl text-lg leading-8">Ikarita igaragaza ibitaro bikuru, ibitaro by'uturere n'ibigo byihariye bitanga ubufasha mu Rwanda. Shakisha izina ry'ikigo cyangwa uhitemo akarere kugira ngo urebe ibitaro biri aho.</p>
           <div className="mt-7 flex flex-wrap gap-3">
             <a href="#ikarita" className="rounded-xl bg-[#264653] px-5 py-3 font-bold text-white">Fungura ikarita ↓</a>

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-export const revalidate = 60 * 60 * 12;
+export const revalidate = 43200;
 
 const GIS_QUERY = "https://infrastructure.space.gov.rw/server/rest/services/bug_Health_facilities/MapServer/0/query";
 

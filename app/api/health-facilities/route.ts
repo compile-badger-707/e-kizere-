@@ -70,9 +70,7 @@ export async function GET() {
         latitude,
         longitude,
         category,
-        mentalHealthStatus: isSpecialistMentalHealth || isRbcMentalHealthProvider || isDistrictHospital
-          ? "RBC igaragaza serivisi za mental health kuri iki cyiciro cy'ikigo"
-          : "Ahantu wahera usaba ubufasha; hamagara wemeze serivisi zihari",
+        mentalHealthStatus: "Iyi registry ntihamya ko serivisi za mental health zihari kuri iki kigo. Baza ikigo cyangwa ubuyobozi bw'ubuzima wemeze serivisi zitangwa mbere yo kugisura.",
         source: String(p.source || "Rwanda Health Facilities GIS — Ministry of Health"),
       }];
     });

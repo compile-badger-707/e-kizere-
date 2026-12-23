@@ -35,6 +35,16 @@ export default function RwandaFacilitiesMap() {
   const [error, setError] = useState("");
   const [coordinatesCopied, setCoordinatesCopied] = useState(false);
 
+  const selectedPanel = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!selected) return;
+    const timer = window.setTimeout(() => {
+      selectedPanel.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 100);
+    return () => window.clearTimeout(timer);
+  }, [selected?.id]);
+
   useEffect(() => {
     let cancelled = false;
     fetch("/api/health-facilities")
@@ -201,7 +211,7 @@ export default function RwandaFacilitiesMap() {
       </div>
 
       {selected && (
-        <section aria-live="polite" className="mt-5 overflow-hidden rounded-2xl border-2 border-[#74D3CE] bg-white shadow-lg">
+        <section ref={selectedPanel} id="amakuru-yikigo" aria-live="polite" className="mt-5 scroll-mt-24 overflow-hidden rounded-2xl border-2 border-[#74D3CE] bg-white shadow-lg">
           <div className="flex flex-wrap items-start justify-between gap-3 bg-[#264653] p-5 text-white">
             <div><p className="text-xs font-bold uppercase tracking-widest text-[#74D3CE]">Amakuru y'ikigo wahisemo</p><h3 className="mt-1 text-xl font-black sm:text-2xl">{selected.name}</h3><p className="mt-1 text-sm text-[#D1F4F2]">{selected.category}</p></div>
             <button type="button" onClick={() => setSelected(null)} aria-label="Funga amakuru y'ikigo" className="rounded-full border border-white/30 px-3 py-1.5 text-sm font-bold hover:bg-white/10">Funga ✕</button>
@@ -209,7 +219,14 @@ export default function RwandaFacilitiesMap() {
           <div className="grid gap-0 md:grid-cols-[1fr_1fr]">
             <div className="flex min-h-52 flex-col justify-center bg-[#EAF6F5] p-6">
               <div className="mb-4 flex min-h-36 flex-col items-center justify-center rounded-2xl border border-dashed border-[#74D3CE] bg-white px-5 py-6 text-center">
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#D1F4F2] text-2xl text-[#264653]" aria-hidden="true">⌖</span>
+                <div className="flex h-28 w-full items-center justify-center rounded-xl bg-gradient-to-br from-[#D1F4F2] to-[#F5FFFE]" aria-hidden="true">
+                  <svg viewBox="0 0 120 100" className="h-24 w-32" fill="none">
+                    <path d="M18 82V37L60 14L102 37V82H18Z" fill="#D1F4F2" stroke="#264653" strokeWidth="3" strokeLinejoin="round"/>
+                    <path d="M48 82V57H72V82M30 46H43V59H30ZM77 46H90V59H77Z" fill="white" stroke="#2A9D8F" strokeWidth="2"/>
+                    <path d="M54 35H66M60 29V41" stroke="#2A9D8F" strokeWidth="4" strokeLinecap="round"/>
+                    <path d="M12 83H108" stroke="#264653" strokeWidth="3" strokeLinecap="round"/>
+                  </svg>
+                </div>
                 <p className="mt-3 text-sm font-extrabold text-[#264653]">Ifoto y’iki kigo ntiraboneka</p>
                 <p className="mt-1 max-w-xs text-xs leading-5 text-gray-500">Tuzayongeraho nitubona ifoto yemejwe n’ikigo cyangwa isoko ryizewe.</p>
               </div>

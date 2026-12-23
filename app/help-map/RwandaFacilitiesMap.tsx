@@ -33,6 +33,7 @@ export default function RwandaFacilitiesMap() {
   const [loading, setLoading] = useState(true);
   const [mapReady, setMapReady] = useState(false);
   const [error, setError] = useState("");
+  const [coordinatesCopied, setCoordinatesCopied] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -207,16 +208,20 @@ export default function RwandaFacilitiesMap() {
           </div>
           <div className="grid gap-0 md:grid-cols-[1fr_1fr]">
             <div className="flex min-h-52 flex-col justify-center bg-[#EAF6F5] p-6">
-              <div className="mb-3 flex h-28 items-center justify-center rounded-xl border border-[#D1F4F2] bg-white text-5xl">🏥</div>
+              <div className="mb-4 flex min-h-36 flex-col items-center justify-center rounded-2xl border border-dashed border-[#74D3CE] bg-white px-5 py-6 text-center">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#D1F4F2] text-2xl text-[#264653]" aria-hidden="true">⌖</span>
+                <p className="mt-3 text-sm font-extrabold text-[#264653]">Ifoto y’iki kigo ntiraboneka</p>
+                <p className="mt-1 max-w-xs text-xs leading-5 text-gray-500">Tuzayongeraho nitubona ifoto yemejwe n’ikigo cyangwa isoko ryizewe.</p>
+              </div>
               <p className="text-sm font-extrabold text-[#264653]">Aho ikigo giherereye</p>
-              <p className="mt-1 text-sm leading-6 text-gray-600">Ikarita iri hejuru yegereye iki kigo. Koresha zoom kugira ngo urebe agace kirimo.</p>
+              <p className="mt-1 text-sm leading-6 text-gray-600">Koresha ikarita iri hejuru kugira ngo urebe aho ikigo giherereye. Kanda kuri “Zoom hafi y’iki kigo” kugira ngo ukibone neza.</p>
             </div>
             <div className="p-5 sm:p-6">
               <dl className="grid gap-3 text-sm">
                 <div><dt className="font-bold text-[#2A9D8F]">Akarere</dt><dd className="mt-0.5 text-[#264653]">{selected.district || "Nta makuru ahari"}</dd></div>
                 <div><dt className="font-bold text-[#2A9D8F]">Umurenge</dt><dd className="mt-0.5 text-[#264653]">{selected.sector || "Nta makuru ahari"}</dd></div>
                 <div><dt className="font-bold text-[#2A9D8F]">Akagari</dt><dd className="mt-0.5 text-[#264653]">{selected.cell || "Nta makuru ahari"}</dd></div>
-                <div><dt className="font-bold text-[#2A9D8F]">Aho giherereye (coordinates)</dt><dd className="mt-0.5 text-[#264653]">{selected.latitude.toFixed(5)}, {selected.longitude.toFixed(5)}</dd></div>
+                <div><dt className="font-bold text-[#2A9D8F]">Aho giherereye (coordinates)</dt><dd className="mt-0.5 flex flex-wrap items-center gap-2 text-[#264653]"><span>{selected.latitude.toFixed(5)}, {selected.longitude.toFixed(5)}</span><button type="button" onClick={() => { navigator.clipboard.writeText(String(selected.latitude) + ", " + String(selected.longitude)).then(() => { setCoordinatesCopied(true); window.setTimeout(() => setCoordinatesCopied(false), 1800); }).catch(() => setCoordinatesCopied(false)); }} className="rounded-md border border-[#74D3CE] px-2 py-1 text-xs font-bold text-[#264653] hover:bg-[#D1F4F2]">{coordinatesCopied ? "Byakoporowe" : "Koporora coordinates"}</button></dd></div>
                 <div><dt className="font-bold text-[#2A9D8F]">Amakuru ajyanye na serivisi</dt><dd className="mt-0.5 leading-6 text-gray-600">{selected.mentalHealthStatus || "Hamagara ikigo wemeze serivisi zihari."}</dd></div>
               </dl>
               <p className="mt-4 rounded-lg bg-[#F5FFFE] p-3 text-xs leading-5 text-gray-600">Nta nimero ya telefoni cyangwa ifoto yemejwe yabonetse muri registry y'ikarita. E-Kizere ntihimba ayo makuru; azongerwamo igihe azaba yemejwe n'ikigo.</p>

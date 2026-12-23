@@ -83,7 +83,6 @@ export default function HelpMapPage() {
                 <p className="mt-3 text-sm leading-6 text-gray-600">{item.detail}</p>
                 <a href={`tel:${item.phone}`} className="mt-5 inline-flex rounded-xl bg-[#264653] px-4 py-2.5 text-sm font-bold text-white">Hamagara {item.phone}</a>
                 <a href={item.website} target="_blank" rel="noopener noreferrer" className="mt-3 block text-sm font-bold text-[#2A9D8F] underline">Urubuga rwemewe ↗</a>
-                <a href={"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(item.name + ", Rwanda")} target="_blank" rel="noopener noreferrer" className="mt-2 block text-sm font-bold text-[#2A9D8F] underline">Reba aho giherereye muri Google Maps ↗</a>
               </article>
             ))}
           </div>

@@ -24,10 +24,12 @@ export default function RwandaFacilitiesMap() {
   const mapElement = useRef<HTMLDivElement>(null);
   const mapInstance = useRef<any>(null);
   const markersLayer = useRef<any>(null);
+  const markerRefs = useRef<Map<string, any>>(new Map());
   const [facilities, setFacilities] = useState<Facility[]>([]);
   const [query, setQuery] = useState("");
   const [district, setDistrict] = useState("Akarere kose");
   const [facilityKind, setFacilityKind] = useState("Byose");
+  const [selected, setSelected] = useState<Facility | null>(null);
   const [loading, setLoading] = useState(true);
   const [mapReady, setMapReady] = useState(false);
   const [error, setError] = useState("");
@@ -60,17 +62,16 @@ export default function RwandaFacilitiesMap() {
     const init = () => {
       if (cancelled || !window.L || !mapElement.current || mapInstance.current) return;
       const L = window.L;
-      const map = L.map(mapElement.current, { scrollWheelZoom: false }).setView([-1.94, 29.87], 8);
+      const map = L.map(mapElement.current, { scrollWheelZoom: true, zoomControl: true, preferCanvas: true }).setView([-1.94, 29.87], 8);
       const satellite = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
-        attribution: "Tiles &copy; Esri — Source: Esri, Maxar, Earthstar Geographics",
-        maxZoom: 19,
+        attribution: "Tiles &copy; Esri — Source: Esri, Maxar, Earthstar Geographics", maxZoom: 19,
       });
       const street = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>', maxZoom: 19,
       });
-      satellite.addTo(map);
-      L.control.layers({ "Ifoto yo mu kirere": satellite, "Ikarita isanzwe": street }, undefined, { position: "topright" }).addTo(map);
+      street.addTo(map);
+      L.control.layers({ "Ikarita isanzwe": street, "Ifoto yo mu kirere": satellite }, undefined, { position: "topright" }).addTo(map);
+      L.control.scale({ metric: true, imperial: false, position: "bottomleft" }).addTo(map);
       mapInstance.current = map;
       markersLayer.current = L.layerGroup().addTo(map);
       setMapReady(true);
@@ -97,83 +98,145 @@ export default function RwandaFacilitiesMap() {
     const term = query.trim().toLocaleLowerCase();
     return facilities.filter((item) => {
       const matchesDistrict = district === "Akarere kose" || normalizeDistrict(item.district) === normalizeDistrict(district);
-      const matchesKind = facilityKind === "Byose" || (facilityKind === "Ibitaro by'Akarere" && item.category === "Ibitaro by'Akarere") || (facilityKind === "Ibigo bifite serivisi za mental health" && item.category === "Ikigo gitanga serivisi za mental health") || (facilityKind === "Ibigo nderabuzima" && item.category === "Ikigo nderabuzima");
+      const matchesKind = facilityKind === "Byose" ||
+        (facilityKind === "Ibitaro by'Akarere" && item.category === "Ibitaro by'Akarere") ||
+        (facilityKind === "Ibigo bifite serivisi za mental health" && item.category === "Ikigo gitanga serivisi za mental health") ||
+        (facilityKind === "Ibigo nderabuzima" && item.category === "Ikigo nderabuzima");
       const text = [item.name, item.type, item.district, item.province, item.sector, item.cell].join(" ").toLocaleLowerCase();
       return matchesDistrict && matchesKind && (!term || text.includes(term));
     });
   }, [facilities, query, district, facilityKind]);
 
+  const suggestions = useMemo(() => query.trim() ? filtered.slice(0, 7) : [], [filtered, query]);
+
+  function focusFacility(item: Facility) {
+    setSelected(item);
+    setQuery(item.name);
+    mapInstance.current?.flyTo([item.latitude, item.longitude], 17, { duration: 1.1 });
+    const marker = markerRefs.current.get(item.id);
+    window.setTimeout(() => marker?.openPopup(), 900);
+  }
+
   useEffect(() => {
     if (!markersLayer.current || !window.L) return;
     const layer = markersLayer.current;
     layer.clearLayers();
+    markerRefs.current.clear();
     const L = window.L;
     filtered.forEach((item) => {
       const specialist = item.category === "Ikigo gitanga serivisi za mental health";
       const districtHospital = item.category === "Ibitaro by'Akarere";
+      const isSelected = selected?.id === item.id;
       const marker = L.circleMarker([item.latitude, item.longitude], {
-        radius: specialist ? 9 : districtHospital ? 7 : 5,
-        color: "#264653", weight: 1.5, fillColor: specialist ? "#E07A5F" : districtHospital ? "#2A9D8F" : "#74D3CE", fillOpacity: 0.92,
+        radius: isSelected ? 13 : specialist ? 9 : districtHospital ? 7 : 5,
+        color: isSelected ? "#E07A5F" : "#264653", weight: isSelected ? 4 : 1.5,
+        fillColor: isSelected ? "#F4A261" : specialist ? "#E07A5F" : districtHospital ? "#2A9D8F" : "#74D3CE",
+        fillOpacity: 0.96,
       });
-      const mapsUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(item.name + ", " + item.district + ", Rwanda");
-      marker.bindPopup("<strong>" + item.name.replace(/[&<>"']/g, "") + "</strong><br/>" +
-        item.type.replace(/[&<>"']/g, "") + "<br/>" +
-        item.district.replace(/[&<>"']/g, "") + ", Rwanda<br/><em>" + String(item.mentalHealthStatus || "").replace(/[&<>"']/g, "") + "</em><br/><a href='" + mapsUrl + "' target='_blank' rel='noopener noreferrer'>Fungura Google Maps ↗</a>");
+      marker.on("click", () => setSelected(item));
+      marker.bindTooltip(item.name, { direction: "top", offset: [0, -8] });
       marker.addTo(layer);
+      markerRefs.current.set(item.id, marker);
     });
-  }, [filtered, mapReady]);
+  }, [filtered, mapReady, selected?.id]);
 
-  function focusFacility(item: Facility) {
-    mapInstance.current?.setView([item.latitude, item.longitude], 15);
-    if (window.L && markersLayer.current) {
-      markersLayer.current.eachLayer((marker: any) => {
-        const point = marker.getLatLng();
-        if (Math.abs(point.lat - item.latitude) < 0.00001 && Math.abs(point.lng - item.longitude) < 0.00001) marker.openPopup();
-      });
-    }
+  function resetMap() {
+    setQuery("");
+    setDistrict("Akarere kose");
+    setFacilityKind("Byose");
+    setSelected(null);
+    mapInstance.current?.flyTo([-1.94, 29.87], 8, { duration: 0.8 });
   }
 
   return (
     <div>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        <label className="text-sm font-bold text-[#264653]">Shakisha ikigo
-          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Izina ry'ikigo..." className="mt-2 w-full rounded-xl border border-[#D1F4F2] bg-white px-4 py-3 font-normal outline-none focus:border-[#2A9D8F]" />
-        </label>
+        <div className="relative text-sm font-bold text-[#264653]">
+          <label htmlFor="facility-search">Shakisha ikigo</label>
+          <input id="facility-search" value={query} onChange={(e) => { setQuery(e.target.value); setSelected(null); }}
+            onKeyDown={(e) => { if (e.key === "Enter" && suggestions[0]) focusFacility(suggestions[0]); }}
+            placeholder="Andika izina ry'ibitaro cyangwa ikigo..." autoComplete="off"
+            className="mt-2 w-full rounded-xl border border-[#D1F4F2] bg-white px-4 py-3 font-normal outline-none focus:border-[#2A9D8F] focus:ring-2 focus:ring-[#74D3CE]/30" />
+          {suggestions.length > 0 && (
+            <div className="absolute left-0 right-0 z-[1000] mt-1 max-h-64 overflow-y-auto rounded-xl border border-[#D1F4F2] bg-white p-1 shadow-xl">
+              {suggestions.map((item) => <button key={item.id} type="button" onClick={() => focusFacility(item)}
+                className="block w-full rounded-lg px-3 py-2.5 text-left hover:bg-[#F5FFFE]">
+                <span className="block font-bold text-[#264653]">{item.name}</span>
+                <span className="mt-0.5 block text-xs font-normal text-gray-500">{item.district} · {item.category}</span>
+              </button>)}
+            </div>
+          )}
+        </div>
         <label className="text-sm font-bold text-[#264653]">Akarere
-          <select value={district} onChange={(e) => setDistrict(e.target.value)} className="mt-2 w-full rounded-xl border border-[#D1F4F2] bg-white px-4 py-3">
+          <select value={district} onChange={(e) => { setDistrict(e.target.value); setSelected(null); }} className="mt-2 w-full rounded-xl border border-[#D1F4F2] bg-white px-4 py-3">
             <option>Akarere kose</option>{districts.map((name) => <option key={name}>{name}</option>)}
           </select>
         </label>
         <label className="text-sm font-bold text-[#264653]">Ubwoko bw’ikigo
-          <select value={facilityKind} onChange={(e) => setFacilityKind(e.target.value)} className="mt-2 w-full rounded-xl border border-[#D1F4F2] bg-white px-4 py-3">
+          <select value={facilityKind} onChange={(e) => { setFacilityKind(e.target.value); setSelected(null); }} className="mt-2 w-full rounded-xl border border-[#D1F4F2] bg-white px-4 py-3">
             <option>Byose</option><option>Ibitaro by'Akarere</option><option>Ibigo bifite serivisi za mental health</option><option>Ibigo nderabuzima</option>
           </select>
         </label>
       </div>
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-sm">
         <p className="font-bold text-[#264653]" aria-live="polite">{loading ? "Turimo gushaka ibigo..." : filtered.length + " bigo byabonetse"}</p>
-        <button type="button" onClick={() => { setQuery(""); setDistrict("Akarere kose"); setFacilityKind("Byose"); mapInstance.current?.setView([-1.94, 29.87], 8); }} className="rounded-full border border-[#2A9D8F] px-4 py-2 font-bold text-[#264653]">Subiza ku ntangiriro</button>
+        <button type="button" onClick={resetMap} className="rounded-full border border-[#2A9D8F] px-4 py-2 font-bold text-[#264653] hover:bg-[#F5FFFE]">Subiza ku ntangiriro</button>
       </div>
       {error && <p role="alert" className="mt-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-950">{error}</p>}
       <div className="mt-4 overflow-hidden rounded-2xl border border-[#D1F4F2]">
-        <div className="bg-[#264653] px-4 py-3 text-sm font-bold text-white">Ikarita y’ibigo bitanga ubufasha bw’ubuzima bwo mu mutwe mu Rwanda</div>
-        <div ref={mapElement} className="h-[420px] w-full bg-[#EAF6F5] sm:h-[560px]" aria-label="Ikarita y'u Rwanda igaragaza ibitaro bikuru n'ibitaro by'uturere" />
+        <div className="flex flex-wrap items-center justify-between gap-2 bg-[#264653] px-4 py-3 text-sm font-bold text-white">
+          <span>Ikarita y'ibigo bitanga ubufasha mu Rwanda</span><span className="text-xs font-medium text-[#D1F4F2]">Koresha + / − cyangwa zoom ukoresheje intoki</span>
+        </div>
+        <div ref={mapElement} className="h-[460px] w-full bg-[#EAF6F5] sm:h-[620px]" aria-label="Ikarita y'u Rwanda igaragaza ibigo by'ubufasha" />
       </div>
-      <div className="mt-3 flex flex-wrap gap-3 text-xs font-semibold text-gray-600"><span className="inline-flex items-center gap-2"><i className="h-3 w-3 rounded-full bg-[#E07A5F]" /> Ibigo bifite serivisi za mental health</span><span className="inline-flex items-center gap-2"><i className="h-3 w-3 rounded-full bg-[#2A9D8F]" /> Ibitaro by’Akarere</span><span className="inline-flex items-center gap-2"><i className="h-3 w-3 rounded-full bg-[#74D3CE]" /> Ibigo nderabuzima n’ibindi bitanga serivisi</span></div>
-      <p className="mt-2 text-xs leading-5 text-gray-500">Kanda ku kadomo urebe amakuru y’ikigo n’icyerekezo. RBC yemeza ko ibitaro by’Akarere bisuzuma kandi bivura ibibazo bya mental health; ku bigo nderabuzima, hamagara wemeze serivisi zihari.</p>
-      <div className="mt-5 grid gap-3 sm:grid-cols-2">
+      <div className="mt-3 flex flex-wrap gap-3 text-xs font-semibold text-gray-600">
+        <span className="inline-flex items-center gap-2"><i className="h-3 w-3 rounded-full bg-[#E07A5F]" /> Ibigo bifite serivisi za mental health</span>
+        <span className="inline-flex items-center gap-2"><i className="h-3 w-3 rounded-full bg-[#2A9D8F]" /> Ibitaro by’Akarere</span>
+        <span className="inline-flex items-center gap-2"><i className="h-3 w-3 rounded-full bg-[#74D3CE]" /> Ibigo nderabuzima n'ibindi</span>
+      </div>
+
+      {selected && (
+        <section aria-live="polite" className="mt-5 overflow-hidden rounded-2xl border-2 border-[#74D3CE] bg-white shadow-lg">
+          <div className="flex flex-wrap items-start justify-between gap-3 bg-[#264653] p-5 text-white">
+            <div><p className="text-xs font-bold uppercase tracking-widest text-[#74D3CE]">Amakuru y'ikigo wahisemo</p><h3 className="mt-1 text-xl font-black sm:text-2xl">{selected.name}</h3><p className="mt-1 text-sm text-[#D1F4F2]">{selected.category}</p></div>
+            <button type="button" onClick={() => setSelected(null)} aria-label="Funga amakuru y'ikigo" className="rounded-full border border-white/30 px-3 py-1.5 text-sm font-bold hover:bg-white/10">Funga ✕</button>
+          </div>
+          <div className="grid gap-0 md:grid-cols-[1fr_1fr]">
+            <div className="flex min-h-52 flex-col justify-center bg-[#EAF6F5] p-6">
+              <div className="mb-3 flex h-28 items-center justify-center rounded-xl border border-[#D1F4F2] bg-white text-5xl">🏥</div>
+              <p className="text-sm font-extrabold text-[#264653]">Aho ikigo giherereye</p>
+              <p className="mt-1 text-sm leading-6 text-gray-600">Ikarita iri hejuru yegereye iki kigo. Koresha zoom kugira ngo urebe agace kirimo.</p>
+            </div>
+            <div className="p-5 sm:p-6">
+              <dl className="grid gap-3 text-sm">
+                <div><dt className="font-bold text-[#2A9D8F]">Akarere</dt><dd className="mt-0.5 text-[#264653]">{selected.district || "Nta makuru ahari"}</dd></div>
+                <div><dt className="font-bold text-[#2A9D8F]">Umurenge</dt><dd className="mt-0.5 text-[#264653]">{selected.sector || "Nta makuru ahari"}</dd></div>
+                <div><dt className="font-bold text-[#2A9D8F]">Akagari</dt><dd className="mt-0.5 text-[#264653]">{selected.cell || "Nta makuru ahari"}</dd></div>
+                <div><dt className="font-bold text-[#2A9D8F]">Aho giherereye (coordinates)</dt><dd className="mt-0.5 text-[#264653]">{selected.latitude.toFixed(5)}, {selected.longitude.toFixed(5)}</dd></div>
+                <div><dt className="font-bold text-[#2A9D8F]">Amakuru ajyanye na serivisi</dt><dd className="mt-0.5 leading-6 text-gray-600">{selected.mentalHealthStatus || "Hamagara ikigo wemeze serivisi zihari."}</dd></div>
+              </dl>
+              <p className="mt-4 rounded-lg bg-[#F5FFFE] p-3 text-xs leading-5 text-gray-600">Nta nimero ya telefoni cyangwa ifoto yemejwe yabonetse muri registry y'ikarita. E-Kizere ntihimba ayo makuru; azongerwamo igihe azaba yemejwe n'ikigo.</p>
+              <button type="button" onClick={() => mapInstance.current?.flyTo([selected.latitude, selected.longitude], 18, { duration: 1 })}
+                className="mt-4 w-full rounded-xl bg-[#2A9D8F] px-4 py-3 font-bold text-white transition hover:bg-[#264653]">Zoom hafi y'iki kigo</button>
+            </div>
+          </div>
+        </section>
+      )}
+
+      <div className="mt-6 flex items-center justify-between gap-3"><h3 className="text-lg font-black text-[#264653]">Ibigo biri ku ikarita</h3><span className="text-xs text-gray-500">Hitamo ikigo urebe amakuru yacyo hano</span></div>
+      <div className="mt-3 grid gap-3 sm:grid-cols-2">
         {filtered.slice(0, 40).map((item) => (
-          <button key={item.id} type="button" onClick={() => focusFacility(item)} className="rounded-xl border border-[#D1F4F2] bg-white p-4 text-left transition hover:border-[#2A9D8F] hover:shadow-sm">
+          <article key={item.id} className="rounded-xl border border-[#D1F4F2] bg-white p-4 transition hover:border-[#2A9D8F] hover:shadow-sm">
             <span className="text-xs font-bold uppercase tracking-wide text-[#2A9D8F]">{item.category}</span>
-            <span className="mt-1 block font-extrabold text-[#264653]">{item.name}</span>
-            <span className="mt-1 block text-sm text-gray-600">{item.district}{item.sector ? " · " + item.sector : ""}{item.province ? " · " + item.province : ""}</span>
-            {item.mentalHealthStatus && <span className="mt-2 block text-xs leading-5 text-gray-500">{item.mentalHealthStatus}</span>}
-            <span className="mt-2 inline-flex flex-wrap gap-3 text-xs font-bold text-[#2A9D8F]"><span>Erekeza ku ikarita ↑</span><a onClick={(event) => event.stopPropagation()} href={"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(item.name + ", " + item.district + ", Rwanda")} target="_blank" rel="noopener noreferrer" className="underline">Open in Google Maps ↗</a></span>
-          </button>
+            <h4 className="mt-1 font-extrabold text-[#264653]">{item.name}</h4>
+            <p className="mt-1 text-sm text-gray-600">{item.district}{item.sector ? " · " + item.sector : ""}{item.cell ? " · " + item.cell : ""}</p>
+            <button type="button" onClick={() => focusFacility(item)} className="mt-3 rounded-lg bg-[#264653] px-4 py-2 text-sm font-bold text-white hover:bg-[#2A9D8F]">Reba ikigo</button>
+          </article>
         ))}
       </div>
-      {filtered.length > 40 && <p className="mt-3 text-center text-sm text-gray-500">Ibyo ubona hano ni 40 bya mbere; koresha gushakisha no guhitamo akarere kugira ngo ubone ibindi {filtered.length - 40}.</p>}
+      {filtered.length > 40 && <p className="mt-3 text-center text-sm text-gray-500">Hano hagaragara 40 bya mbere; koresha gushakisha cyangwa guhitamo akarere kugira ngo ubone ibindi {filtered.length - 40}.</p>}
       {!loading && !filtered.length && <p className="mt-5 rounded-xl bg-[#F5FFFE] p-5 text-center text-sm text-gray-600">Nta kigo cyabonetse. Gerageza guhindura ibyo washakishije.</p>}
+      <p className="mt-4 text-xs leading-5 text-gray-500">Amakuru y'ibigo akomoka kuri Rwanda Health Facilities GIS / Ministry of Health. Registry itanga ahantu n'ibyiciro by'ibigo, ariko ntitanga buri gihe amafoto, nimero za telefoni cyangwa serivisi zose. Hamagara ikigo cyangwa ubuyobozi bw'ubuzima mbere yo kugisura.</p>
     </div>
   );
 }

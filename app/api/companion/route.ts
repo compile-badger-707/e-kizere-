@@ -35,7 +35,7 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent", {
+    const callGemini = () => fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent", {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": key },
       body: JSON.stringify({
@@ -45,6 +45,13 @@ export async function POST(request: NextRequest) {
       }),
       signal: AbortSignal.timeout(30000),
     });
+    let response = await callGemini();
+    for (const delay of [800, 1800]) {
+      if (response.status !== 503) break;
+      await response.body?.cancel();
+      await new Promise(resolve => setTimeout(resolve, delay));
+      response = await callGemini();
+    }
     if (!response.ok) {
       const providerError = await response.text().catch(() => "");
       console.error("Gemini API error:", response.status, providerError.slice(0, 1500));

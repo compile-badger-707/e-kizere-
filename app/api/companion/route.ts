@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 type Message = { role: "user" | "assistant"; content: string };
 const requests = new Map<string, number[]>();
@@ -45,18 +46,18 @@ For possible self-harm or immediate danger, respond compassionately, prioritize 
         contents: messages.map(m => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })),
         generationConfig: { maxOutputTokens: 800 },
       }),
-      signal: AbortSignal.timeout(30000),
+      signal: AbortSignal.timeout(45000),
     });
     let response = await callGemini();
     for (const delay of [800, 1800]) {
-      if (response.status !== 503) break;
+      if (![502, 503, 504].includes(response.status)) break;
       await response.body?.cancel();
       await new Promise(resolve => setTimeout(resolve, delay));
       response = await callGemini();
     }
     if (!response.ok) {
-      const providerError = await response.text().catch(() => "");
-      console.error("Gemini API error:", response.status, providerError.slice(0, 1500));
+      await response.body?.cancel();
+      console.error("Gemini API error status:", response.status);
       return NextResponse.json({ error: response.status === 429
         ? "Gemini yageze ku rugero rw'ubusabe rwemewe. Tegereza."
         : response.status === 400 || response.status === 404
@@ -69,7 +70,11 @@ For possible self-harm or immediate danger, respond compassionately, prioritize 
     const reply = Array.isArray(parts) ? parts.filter(p => !p.thought && typeof p.text === "string").map(p => p.text).join("\n").trim() : "";
     if (!reply) return NextResponse.json({ error: "Nta gisubizo cyabonetse. Ongera ugerageze." }, { status: 502 });
     return NextResponse.json({ reply });
-  } catch {
-    return NextResponse.json({ error: "Habaye ikibazo cyo guhuza na Gemini." }, { status: 502 });
+  } catch (error) {
+    const name = error instanceof Error ? error.name : "UnknownError";
+    console.error("Gemini request failed:", name);
+    return NextResponse.json({ error: name === "TimeoutError" || name === "AbortError"
+      ? "Gemini yatinze gusubiza. Ongera ugerageze."
+      : "Habaye ikibazo cyo guhuza na Gemini. Ongera ugerageze." }, { status: 502 });
   }
 }

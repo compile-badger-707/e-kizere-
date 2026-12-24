@@ -1,3 +1,5 @@
+"use client";
+import { LanguageSelect, useLanguage } from "./components/Language";
 const pillars = [
   { icon: "🤝", title: "E-Kizere Community", description: "Umwanya wubakiye ku kumva, kubahana no gufashanya mu buryo butekanye.", image: "/images/services/community.jpg", href: "/community" },
   { icon: "💜", title: "E-Kizere HER", description: "Amakuru n'ubuyobozi bigamije gushyigikira abakobwa n'abagore.", image: "/images/services/her.jpg", href: "/her" },
@@ -14,6 +16,8 @@ const faqs = [
 ];
 
 export default function HomePage() {
+  const { lang } = useLanguage();
+  const t = (rw: string, en: string, fr: string) => lang === "en" ? en : lang === "fr" ? fr : rw;
   return (
     <main className="min-h-screen bg-white text-kizere-ink">
       <header className="absolute left-0 right-0 top-4 z-40 px-4">
@@ -22,7 +26,7 @@ export default function HomePage() {
           <nav aria-label="Main navigation" className="hidden items-center gap-4 overflow-x-auto whitespace-nowrap text-xs font-bold text-slate-600 lg:flex">
             <a className="hover:text-kizere-teal" href="/community">Community</a><a className="hover:text-kizere-teal" href="/her">HER</a><a className="hover:text-kizere-teal" href="/companion">AI Companion</a><a className="hover:text-kizere-teal" href="/help-map">Help Map</a><a className="hover:text-kizere-teal" href="/professional-support">Professional Support</a><a className="hover:text-kizere-teal" href="/learning">Learning</a>
           </nav>
-          <div className="flex shrink-0 items-center gap-2"><a href="/login" className="hidden rounded-full border border-kizere-deep px-4 py-2 text-xs font-bold text-kizere-deep transition hover:bg-kizere-pale sm:inline-flex">Injira</a><a href="/signup" className="rounded-full bg-kizere-deep px-4 py-2.5 text-xs font-bold text-white transition hover:bg-kizere-teal">Iyandikishe</a></div>
+          <div className="flex shrink-0 items-center gap-2"><LanguageSelect /><a href="/login" className="hidden rounded-full border border-kizere-deep px-4 py-2 text-xs font-bold text-kizere-deep transition hover:bg-kizere-pale sm:inline-flex">{t("Injira","Log in","Connexion")}</a><a href="/signup" className="rounded-full bg-kizere-deep px-4 py-2.5 text-xs font-bold text-white transition hover:bg-kizere-teal">{t("Iyandikishe","Sign up","S’inscrire")}</a></div>
         </div>
       </header>
 
@@ -34,14 +38,14 @@ export default function HomePage() {
         </div>
         <div className="mx-auto w-full max-w-7xl px-5">
           <div className="max-w-2xl">
-            <span className="inline-flex rounded-full border border-white/50 bg-white/75 px-4 py-2 text-[11px] font-extrabold uppercase tracking-[.13em] text-kizere-deep shadow-sm">UBUFASHA N'ICYIZERE · MU RWANDA</span>
-            <h1 className="mt-7 text-4xl font-black leading-[1.12] tracking-tight text-[#153B46] drop-shadow-sm sm:text-5xl md:text-6xl lg:text-7xl">Nturi wenyine.<br/>Hari <span className="text-white">icyizere.</span></h1>
-            <p className="mt-6 max-w-xl text-base font-medium leading-8 text-white drop-shadow-md sm:text-lg">E-Kizere ni urubuga ruguhuza n'amakuru yizewe, umuryango ugushyigikira n'inzira zagufasha kwita ku buzima bwo mu mutwe.</p>
-            <div className="mt-8 flex flex-wrap gap-3"><a href="/community" className="rounded-xl bg-[#173943] px-6 py-4 text-sm font-extrabold text-white shadow-xl transition hover:-translate-y-0.5 hover:bg-[#102D36]">Tangira kuganira</a><a href="/help-map" className="rounded-xl border border-white/80 bg-white/10 px-6 py-4 text-sm font-extrabold text-white shadow-lg backdrop-blur-sm transition hover:bg-white/20">Shaka ubufasha hafi yawe</a></div>
-            <p className="mt-6 text-xs font-semibold text-white/90">Kumva · Gushyigikira · Kugarura icyizere</p>
+            <span className="inline-flex rounded-full border border-white/50 bg-white/75 px-4 py-2 text-[11px] font-extrabold uppercase tracking-[.13em] text-kizere-deep shadow-sm">{t("UBUFASHA N'ICYIZERE · MU RWANDA","SUPPORT AND HOPE · IN RWANDA","SOUTIEN ET ESPOIR · AU RWANDA")}</span>
+            <h1 className="mt-7 text-4xl font-black leading-[1.12] tracking-tight text-[#153B46] drop-shadow-sm sm:text-5xl md:text-6xl lg:text-7xl">{t("Nturi wenyine.","You are not alone.","Vous n’êtes pas seul.")}<br/>{t("Hari ","There is ","Il y a ")}<span className="text-white">{t("icyizere.","hope.","de l’espoir.")}</span></h1>
+            <p className="mt-6 max-w-xl text-base font-medium leading-8 text-white drop-shadow-md sm:text-lg">{t("E-Kizere ni urubuga ruguhuza n'amakuru yizewe, umuryango ugushyigikira n'inzira zagufasha kwita ku buzima bwo mu mutwe.","E-Kizere connects you with reliable information, a supportive community and ways to care for your mental health.","E-Kizere vous propose des informations fiables, une communauté de soutien et des pistes pour prendre soin de votre santé mentale.")}</p>
+            <div className="mt-8 flex flex-wrap gap-3"><a href="/community" className="rounded-xl bg-[#173943] px-6 py-4 text-sm font-extrabold text-white shadow-xl transition hover:-translate-y-0.5 hover:bg-[#102D36]">{t("Tangira kuganira","Start a conversation","Commencer à discuter")}</a><a href="/help-map" className="rounded-xl border border-white/80 bg-white/10 px-6 py-4 text-sm font-extrabold text-white shadow-lg backdrop-blur-sm transition hover:bg-white/20">{t("Shaka ubufasha hafi yawe","Find help near you","Trouver de l’aide près de vous")}</a></div>
+            <p className="mt-6 text-xs font-semibold text-white/90">{t("Kumva · Gushyigikira · Kugarura icyizere","Listen · Support · Restore hope","Écouter · Soutenir · Redonner espoir")}</p>
           </div>
         </div>
-        <div className="absolute bottom-0 left-0 right-0 border-t border-white/10 bg-[#15191B]/95 text-white"><div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-8 gap-y-3 px-5 py-5 text-xs font-semibold sm:text-sm"><span>♡ Umwanya wo kumvwa no gushyigikirwa</span><span className="hidden text-teal-300 sm:inline">•</span><span>Amakuru yizewe ku buzima bwo mu mutwe</span><span className="hidden text-teal-300 sm:inline">•</span><span>Inzira zo kubona ubufasha mu Rwanda</span></div></div>
+        <div className="absolute bottom-0 left-0 right-0 border-t border-white/10 bg-[#15191B]/95 text-white"><div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-8 gap-y-3 px-5 py-5 text-xs font-semibold sm:text-sm"><span>♡ Umwanya wo kumvwa no gushyigikirwa</span><span className="hidden text-teal-300 sm:inline">•</span><span>{t("Amakuru yizewe ku buzima bwo mu mutwe","Reliable mental health information","Informations fiables sur la santé mentale")}</span><span className="hidden text-teal-300 sm:inline">•</span><span>{t("Inzira zo kubona ubufasha mu Rwanda","Ways to find help in Rwanda","Des pistes pour trouver de l’aide au Rwanda")}</span></div></div>
       </section>
 
       <section id="about" className="mx-auto grid max-w-7xl gap-10 px-5 py-20 md:grid-cols-2 md:items-center">

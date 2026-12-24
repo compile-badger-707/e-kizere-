@@ -45,10 +45,16 @@ export async function POST(request: NextRequest) {
       }),
       signal: AbortSignal.timeout(30000),
     });
-    if (!response.ok) return NextResponse.json({ error: response.status === 429
-      ? "Gemini yageze ku rugero rw'ubusabe rwemewe. Tegereza."
-      : "Gemini ntiyashoboye gusubiza. Ongera ugerageze." },
-      { status: response.status === 429 ? 429 : 502 });
+    if (!response.ok) {
+      const providerError = await response.text().catch(() => "");
+      console.error("Gemini API error:", response.status, providerError.slice(0, 1500));
+      return NextResponse.json({ error: response.status === 429
+        ? "Gemini yageze ku rugero rw'ubusabe rwemewe. Tegereza."
+        : response.status === 400 || response.status === 404
+          ? "Igenamiterere rya Gemini model cyangwa API key rifite ikibazo. Reba terminal ya Codespaces."
+          : "Gemini ntiyashoboye gusubiza. Reba terminal ya Codespaces." },
+        { status: response.status === 429 ? 429 : 502 });
+    }
     const data = await response.json();
     const parts = data.candidates?.[0]?.content?.parts;
     const reply = Array.isArray(parts) ? parts.filter(p => !p.thought && typeof p.text === "string").map(p => p.text).join("\n").trim() : "";

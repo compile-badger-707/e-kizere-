@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { LanguageProvider } from "./components/Language";
 import SiteNavigation from "./components/SiteNavigation";
 
 export const metadata: Metadata = {
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="rw">
-      <body><SiteNavigation />{children}</body>
+      <body><LanguageProvider><SiteNavigation />{children}</LanguageProvider></body>
     </html>
   );
 }

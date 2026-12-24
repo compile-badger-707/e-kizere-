@@ -112,7 +112,14 @@ export default function CompanionPage() {
                   </div>
                 ))}
                 {loading && (
-                  <p className="text-sm text-kizere-green" role="status">E-Kizere irategura igisubizo...</p>
+                  <div role="status" aria-label="E-Kizere" className="flex items-center gap-2 rounded-2xl border border-[#D1F4F2] bg-[#F5FFFE] px-4 py-3 text-[#264653]">
+                    <span className="text-sm font-bold">E-Kizere</span>
+                    <span aria-hidden="true" className="flex items-center gap-1">
+                      {[0, 1, 2].map((i) => (
+                        <span key={i} className="h-2 w-2 rounded-full bg-[#2A9D8F] motion-safe:animate-bounce" style={{ animationDelay: `${i * 160}ms` }} />
+                      ))}
+                    </span>
+                  </div>
                 )}
               </div>
             )}

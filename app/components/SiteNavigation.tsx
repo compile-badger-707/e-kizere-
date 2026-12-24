@@ -48,7 +48,7 @@ export default function SiteNavigation() {
             {lang === "fr" ? "Services" : lang === "en" ? "Services" : "Serivisi"} ▾
           </summary>
           <nav className="absolute right-0 mt-2 grid min-w-60 gap-1 rounded-2xl border border-[#D1F4F2] bg-white p-2 shadow-xl">
-            {pillarLinks.map((item) => (
+            {pillarLinks.map((item, i) => (
               <Link
                 key={item.href}
                 href={item.href}

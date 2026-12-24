@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { LanguageSelect, useLanguage } from "./Language";
 import { usePathname } from "next/navigation";
 
 const pillarLinks = [
@@ -14,6 +15,8 @@ const pillarLinks = [
 
 export default function SiteNavigation() {
   const pathname = usePathname();
+  const { lang } = useLanguage();
+  const labels = lang === "en" ? ["E-Kizere Community","E-Kizere HER","AI Companion","Help Map","Professional Support","Learning Center"] : lang === "fr" ? ["Communauté E-Kizere","E-Kizere HER","Assistant IA","Carte d’aide","Soutien professionnel","Centre d’apprentissage"] : ["E-Kizere Community","E-Kizere HER","AI Companion","Ikarita y’ubufasha","Ubufasha bw’inzobere","Amasomo"];
 
   // Homepage already has its own full navigation.
   if (pathname === "/") return null;
@@ -26,22 +29,23 @@ export default function SiteNavigation() {
           E-Kizere
         </Link>
 
+        <div className="flex items-center gap-2"><LanguageSelect /></div>
         <nav className="hidden items-center gap-3 overflow-x-auto whitespace-nowrap xl:flex">
-          {pillarLinks.map((item) => (
+          {pillarLinks.map((item, i) => (
             <Link
               key={item.href}
               href={item.href}
               aria-current={pathname === item.href ? "page" : undefined}
               className={`text-sm font-bold transition hover:text-[#2A9D8F] ${pathname === item.href ? "text-[#2A9D8F]" : "text-[#264653]"}`}
             >
-              {item.label}
+              {labels[i]}
             </Link>
           ))}
         </nav>
 
         <details className="relative xl:hidden">
           <summary className="cursor-pointer list-none rounded-xl border border-[#2A9D8F] px-4 py-2 text-sm font-bold text-[#264653]">
-            Serivisi ▾
+            {lang === "fr" ? "Services" : lang === "en" ? "Services" : "Serivisi"} ▾
           </summary>
           <nav className="absolute right-0 mt-2 grid min-w-60 gap-1 rounded-2xl border border-[#D1F4F2] bg-white p-2 shadow-xl">
             {pillarLinks.map((item) => (
@@ -51,7 +55,7 @@ export default function SiteNavigation() {
                 aria-current={pathname === item.href ? "page" : undefined}
                 className={`rounded-xl px-3 py-3 text-sm font-bold hover:bg-[#D1F4F2] ${pathname === item.href ? "bg-[#D1F4F2] text-[#264653]" : "text-[#264653]"}`}
               >
-                {item.label} →
+                {labels[i]} →
               </Link>
             ))}
           </nav>

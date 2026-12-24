@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { useLanguage } from "../components/Language";
 
 type Message = { role: "user" | "assistant"; content: string };
 
@@ -13,6 +14,8 @@ const starters = [
 ];
 
 export default function CompanionPage() {
+  const { lang } = useLanguage();
+  const t = (rw: string, en: string, fr: string) => lang === "en" ? en : lang === "fr" ? fr : rw;
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
@@ -37,7 +40,7 @@ export default function CompanionPage() {
       const response = await fetch("/api/companion", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: nextMessages.slice(-8) }),
+        body: JSON.stringify({ messages: nextMessages.slice(-8), lang }),
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Ntibyashobotse kubona igisubizo.");
@@ -53,7 +56,7 @@ export default function CompanionPage() {
     <main className="min-h-screen bg-kizere-cream px-4 py-8 sm:px-6">
       <div className="mx-auto max-w-3xl">
         <a href="/" className="text-sm font-bold text-kizere-green hover:underline">
-          ← Subira ahabanza
+          ← {t("Subira ahabanza","Back to home","Retour à l’accueil")}
         </a>
 
         <section className="mt-6 overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm">
@@ -62,13 +65,13 @@ export default function CompanionPage() {
             <p className="text-sm font-semibold uppercase tracking-wider text-kizere-mint">E-Kizere</p>
             <h1 className="mt-2 text-3xl font-black sm:text-4xl">AI Companion</h1>
             <p className="mt-3 max-w-xl leading-7 text-kizere-mint">
-              Umufasha wo kuganira, gutekereza no kubona amakuru rusange mu buryo bwubaha umuntu.
+              {t("Umufasha wo kuganira, gutekereza no kubona amakuru rusange mu buryo bwubaha umuntu.","A respectful companion for conversation, reflection and general information.","Un assistant pour discuter, réfléchir et obtenir des informations générales.")}
             </p>
           </header>
 
           <div className="space-y-6 px-5 py-7 sm:px-9">
             <div className="rounded-2xl border border-kizere-mint bg-kizere-cream p-4">
-              <p className="font-bold text-kizere-forest">Muraho, ikaze muri E-Kizere. ♡</p>
+              <p className="font-bold text-kizere-forest">{t("Muraho, ikaze muri E-Kizere. ♡","Hello, welcome to E-Kizere. ♡","Bonjour, bienvenue sur E-Kizere. ♡")}</p>
               <p className="mt-2 leading-7 text-gray-700">
                 Andika icyo wifuza kuganiraho cyangwa uhitemo ingingo iri hasi. Ntutange amazina yawe,
                 aderesi, ijambo ry&apos;ibanga cyangwa andi makuru akuranga.
@@ -77,7 +80,7 @@ export default function CompanionPage() {
 
             {messages.length === 0 && (
               <div>
-                <h2 className="text-lg font-extrabold text-kizere-forest">Watangirira kuri iki?</h2>
+                <h2 className="text-lg font-extrabold text-kizere-forest">{t("Watangirira kuri iki?","Where would you like to start?","Par où souhaitez-vous commencer ?")}</h2>
                 <div className="mt-3 grid gap-2 sm:grid-cols-2">
                   {starters.map((starter) => (
                     <button
@@ -106,7 +109,7 @@ export default function CompanionPage() {
                     }`}
                   >
                     <p className="mb-1 text-xs font-bold opacity-70">
-                      {message.role === "user" ? "Wowe" : "E-Kizere Companion"}
+                      {message.role === "user" ? t("Wowe","You","Vous") : "E-Kizere Companion"}
                     </p>
                     <p className="whitespace-pre-wrap text-sm">{message.content}</p>
                   </div>

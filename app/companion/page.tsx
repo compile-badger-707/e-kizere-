@@ -27,7 +27,7 @@ export default function CompanionPage() {
     const content = (preset ?? input).trim();
     if (!content || loading) return;
     if (content.length > 1200) {
-      setError("Ubutumwa burebure cyane. Bugabanye bugere ku nyuguti 1,200.");
+      setError(t("Ubutumwa burebure cyane.","Your message is too long.","Votre message est trop long."));
       return;
     }
 
@@ -74,8 +74,7 @@ export default function CompanionPage() {
             <div className="rounded-2xl border border-kizere-mint bg-kizere-cream p-4">
               <p className="font-bold text-kizere-forest">{t("Muraho, ikaze muri E-Kizere. ♡","Hello, welcome to E-Kizere. ♡","Bonjour, bienvenue sur E-Kizere. ♡")}</p>
               <p className="mt-2 leading-7 text-gray-700">
-                Andika icyo wifuza kuganiraho cyangwa uhitemo ingingo iri hasi. Ntutange amazina yawe,
-                aderesi, ijambo ry&apos;ibanga cyangwa andi makuru akuranga.
+                {t("Andika icyo wifuza kuganiraho cyangwa uhitemo ingingo iri hasi. Ntutange amazina yawe, aderesi, ijambo ry’ibanga cyangwa andi makuru akuranga.","Write about what you want to discuss or choose a topic below. Do not share names, addresses, passwords or identifying information.","Écrivez ce dont vous souhaitez parler ou choisissez un sujet ci-dessous. Ne partagez pas de noms, adresses, mots de passe ou informations personnelles.")}
               </p>
             </div>
 
@@ -91,7 +90,7 @@ export default function CompanionPage() {
                       disabled={loading}
                       className="rounded-xl border border-gray-200 px-4 py-3 text-left text-sm font-semibold text-gray-700 transition hover:border-kizere-green hover:bg-kizere-cream disabled:opacity-50"
                     >
-                      {starter}
+                      {translatedStarters[index]}
                     </button>
                   ))}
                 </div>

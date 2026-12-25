@@ -153,7 +153,7 @@ export default function HerPage() {
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Urugero: umutekano, amarangamutima..."
+          placeholder={t("Urugero: umutekano, amarangamutima...","E.g. safety, emotions...","Ex. sécurité, émotions…")}
           className="mt-2 w-full rounded-xl border border-gray-300 bg-white px-4 py-3 outline-none transition focus:border-kizere-green focus:ring-2 focus:ring-kizere-mint"
         />
 
@@ -217,7 +217,7 @@ export default function HerPage() {
           <div className="max-w-2xl">
             <p className="font-bold uppercase tracking-widest text-kizere-green">{t("Ubufasha n'ubwitonzi","Support and care","Soutien et bienveillance")}</p>
             <h2 className="mt-3 text-3xl font-extrabold text-kizere-forest">{t("Ukeneye kuvugana n'umuntu wagufasha?","Need to talk to someone?","Besoin de parler à quelqu’un ?")}</h2>
-            <p className="mt-4 leading-7 text-gray-600">Ntugomba gusobanura ibyakubayeho byose icyarimwe. Ushobora gutangira n'intambwe nto, wihitiyemo umuntu wizeye n'igihe cyakubera gitekanye.</p>
+            <p className="mt-4 leading-7 text-gray-600">{t("Ntugomba gusobanura ibyakubayeho byose icyarimwe. Ushobora gutangira n'intambwe nto, wihitiyemo umuntu wizeye n'igihe cyakubera gitekanye.","You do not need to explain everything at once. Start with a small step, choosing someone you trust and a safe time.","Vous n’avez pas à tout expliquer d’un coup. Commencez par un petit pas, avec une personne de confiance et au moment qui vous semble sûr.")}</p>
           </div>
 
           <div className="mt-7 rounded-3xl border border-kizere-mint bg-white p-6 shadow-sm md:p-8">
@@ -225,7 +225,7 @@ export default function HerPage() {
               <span className="text-2xl" aria-hidden="true">🤍</span>
             </div>
             <h3 className="mt-4 text-xl font-extrabold text-kizere-forest">{t("Uburyo bwizewe bwo gutangira","Safe ways to start","Comment commencer en sécurité")}</h3>
-            <p className="mt-2 leading-7 text-gray-600">Ushobora guhitamo inzira y'ubufasha ijyanye n'icyo ukeneye. Ntugomba gusobanura ibyakubayeho byose icyarimwe; tangira ku kintu wumva ko gitekanye kandi gikwiye.</p>
+            <p className="mt-2 leading-7 text-gray-600">{t("Ushobora guhitamo inzira y'ubufasha ijyanye n'icyo ukeneye. Ntugomba gusobanura ibyakubayeho byose icyarimwe; tangira ku kintu wumva ko gitekanye kandi gikwiye.","Choose the support path that fits your needs. You need not explain everything at once; start with what feels safe and appropriate.","Choisissez le soutien adapté à vos besoins. Vous n’avez pas à tout expliquer d’un coup ; commencez par ce qui vous semble sûr et approprié.")}</p>
             <button
               type="button"
               onClick={() => setShowSupportPlan(!showSupportPlan)}
@@ -244,7 +244,7 @@ export default function HerPage() {
                   <li><strong>Vuga icyo ukeneye:</strong> ushobora kumubwira ko ukeneye kumvwa, kuguherekeza cyangwa kugufasha kugera kuri serivisi iboneye. Ntugomba kuvuga ibirenze ibyo witeguye.</li>
                   <li><strong>Genzura serivisi:</strong> mbere yo gusangiza ikigo amakuru yawe, banza umenye niba cyemewe, uko kirinda amakuru n'uko wakivugisha mu mutekano.</li>
                 </ol>
-                <p className="mt-4 text-sm leading-6 text-gray-600">Niba uri mu kaga ako kanya, shaka ahantu hatekanye niba bishoboka kandi wegere inzego z'ubutabazi cyangwa umuntu wizeye. Ntutegereze ko E-Kizere itanga ubutabazi bwihutirwa.</p>
+                <p className="mt-4 text-sm leading-6 text-gray-600">{t("Niba uri mu kaga ako kanya, shaka ahantu hatekanye niba bishoboka kandi wegere inzego z'ubutabazi cyangwa umuntu wizeye. Ntutegereze ko E-Kizere itanga ubutabazi bwihutirwa.","If in immediate danger, move somewhere safe if possible and contact emergency services or a trusted person. Do not wait for E-Kizere.","En cas de danger immédiat, mettez-vous en sécurité si possible et contactez les secours ou une personne de confiance. N’attendez pas E-Kizere.")}</p>
               </div>
             )}
           </div>
@@ -255,19 +255,19 @@ export default function HerPage() {
         <div className="mx-auto max-w-5xl">
           <p className="font-bold uppercase tracking-widest text-kizere-green">{t("Aho wabonera ubufasha","Where to find support","Où trouver du soutien")}</p>
           <h2 className="mt-3 text-3xl font-extrabold text-kizere-forest">{t("Ibigo na serivisi zifasha mu Rwanda","Support organizations in Rwanda","Organismes de soutien au Rwanda")}</h2>
-          <p className="mt-4 max-w-3xl leading-7 text-gray-600">Aya ni amakuru y'ibanze twakuye ku mbuga z'inzego za Leta n'ibigo ubwabyo. Hamagara cyangwa ubanze ugenzure serivisi n'igihe ikorera mbere yo kujyayo. E-Kizere ntihagarariye ibi bigo kandi ntigenzura uko buri dosiye yihariye ikurikiranwa.</p>
+          <p className="mt-4 max-w-3xl leading-7 text-gray-600">{t("Aya ni amakuru y'ibanze twakuye ku mbuga z'inzego za Leta n'ibigo ubwabyo. Hamagara cyangwa ubanze ugenzure serivisi n'igihe ikorera mbere yo kujyayo. E-Kizere ntihagarariye ibi bigo kandi ntigenzura uko buri dosiye yihariye ikurikiranwa.","These basic details come from official and organizational websites. Check services and hours before visiting. E-Kizere does not represent these organizations or oversee individual cases.","Ces renseignements proviennent de sites officiels. Vérifiez les services et horaires avant de vous déplacer. E-Kizere ne représente pas ces organismes et ne supervise pas les dossiers individuels.")}</p>
 
           <div className="mt-7 grid gap-4 md:grid-cols-2">
             <article className="rounded-2xl border border-kizere-mint bg-kizere-cream p-6">
               <span className="text-2xl" aria-hidden="true">🏥</span>
               <h3 className="mt-3 text-xl font-extrabold text-kizere-forest">Isange One Stop Centre</h3>
               <p className="mt-2 text-sm font-bold text-kizere-green">Ubuvuzi · Ubufasha bwo mu mutwe · Ubutabera · Kurindwa</p>
-              <p className="mt-3 leading-7 text-gray-700">Ibigo bya Isange biri ku bitaro by'uturere mu Rwanda kandi bitanga ubufasha buhuriweho ku bahuye n'ihohoterwa rishingiye ku gitsina cyangwa ihohoterwa rikorerwa abana.</p>
+              <p className="mt-3 leading-7 text-gray-700">{t("Ibigo bya Isange biri ku bitaro by'uturere mu Rwanda kandi bitanga ubufasha buhuriweho ku bahuye n'ihohoterwa rishingiye ku gitsina cyangwa ihohoterwa rikorerwa abana.","Isange centres at district hospitals in Rwanda offer integrated support to survivors of gender-based violence or child abuse.","Les centres Isange des hôpitaux de district au Rwanda offrent un soutien intégré aux victimes de violences basées sur le genre ou envers les enfants.")}</p>
               <p className="mt-4 text-sm font-bold text-kizere-forest"><a href="tel:3029" className="underline decoration-dotted">3029 — Isange One Stop Centre</a></p>
               <p className="mt-1 text-sm text-gray-700"><a href="tel:3512" className="underline decoration-dotted">3512 — Kumenyesha ihohoterwa rikorerwa mu rugo cyangwa irishingiye ku gitsina</a></p>
               <p className="mt-1 text-sm text-gray-700"><a href="tel:166" className="underline decoration-dotted">166 — Ubutabazi bwihutirwa cyangwa gutanga amakuru ku cyaha</a></p>
               <p className="mt-1 text-sm text-gray-700"><a href="tel:116" className="underline decoration-dotted">116 — Kumenyesha ihohoterwa rikorerwa abana</a></p>
-              <p className="mt-2 text-xs leading-5 text-gray-600">RIB ivuga ko serivisi za Isange zitangirwa mu bigo 48, amasaha 24 kuri 24 kandi ku buntu.</p>
+              <p className="mt-2 text-xs leading-5 text-gray-600">{t("RIB ivuga ko serivisi za Isange zitangirwa mu bigo 48, amasaha 24 kuri 24 kandi ku buntu.","RIB reports that Isange services are free and available 24 hours a day at 48 centres.","Selon le RIB, les services Isange sont gratuits et disponibles 24 h sur 24 dans 48 centres.")}</p>
               <a href="https://www.rib.gov.rw/contact-us" target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-sm font-bold text-kizere-green underline">{t("Reba amakuru kuri RIB","Visit RIB","Voir RIB")}</a>
             </article>
 
@@ -275,7 +275,7 @@ export default function HerPage() {
               <span className="text-2xl" aria-hidden="true">⚖️</span>
               <h3 className="mt-3 text-xl font-extrabold text-kizere-forest">Haguruka</h3>
               <p className="mt-2 text-sm font-bold text-kizere-green">Ubufasha mu mategeko · Ubujyanama bwo mu mutwe</p>
-              <p className="mt-3 leading-7 text-gray-700">Haguruka ivuga ko itanga ubufasha mu mategeko ku buntu ku bagore n'abakobwa, harimo inama, kubahagararira, kubohereza ku zindi serivisi n'ubufasha bwo mu mitekerereze.</p>
+              <p className="mt-3 leading-7 text-gray-700">{t("Haguruka ivuga ko itanga ubufasha mu mategeko ku buntu ku bagore n'abakobwa, harimo inama, kubahagararira, kubohereza ku zindi serivisi n'ubufasha bwo mu mitekerereze.","Haguruka says it offers free legal support to women and girls, including advice, representation, referrals and psychosocial support.","Haguruka indique offrir aux femmes et aux filles une aide juridique gratuite, dont conseil, représentation, orientation et soutien psychosocial.")}</p>
               <p className="mt-4 text-sm font-bold text-kizere-forest"><a href="tel:4311" className="underline decoration-dotted">4311 — Umurongo wa Haguruka</a></p>
               <p className="mt-1 text-sm text-gray-700"><a href="tel:+250788300834" className="underline decoration-dotted">+250 788 300 834</a> · Remera, KG 182 St 19, Kigali</p>
               <a href="https://haguruka.org.rw/legal-aid/" target="_blank" rel="noreferrer" className="mt-4 inline-block text-sm font-bold text-kizere-green underline">{t("Soma serivisi za Haguruka","Explore Haguruka services","Voir les services de Haguruka")}</a>
@@ -285,7 +285,7 @@ export default function HerPage() {
               <span className="text-2xl" aria-hidden="true">🏛️</span>
               <h3 className="mt-3 text-xl font-extrabold text-kizere-forest">Minisiteri y'Uburinganire n'Iterambere ry'Umuryango (MIGEPROF)</h3>
               <p className="mt-2 text-sm font-bold text-kizere-green">Amakuru n'ubufasha ku muryango, abagore, abakobwa n'uburenganzira bw'abana</p>
-              <p className="mt-3 leading-7 text-gray-700">MIGEPROF ihuza ibikorwa byo gukumira no kurwanya ihohoterwa rikorerwa abagore, abakobwa n'abana. Urubuga rwayo rutangaza umurongo utishyurwa wo kuyibazaho.</p>
+              <p className="mt-3 leading-7 text-gray-700">{t("MIGEPROF ihuza ibikorwa byo gukumira no kurwanya ihohoterwa rikorerwa abagore, abakobwa n'abana. Urubuga rwayo rutangaza umurongo utishyurwa wo kuyibazaho.","MIGEPROF coordinates efforts to prevent violence against women, girls and children. Its website lists a toll-free contact.","Le MIGEPROF coordonne la prévention des violences envers les femmes, filles et enfants. Son site indique un numéro gratuit.")}</p>
               <p className="mt-4 text-sm font-bold text-kizere-forest"><a href="tel:9059" className="underline decoration-dotted">9059 — Umurongo wa MIGEPROF</a></p>
               <a href="https://www.migeprof.gov.rw/family-promotion-and-child-right-protection" target="_blank" rel="noreferrer" className="mt-4 inline-block text-sm font-bold text-kizere-green underline">{t("Reba amakuru ya MIGEPROF","Visit MIGEPROF","Voir MIGEPROF")}</a>
             </article>
@@ -302,9 +302,9 @@ export default function HerPage() {
         <div className="mx-auto max-w-5xl rounded-3xl border border-kizere-mint bg-kizere-cream p-7 md:p-10">
           <h2 className="text-2xl font-extrabold text-kizere-forest">{t("Umutekano wawe ni ingenzi","Your safety matters","Votre sécurité compte")}</h2>
           <ul className="mt-5 list-disc space-y-3 pl-5 leading-7 text-gray-700">
-            <li>Ntugasangize amakuru akuranga, aho uba cyangwa ijambo ry'ibanga ku mugaragaro.</li>
-            <li>Niba umuntu agukorera ihohoterwa cyangwa uri mu kaga ako kanya, shaka ahantu hatekanye niba bishoboka, wegere umuntu wizeye cyangwa inzego z'ubutabazi zibishinzwe.</li>
-            <li>Niba igikoresho cyawe gishobora kugenzurwa n'undi muntu, koresha igikoresho gitekanye igihe ushaka ubufasha.</li>
+            <li>{t("Ntugasangize amakuru akuranga, aho uba cyangwa ijambo ry'ibanga ku mugaragaro.","Do not publicly share identifying details, your address or passwords.","Ne partagez pas publiquement votre identité, votre adresse ou vos mots de passe.")}</li>
+            <li>{t("Niba umuntu agukorera ihohoterwa cyangwa uri mu kaga ako kanya, shaka ahantu hatekanye niba bishoboka, wegere umuntu wizeye cyangwa inzego z'ubutabazi zibishinzwe.","If you face violence or immediate danger, move somewhere safe if possible and contact a trusted person or emergency services.","En cas de violence ou de danger immédiat, mettez-vous en sécurité si possible et contactez une personne de confiance ou les secours.")}</li>
+            <li>{t("Niba igikoresho cyawe gishobora kugenzurwa n'undi muntu, koresha igikoresho gitekanye igihe ushaka ubufasha.","If someone may monitor your device, use a safe device when seeking help.","Si quelqu’un peut surveiller votre appareil, utilisez un appareil sûr pour chercher de l’aide.")}</li>
           </ul>
           <p className="mt-6 text-sm leading-6 text-gray-500">Iyi page itanga amakuru rusange gusa; ntabwo isimbura ubufasha bw'inzobere, ubuvuzi, ubujyanama mu by'amategeko cyangwa ubutabazi bwihutirwa. Amakuru y'ibigo n'imibare ya telefoni bizashyirwaho ari uko bimaze kugenzurwa.</p>
         </div>

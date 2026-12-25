@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useLanguage } from "../components/Language";
 import PhotoBanner from "../components/PhotoBanner";
 
 const lessons = [
@@ -93,6 +94,8 @@ const lessons = [
 const categories = ["Byose", "Kwiyimenya", "Kwiyitaho", "Imibanire", "Umutekano"];
 
 export default function LearningPage() {
+  const { lang } = useLanguage();
+  const t = (rw: string, en: string, fr: string) => lang === "en" ? en : lang === "fr" ? fr : rw;
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("Byose");
   const [openLesson, setOpenLesson] = useState<string | null>(null);
@@ -122,8 +125,8 @@ export default function LearningPage() {
             creditHref="https://unsplash.com/license"
           />
           <p className="font-bold uppercase tracking-widest text-kizere-green">E-Kizere Learning Center</p>
-          <h1 className="mt-4 text-4xl font-black leading-tight text-kizere-forest md:text-5xl">Ubumenyi ni intambwe igana ku mpinduka.</h1>
-          <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-gray-600">Amasomo magufi agufasha kwiyimenya, kwiyitaho, kubaka umubano mwiza no kumenya aho washakira ubufasha.</p>
+          <h1 className="mt-4 text-4xl font-black leading-tight text-kizere-forest md:text-5xl">{t("Ubumenyi ni intambwe igana ku mpinduka.","Knowledge is a step towards change.","Le savoir est un pas vers le changement.")}</h1>
+          <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-gray-600">{t("Amasomo magufi agufasha kwiyimenya, kwiyitaho, kubaka umubano mwiza no kumenya aho washakira ubufasha.","Short lessons on self-awareness, self-care, relationships and finding support.","Des leçons courtes sur la connaissance de soi, le bien-être, les relations et la recherche de soutien.")}</p>
           <div className="mt-8 inline-flex rounded-full bg-white px-5 py-3 text-sm font-bold text-kizere-forest shadow-sm">
             Amasomo warangije: {completed.length} / {lessons.length}
           </div>
@@ -132,11 +135,11 @@ export default function LearningPage() {
 
       <section className="mx-auto max-w-6xl px-5 py-14">
         <div className="mb-8">
-          <h2 className="text-3xl font-extrabold text-kizere-forest">Hitamo icyo wifuza kwigaho</h2>
-          <p className="mt-3 text-gray-600">Hitamo isomo, urisome ku muvuduko wawe, hanyuma urishyire mu yo warangije.</p>
+          <h2 className="text-3xl font-extrabold text-kizere-forest">{t("Hitamo icyo wifuza kwigaho","Choose a topic","Choisissez un sujet")}</h2>
+          <p className="mt-3 text-gray-600">{t("Hitamo isomo, urisome ku muvuduko wawe, hanyuma urishyire mu yo warangije.","Choose a lesson, read at your own pace and mark it complete.","Choisissez une leçon, lisez à votre rythme et marquez-la comme terminée.")}</p>
         </div>
 
-        <label htmlFor="lesson-search" className="mb-2 block text-sm font-bold text-kizere-forest">Shakisha isomo</label>
+        <label htmlFor="lesson-search" className="mb-2 block text-sm font-bold text-kizere-forest">{t("Shakisha isomo","Search lessons","Rechercher une leçon")}</label>
         <input id="lesson-search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Andika ijambo cyangwa umutwe w'isomo..." className="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 outline-none focus:border-kizere-green focus:ring-2 focus:ring-kizere-green/20" />
 
         <div className="mt-5 flex flex-wrap gap-2" aria-label="Shungura amasomo">
@@ -154,13 +157,13 @@ export default function LearningPage() {
                 <div className="p-6">
                   <div className="flex items-start justify-between gap-3">
                     <span className="text-4xl" aria-hidden="true">{lesson.icon}</span>
-                    {isCompleted && <span className="rounded-full bg-green-100 px-3 py-1 text-xs font-bold text-green-800">✓ Warangije</span>}
+                    {isCompleted && <span className="rounded-full bg-green-100 px-3 py-1 text-xs font-bold text-green-800">{t("✓ Warangije","✓ Completed","✓ Terminé")}</span>}
                   </div>
                   <p className="mt-4 text-xs font-bold uppercase tracking-wide text-kizere-green">{lesson.category} · {lesson.duration}</p>
                   <h3 className="mt-2 text-xl font-extrabold text-kizere-forest">{lesson.title}</h3>
                   <p className="mt-3 leading-7 text-gray-600">{lesson.summary}</p>
                   <button onClick={() => setOpenLesson(isOpen ? null : lesson.id)} aria-expanded={isOpen} className="mt-5 w-full rounded-xl bg-kizere-forest px-5 py-3 font-bold text-white hover:bg-kizere-green">
-                    {isOpen ? "Funga isomo" : "Soma isomo"}
+                    {isOpen ? t("Funga isomo","Close lesson","Fermer la leçon") : t("Soma isomo","Read lesson","Lire la leçon")}
                   </button>
                 </div>
                 {isOpen && (
@@ -174,12 +177,12 @@ export default function LearningPage() {
                       ))}
                     </div>
                     <div className="mt-6 rounded-xl border border-kizere-mint bg-white p-4">
-                      <h4 className="font-extrabold text-kizere-forest">Tekereza kuri ibi</h4>
+                      <h4 className="font-extrabold text-kizere-forest">{t("Tekereza kuri ibi","Reflect on this","Réfléchissez à ceci")}</h4>
                       <p className="mt-2 text-sm leading-6 text-gray-700">{lesson.activity}</p>
-                      <p className="mt-2 text-xs text-gray-500">Ntugomba kwandika cyangwa gusangiza igisubizo cyawe. Ushobora kugitekerezaho wenyine.</p>
+                      <p className="mt-2 text-xs text-gray-500">{t("Ntugomba kwandika cyangwa gusangiza igisubizo cyawe. Ushobora kugitekerezaho wenyine.","You do not need to write or share your answer. You can reflect privately.","Vous n’avez pas à écrire ni à partager votre réponse. Vous pouvez y réfléchir en privé.")}</p>
                     </div>
                     <button onClick={() => toggleComplete(lesson.id)} className={`mt-5 w-full rounded-xl px-5 py-3 font-bold ${isCompleted ? "border border-kizere-forest bg-white text-kizere-forest" : "bg-kizere-green text-white hover:bg-kizere-forest"}`}>
-                      {isCompleted ? "Kuramo mu masomo narangije" : "Narangije iri somo"}
+                      {isCompleted ? t("Kuramo mu masomo narangije","Mark incomplete","Marquer comme non terminé") : t("Narangije iri somo","Mark complete","Marquer comme terminé")}
                     </button>
                   </div>
                 )}
@@ -190,27 +193,27 @@ export default function LearningPage() {
 
         {filteredLessons.length === 0 && (
           <div className="mt-8 rounded-2xl border border-dashed border-gray-300 bg-white p-8 text-center">
-            <p className="font-bold text-kizere-forest">Nta somo ribonetse.</p>
-            <p className="mt-2 text-sm text-gray-600">Gerageza irindi jambo cyangwa uhitemo “Byose”.</p>
-            <button onClick={() => { setQuery(""); setCategory("Byose"); }} className="mt-4 rounded-xl bg-kizere-forest px-5 py-2 font-bold text-white">Siba ibyo washakishije</button>
+            <p className="font-bold text-kizere-forest">{t("Nta somo ribonetse.","No lessons found.","Aucune leçon trouvée.")}</p>
+            <p className="mt-2 text-sm text-gray-600">{t("Gerageza irindi jambo cyangwa uhitemo “Byose”.","Try another term or select All.","Essayez un autre mot ou sélectionnez Tout.")}</p>
+            <button onClick={() => { setQuery(""); setCategory("Byose"); }} className="mt-4 rounded-xl bg-kizere-forest px-5 py-2 font-bold text-white">{t("Siba ibyo washakishije","Clear search","Effacer la recherche")}</button>
           </div>
         )}
       </section>
 
       <section className="bg-kizere-mint px-5 py-14">
         <div className="mx-auto max-w-4xl">
-          <h2 className="text-2xl font-extrabold text-kizere-forest">Ukeneye ubufasha burenze aya masomo?</h2>
-          <p className="mt-4 leading-7 text-gray-700">Izi nyigisho zitanga amakuru rusange gusa. Ntizisuzuma indwara, ntizivura kandi ntizisimbura ubufasha bw'inzobere. Ushobora kureba amakuru y'ubufasha kuri E-Kizere HER, Help Map cyangwa Professional Support. Ku makuru y'ibigo, aho biherereye n'uburyo bwo kubigeraho, reba amakuru yemewe kuri buri gice.</p>
+          <h2 className="text-2xl font-extrabold text-kizere-forest">{t("Ukeneye ubufasha burenze aya masomo?","Need more support?","Besoin de plus de soutien ?")}</h2>
+          <p className="mt-4 leading-7 text-gray-700">{t("Izi nyigisho zitanga amakuru rusange gusa. Ntizisuzuma indwara, ntizivura kandi ntizisimbura ubufasha bw'inzobere. Ushobora kureba amakuru y'ubufasha kuri E-Kizere HER, Help Map cyangwa Professional Support. Ku makuru y'ibigo, aho biherereye n'uburyo bwo kubigeraho, reba amakuru yemewe kuri buri gice.","These lessons provide general information, not diagnosis or treatment, and do not replace professional support. Explore HER, Help Map or Professional Support for further resources.","Ces leçons donnent des informations générales, sans diagnostic ni traitement, et ne remplacent pas un professionnel. Consultez HER, la carte ou le soutien professionnel.")}</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a href="/her" className="rounded-xl bg-kizere-forest px-5 py-3 font-bold text-white">E-Kizere HER</a>
             <a href="/help-map" className="rounded-xl border border-kizere-forest bg-white px-5 py-3 font-bold text-kizere-forest">Help Map</a>
             <a href="/professional-support" className="rounded-xl border border-kizere-forest bg-white px-5 py-3 font-bold text-kizere-forest">Professional Support</a>
           </div>
-          <p className="mt-6 text-sm leading-6 text-gray-700">Niba wowe cyangwa undi muntu ari mu kaga ako kanya, shaka ahantu hatekanye, wegere umuntu wizeye cyangwa inzego z'ubutabazi zo mu gace urimo. Ntutegereze igisubizo cya E-Kizere.</p>
+          <p className="mt-6 text-sm leading-6 text-gray-700">{t("Niba wowe cyangwa undi muntu ari mu kaga ako kanya, shaka ahantu hatekanye, wegere umuntu wizeye cyangwa inzego z'ubutabazi zo mu gace urimo. Ntutegereze igisubizo cya E-Kizere.","If anyone is in immediate danger, move somewhere safe and contact a trusted person or local emergency services. Do not wait for E-Kizere.","En cas de danger immédiat, mettez-vous en sécurité et contactez une personne de confiance ou les secours locaux. N’attendez pas E-Kizere.")}</p>
         </div>
       </section>
 
-      <footer className="bg-kizere-forest px-5 py-8 text-center text-sm text-white">© {new Date().getFullYear()} E-Kizere. Icyizere gitangirira hano.</footer>
+      <footer className="bg-kizere-forest px-5 py-8 text-center text-sm text-white">© {new Date().getFullYear()} E-Kizere. {t("Icyizere gitangirira hano.","Hope starts here.","L’espoir commence ici.")}</footer>
     </main>
   );
 }

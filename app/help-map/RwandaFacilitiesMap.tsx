@@ -37,6 +37,7 @@ export default function RwandaFacilitiesMap() {
   const [mapReady, setMapReady] = useState(false);
   const [error, setError] = useState("");
   const [coordinatesCopied, setCoordinatesCopied] = useState(false);
+  const [showDetails, setShowDetails] = useState(false);
 
   const selectedPanel = useRef<HTMLElement>(null);
 
@@ -133,8 +134,9 @@ export default function RwandaFacilitiesMap() {
 
   function focusFacility(item: Facility) {
     setSelected(item);
+    setShowDetails(false);
     setQuery(item.name);
-    mapInstance.current?.flyTo([item.latitude, item.longitude], 17, { duration: 1.1 });
+    mapInstance.current?.flyTo([item.latitude, item.longitude], 16, { duration: 1.1 });
     const marker = markerRefs.current.get(item.id);
     window.setTimeout(() => marker?.openPopup(), 900);
   }
@@ -209,7 +211,7 @@ export default function RwandaFacilitiesMap() {
         <div className="flex flex-wrap items-center justify-between gap-2 bg-[#264653] px-4 py-3 text-sm font-bold text-white">
           <span>{t("Ikarita y'ibigo bitanga ubufasha mu Rwanda","Support facilities in Rwanda","Établissements de soutien au Rwanda")}</span><span className="text-xs font-medium text-[#D1F4F2]">{t("Koresha + / − cyangwa zoom ukoresheje intoki","Use + / − or pinch to zoom","Utilisez + / − ou pincez pour zoomer")}</span>
         </div>
-        <div ref={mapElement} className="h-[460px] w-full bg-[#EAF6F5] sm:h-[620px]" aria-label="Ikarita y'u Rwanda igaragaza ibigo by'ubufasha" />
+        <div ref={mapElement} className="h-[380px] w-full bg-[#EAF6F5] sm:h-[480px]" aria-label="Ikarita y'u Rwanda igaragaza ibigo by'ubufasha" />
       </div>
       <div className="mt-3 flex flex-wrap gap-3 text-xs font-semibold text-gray-600">
         <span className="inline-flex items-center gap-2"><i className="h-3 w-3 rounded-full bg-[#E07A5F]" /> Ibigo bifite serivisi za mental health</span>
@@ -218,57 +220,46 @@ export default function RwandaFacilitiesMap() {
       </div>
 
       {selected && (
-        <section ref={selectedPanel} id="amakuru-yikigo" aria-live="polite" className="mt-5 scroll-mt-24 overflow-hidden rounded-2xl border-2 border-[#74D3CE] bg-white shadow-lg">
-          <div className="flex flex-wrap items-start justify-between gap-3 bg-[#264653] p-5 text-white">
-            <div><p className="text-xs font-bold uppercase tracking-widest text-[#74D3CE]">{t("Amakuru y'ikigo wahisemo","Selected facility","Établissement sélectionné")}</p><h3 className="mt-1 text-xl font-black sm:text-2xl">{selected.name}</h3><p className="mt-1 text-sm text-[#D1F4F2]">{selected.category}</p></div>
-            <button type="button" onClick={() => setSelected(null)} aria-label="Funga amakuru y'ikigo" className="rounded-full border border-white/30 px-3 py-1.5 text-sm font-bold hover:bg-white/10">{t("Funga ✕","Close ✕","Fermer ✕")}</button>
-          </div>
-          <div className="grid gap-0 md:grid-cols-[1fr_1fr]">
-            <div className="flex min-h-52 flex-col justify-center bg-[#EAF6F5] p-6">
-              <div className="mb-4 flex min-h-36 flex-col items-center justify-center rounded-2xl border border-dashed border-[#74D3CE] bg-white px-5 py-6 text-center">
-                <div className="flex h-28 w-full items-center justify-center rounded-xl bg-gradient-to-br from-[#D1F4F2] to-[#F5FFFE]" aria-hidden="true">
-                  <svg viewBox="0 0 120 100" className="h-24 w-32" fill="none">
-                    <path d="M18 82V37L60 14L102 37V82H18Z" fill="#D1F4F2" stroke="#264653" strokeWidth="3" strokeLinejoin="round"/>
-                    <path d="M48 82V57H72V82M30 46H43V59H30ZM77 46H90V59H77Z" fill="white" stroke="#2A9D8F" strokeWidth="2"/>
-                    <path d="M54 35H66M60 29V41" stroke="#2A9D8F" strokeWidth="4" strokeLinecap="round"/>
-                    <path d="M12 83H108" stroke="#264653" strokeWidth="3" strokeLinecap="round"/>
-                  </svg>
-                </div>
-                <p className="mt-3 text-sm font-extrabold text-[#264653]">{t("Ifoto y’iki kigo ntiraboneka","Facility photo unavailable","Photo indisponible")}</p>
-                <p className="mt-1 max-w-xs text-xs leading-5 text-gray-500">{t("Tuzayongeraho nitubona ifoto yemejwe n’ikigo cyangwa isoko ryizewe.","We will add a photo when verified.","Une photo sera ajoutée après vérification.")}</p>
-              </div>
-              <p className="text-sm font-extrabold text-[#264653]">{t("Aho ikigo giherereye","Facility location","Emplacement")}</p>
-              <p className="mt-1 text-sm leading-6 text-gray-600">{t("Koresha ikarita iri hejuru kugira ngo urebe aho ikigo giherereye. Kanda kuri “Zoom hafi y’iki kigo” kugira ngo ukibone neza.","Use the map above or zoom in to see the location.","Utilisez la carte ou zoomez pour voir l’emplacement.")}</p>
+        <section ref={selectedPanel} id="amakuru-yikigo" aria-live="polite" className="mt-4 rounded-2xl border border-[#74D3CE] bg-white p-4 shadow-sm">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <p className="text-xs font-bold uppercase tracking-wide text-[#2A9D8F]">{t("Ikigo wahisemo","Selected facility","Établissement sélectionné")}</p>
+              <h3 className="mt-1 text-lg font-black text-[#264653]">{selected.name}</h3>
+              <p className="mt-1 text-sm text-gray-600">{selected.district || "—"} · {selected.category}</p>
             </div>
-            <div className="p-5 sm:p-6">
-              <dl className="grid gap-3 text-sm">
-                <div><dt className="font-bold text-[#2A9D8F]">{t("Akarere","District","District")}</dt><dd className="mt-0.5 text-[#264653]">{selected.district || "Nta makuru ahari"}</dd></div>
-                <div><dt className="font-bold text-[#2A9D8F]">{t("Umurenge","Sector","Secteur")}</dt><dd className="mt-0.5 text-[#264653]">{selected.sector || "Nta makuru ahari"}</dd></div>
-                <div><dt className="font-bold text-[#2A9D8F]">{t("Akagari","Cell","Cellule")}</dt><dd className="mt-0.5 text-[#264653]">{selected.cell || "Nta makuru ahari"}</dd></div>
-                <div><dt className="font-bold text-[#2A9D8F]">{t("Aho giherereye (coordinates)","Coordinates","Coordonnées")}</dt><dd className="mt-0.5 flex flex-wrap items-center gap-2 text-[#264653]"><span>{selected.latitude.toFixed(5)}, {selected.longitude.toFixed(5)}</span><button type="button" onClick={() => { navigator.clipboard.writeText(String(selected.latitude) + ", " + String(selected.longitude)).then(() => { setCoordinatesCopied(true); window.setTimeout(() => setCoordinatesCopied(false), 1800); }).catch(() => setCoordinatesCopied(false)); }} className="rounded-md border border-[#74D3CE] px-2 py-1 text-xs font-bold text-[#264653] hover:bg-[#D1F4F2]">{coordinatesCopied ? t("Byakoporowe","Copied","Copié") : t("Koporora coordinates","Copy coordinates","Copier les coordonnées")}</button></dd></div>
-                <div><dt className="font-bold text-[#2A9D8F]">{t("Amakuru ajyanye na serivisi","Service information","Informations sur les services")}</dt><dd className="mt-0.5 leading-6 text-gray-600">{selected.mentalHealthStatus || "Hamagara ikigo wemeze serivisi zihari."}</dd></div>
-              </dl>
-              <p className="mt-4 rounded-lg bg-[#F5FFFE] p-3 text-xs leading-5 text-gray-600">{t("Nta nimero ya telefoni cyangwa ifoto yemejwe yabonetse muri registry y'ikarita. E-Kizere ntihimba ayo makuru; azongerwamo igihe azaba yemejwe n'ikigo.","No verified phone number or photo was available in the registry. We will add them when verified.","Aucun numéro ni photo vérifiés dans le registre. Ils seront ajoutés après vérification.")}</p>
-              <button type="button" onClick={() => mapInstance.current?.flyTo([selected.latitude, selected.longitude], 18, { duration: 1 })}
-                className="mt-4 w-full rounded-xl bg-[#2A9D8F] px-4 py-3 font-bold text-white transition hover:bg-[#264653]">{t("Zoom hafi y'iki kigo","Zoom to facility","Zoomer sur l’établissement")}</button>
-            </div>
+            <button type="button" onClick={() => { setSelected(null); setShowDetails(false); }} className="shrink-0 rounded-full border border-[#D1F4F2] px-3 py-1.5 text-sm font-bold">{t("Funga ✕","Close ✕","Fermer ✕")}</button>
           </div>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <button type="button" onClick={() => mapInstance.current?.flyTo([selected.latitude, selected.longitude], 18, { duration: 1 })} className="rounded-lg bg-[#2A9D8F] px-4 py-2 text-sm font-bold text-white">{t("Kigaragaze ku ikarita","Show on map","Voir sur la carte")}</button>
+            <button type="button" onClick={() => setShowDetails((value) => !value)} className="rounded-lg border border-[#74D3CE] px-4 py-2 text-sm font-bold text-[#264653]">{showDetails ? t("Hisha ibisobanuro","Hide details","Masquer les détails") : t("Andi makuru","More details","Plus de détails")}</button>
+          </div>
+          {showDetails && (
+            <dl className="mt-4 grid gap-3 border-t border-[#D1F4F2] pt-4 text-sm sm:grid-cols-2">
+              <div><dt className="font-bold text-[#2A9D8F]">{t("Umurenge","Sector","Secteur")}</dt><dd className="mt-1 text-[#264653]">{selected.sector || "—"}</dd></div>
+              <div><dt className="font-bold text-[#2A9D8F]">{t("Akagari","Cell","Cellule")}</dt><dd className="mt-1 text-[#264653]">{selected.cell || "—"}</dd></div>
+              <div><dt className="font-bold text-[#2A9D8F]">Coordinates</dt><dd className="mt-1 text-[#264653]">{selected.latitude.toFixed(5)}, {selected.longitude.toFixed(5)}</dd></div>
+              <div><dt className="font-bold text-[#2A9D8F]">{t("Serivisi","Services","Services")}</dt><dd className="mt-1 leading-6 text-gray-600">{selected.mentalHealthStatus || t("Baza ikigo wemeze serivisi zihari.","Contact the facility to confirm services.","Contactez l'établissement pour confirmer les services.")}</dd></div>
+              <p className="sm:col-span-2 text-xs leading-5 text-gray-500">{t("Ifoto y'iki kigo ntiri mu makuru yemejwe dufite. Ntabwo dushyiraho ifoto itizewe.","A verified facility photo is not available in our source data. We do not display unverified images.","Aucune photo vérifiée n'est disponible dans nos données.")}</p>
+            </dl>
+          )}
         </section>
       )}
-
-      <div className="mt-6 flex items-center justify-between gap-3"><h3 className="text-lg font-black text-[#264653]">{t("Ibigo biri ku ikarita","Facilities on the map","Établissements sur la carte")}</h3><span className="text-xs text-gray-500">{t("Hitamo ikigo urebe amakuru yacyo hano","Select a facility to see details","Sélectionnez un établissement pour voir les détails")}</span></div>
-      <div className="mt-3 grid gap-3 sm:grid-cols-2">
-        {filtered.slice(0, 40).map((item) => (
-          <article key={item.id} className="rounded-xl border border-[#D1F4F2] bg-white p-4 transition hover:border-[#2A9D8F] hover:shadow-sm">
-            <span className="text-xs font-bold uppercase tracking-wide text-[#2A9D8F]">{item.category}</span>
-            <h4 className="mt-1 font-extrabold text-[#264653]">{item.name}</h4>
-            <p className="mt-1 text-sm text-gray-600">{item.district}{item.sector ? " · " + item.sector : ""}{item.cell ? " · " + item.cell : ""}</p>
-            <button type="button" onClick={() => focusFacility(item)} className="mt-3 rounded-lg bg-[#264653] px-4 py-2 text-sm font-bold text-white hover:bg-[#2A9D8F]">{t("Reba ikigo","View facility","Voir l’établissement")}</button>
-          </article>
-        ))}
-      </div>
-      {filtered.length > 40 && <p className="mt-3 text-center text-sm text-gray-500">Hano hagaragara 40 bya mbere; koresha gushakisha cyangwa guhitamo akarere kugira ngo ubone ibindi {filtered.length - 40}.</p>}
-      {!loading && !filtered.length && <p className="mt-5 rounded-xl bg-[#F5FFFE] p-5 text-center text-sm text-gray-600">{t("Nta kigo cyabonetse. Gerageza guhindura ibyo washakishije.","No facilities found. Try changing your search.","Aucun établissement trouvé. Modifiez votre recherche.")}</p>}
+      {(query.trim() || district !== "Akarere kose" || facilityKind !== "Byose") && (
+        <div className="mt-4 rounded-xl border border-[#D1F4F2] bg-white p-3">
+          <p className="mb-2 text-xs font-bold text-gray-500">{t("Ibyabonetse","Results","Résultats")} · {filtered.length}</p>
+          <div className="grid gap-2 sm:grid-cols-2">
+            {filtered.slice(0, 6).map((item) => (
+              <button key={item.id} type="button" onClick={() => focusFacility(item)} className="rounded-lg border border-[#D1F4F2] p-3 text-left hover:bg-[#F5FFFE]">
+                <span className="block text-sm font-bold text-[#264653]">{item.name}</span>
+                <span className="mt-1 block text-xs text-gray-500">{item.district} · {item.category}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+      {!loading && !error && !filtered.length && (query.trim() || district !== "Akarere kose" || facilityKind !== "Byose") && (
+        <p className="mt-4 rounded-xl bg-[#F5FFFE] p-4 text-center text-sm text-gray-600">{t("Nta kigo gihuye n'ibyo wahisemo. Gerageza izina cyangwa uhitemo akarere kose.","No matching facility. Try another name or select all districts.","Aucun établissement correspondant. Essayez un autre nom ou sélectionnez tous les districts.")}</p>
+      )}
       <p className="mt-4 text-xs leading-5 text-gray-500">Amakuru y'ibigo akomoka kuri Rwanda Health Facilities GIS / Ministry of Health. Registry itanga ahantu n'ibyiciro by'ibigo, ariko ntitanga buri gihe amafoto, nimero za telefoni cyangwa serivisi zose. Hamagara ikigo cyangwa ubuyobozi bw'ubuzima mbere yo kugisura.</p>
     </div>
   );

@@ -23,6 +23,6 @@ export default function SiteFooter() {
    <p className="text-sm leading-6 text-[#D1F4F2]">{t("Mu gihe uri mu kaga kihutirwa, hamagara serivisi z’ubutabazi cyangwa wegere ikigo nderabuzima.","If you are in immediate danger, contact emergency services or go to a health facility.","En cas de danger immédiat, contactez les secours ou rendez-vous dans un établissement de santé.")}</p>
    <Link href="/professional-support" className="mt-4 inline-block rounded-xl bg-[#2A9D8F] px-4 py-2 text-sm font-bold text-white hover:bg-[#237f75]">{t("Shaka ubufasha","Find support","Trouver de l’aide")}</Link></div>
   </div>
-  <div className="border-t border-[#74D3CE]/30"><div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-2 px-6 py-5 text-xs text-[#D1F4F2]"><span>© {new Date().getFullYear()} E-Kizere</span><span>Rwanda · {t("Ubufasha n’icyizere","Support and hope","Soutien et espoir")}</span></div></div>
+  <div className="border-t border-[#74D3CE]/30"><div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-2 px-6 py-5 text-xs text-[#D1F4F2]"><span>© {new Date().getFullYear()} E-Kizere</span><Link href="/privacy" className="hover:underline">{t("Politiki y’ibanga","Privacy Policy","Confidentialité")}</Link><span>Rwanda · {t("Ubufasha n’icyizere","Support and hope","Soutien et espoir")}</span></div></div>
  </footer>;
 }

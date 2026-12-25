@@ -1,4 +1,6 @@
+"use client";
 import Link from "next/link";
+import { useLanguage } from "../components/Language";
 import PhotoBanner from "../components/PhotoBanner";
 
 const organizations = [
@@ -29,41 +31,43 @@ const organizations = [
 ];
 
 export default function ProfessionalSupportPage() {
+  const { lang } = useLanguage();
+  const t = (rw: string, en: string, fr: string) => lang === "en" ? en : lang === "fr" ? fr : rw;
   return (
     <main className="min-h-screen bg-[#F5FFFE] text-[#264653]">
       <section className="bg-gradient-to-br from-[#D1F4F2] to-[#F5FFFE] px-5 py-14 md:py-20">
         <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-2 md:items-center">
           <div>
-            <p className="text-sm font-extrabold uppercase tracking-widest text-[#2A9D8F]">Inkingi ya gatanu · E-Kizere</p>
-            <h1 className="mt-4 text-4xl font-black leading-tight md:text-5xl">Professional Support</h1>
-            <p className="mt-5 text-lg leading-8">Shaka inzira zo kugera ku bufasha bw'abakozi n'inzego zibifitiye ubumenyi. E-Kizere ishyira imbere ubufasha bwizewe, kubaha ibanga no kurinda umutekano w'abagana serivisi.</p>
+            <p className="text-sm font-extrabold uppercase tracking-widest text-[#2A9D8F]">{t("Inkingi ya gatanu · E-Kizere", "Fifth pillar · E-Kizere", "Cinquième pilier · E-Kizere")}</p>
+            <h1 className="mt-4 text-4xl font-black leading-tight md:text-5xl">{t("Professional Support", "Professional Support", "Soutien professionnel")}</h1>
+            <p className="mt-5 text-lg leading-8">{t("Shaka inzira zo kugera ku bufasha bw'abakozi n'inzego zibifitiye ubumenyi. E-Kizere ishyira imbere ubufasha bwizewe, kubaha ibanga no kurinda umutekano w'abagana serivisi.", "Find support from qualified professionals and organizations. E-Kizere prioritizes reliable help, confidentiality and safety.", "Trouvez du soutien auprès de professionnels et d’organismes qualifiés. E-Kizere privilégie une aide fiable, la confidentialité et la sécurité.")}</p>
           </div>
           <PhotoBanner src="https://images.unsplash.com/photo-1758273241078-8eec353836be?auto=format&fit=crop&w=1600&q=85" alt="Umujyanama ateze amatwi umukobwa mu kiganiro" credit="Vitaly Gariev / Unsplash" creditHref="https://unsplash.com/photos/two-women-talking-in-a-therapy-session-rG5elqddGzo" />
         </div>
       </section>
       <section className="mx-auto max-w-6xl px-5 py-12">
         <div className="rounded-2xl border border-[#D1F4F2] bg-white p-5">
-          <h2 className="text-lg font-extrabold">Ubufasha bwihariye n'ubw'umwuga</h2>
-          <p className="mt-2 text-sm leading-7 text-gray-600">Hitamo ikigo gihuye n'icyo ukeneye, urebe amakuru yacyo ku rubuga rwemewe cyangwa ugihamagare. E-Kizere ntishyira umuntu ku rutonde rw'inzobere itabanje kugenzura imyirondoro n'ubushobozi bwe.</p>
+          <h2 className="text-lg font-extrabold">{t("Ubufasha bwihariye n'ubw'umwuga", "Specialized and professional support", "Soutien spécialisé et professionnel")}</h2>
+          <p className="mt-2 text-sm leading-7 text-gray-600">{t("Hitamo ikigo gihuye n'icyo ukeneye, urebe amakuru yacyo ku rubuga rwemewe cyangwa ugihamagare. E-Kizere ntishyira umuntu ku rutonde rw'inzobere itabanje kugenzura imyirondoro n'ubushobozi bwe.", "Choose an organization and check its official website or call. E-Kizere verifies credentials before listing individual specialists.", "Choisissez un organisme et consultez son site officiel ou appelez-le. E-Kizere vérifie les qualifications avant de répertorier des spécialistes.")}</p>
         </div>
         <div className="mt-7 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {organizations.map((item) => (
+          {organizations.map((item, index) => (
             <article key={item.name} className="flex flex-col rounded-2xl border border-[#D1F4F2] bg-white p-6 shadow-sm">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-[#2A9D8F]">Ikigo n'umuyoboro w'ubufasha</span>
+              <span className="text-xs font-extrabold uppercase tracking-wider text-[#2A9D8F]">{t("Ikigo n'umuyoboro w'ubufasha", "Support organization", "Organisme de soutien")}</span>
               <h3 className="mt-3 text-xl font-black">{item.name}</h3>
-              <p className="mt-2 text-sm font-semibold text-gray-500">{item.area}</p>
-              <p className="mt-4 flex-1 text-sm leading-7 text-gray-600">{item.description}</p>
-              <a href={`tel:${item.phone}`} className="mt-5 inline-flex w-fit rounded-xl bg-[#264653] px-4 py-2.5 text-sm font-bold text-white">Hamagara {item.phone}</a>
-              <a href={item.link} target="_blank" rel="noopener noreferrer" className="mt-4 text-sm font-bold text-[#2A9D8F] underline">{item.linkText} ↗</a>
+              <p className="mt-2 text-sm font-semibold text-gray-500">{index === 0 ? t(item.area, "Rulindo · Northern Province", "Rulindo · Province du Nord") : t(item.area, "Kigali · National services", "Kigali · Services nationaux")}</p>
+              <p className="mt-4 flex-1 text-sm leading-7 text-gray-600">{lang === "rw" ? item.description : (lang === "en" ? ["Support for people affected by violence, including medical and psychosocial care. Call ahead to confirm availability and hours.", "Report gender-based violence on 3512, child abuse on 116, or crimes and urgent concerns on 166.", "Government agency providing information on gender equality, families and children's rights. Not an emergency medical facility."] : ["Soutien aux personnes victimes de violences, notamment soins médicaux et accompagnement psychosocial. Appelez pour confirmer les horaires et la disponibilité.", "Signalez les violences basées sur le genre au 3512, les violences envers les enfants au 116 ou les crimes et urgences au 166.", "Organisme public informant sur l’égalité de genre, la famille et les droits de l’enfant. Ce n’est pas un service médical d’urgence."])[index]}</p>
+              <a href={`tel:${item.phone}`} className="mt-5 inline-flex w-fit rounded-xl bg-[#264653] px-4 py-2.5 text-sm font-bold text-white">{t("Hamagara", "Call", "Appeler")} {item.phone}</a>
+              <a href={item.link} target="_blank" rel="noopener noreferrer" className="mt-4 text-sm font-bold text-[#2A9D8F] underline">{lang === "rw" ? item.linkText : t(item.linkText, "Official website", "Site officiel")} ↗</a>
             </article>
           ))}
         </div>
         <div className="mt-9 rounded-3xl bg-[#264653] p-7 text-white">
-          <h2 className="text-2xl font-black">Shaka ikigo cy'ubuzima kiri hafi yawe</h2>
-          <p className="mt-3 leading-7 text-[#D1F4F2]">Koresha Help Map urebe ibitaro, ibigo nderabuzima, amavuriro na farumasi mu turere tw'u Rwanda.</p>
-          <Link href="/help-map" className="mt-5 inline-flex rounded-xl bg-white px-5 py-3 font-bold text-[#264653]">Fungura Help Map →</Link>
+          <h2 className="text-2xl font-black">{t("Shaka ikigo cy'ubuzima kiri hafi yawe", "Find a nearby health facility", "Trouver un établissement de santé proche")}</h2>
+          <p className="mt-3 leading-7 text-[#D1F4F2]">{t("Koresha Help Map urebe ibitaro, ibigo nderabuzima, amavuriro na farumasi mu turere tw'u Rwanda.", "Use Help Map to find hospitals, health centers, clinics and pharmacies across Rwanda.", "Utilisez la carte pour trouver des hôpitaux, centres de santé, cliniques et pharmacies au Rwanda.")}</p>
+          <Link href="/help-map" className="mt-5 inline-flex rounded-xl bg-white px-5 py-3 font-bold text-[#264653]">{t("Fungura Help Map →", "Open Help Map →", "Ouvrir la carte d’aide →")}</Link>
         </div>
-        <p className="mt-7 text-sm leading-6 text-gray-500">Niba uri mu kaga ako kanya, ntutegereze igisubizo kuri uru rubuga. Jya ahantu hatekanye niba bishoboka, wegere umuntu wizeye cyangwa uhamagare inzego z'ubutabazi. Banza wemeze amakuru n'amasaha y'ikigo mbere yo kujyayo.</p>
+        <p className="mt-7 text-sm leading-6 text-gray-500">{t("Niba uri mu kaga ako kanya, ntutegereze igisubizo kuri uru rubuga. Jya ahantu hatekanye niba bishoboka, wegere umuntu wizeye cyangwa uhamagare inzego z'ubutabazi. Banza wemeze amakuru n'amasaha y'ikigo mbere yo kujyayo.", "If you are in immediate danger, do not wait for a reply here. Move somewhere safe if possible, contact someone you trust or call emergency services. Confirm details and hours before visiting.", "En cas de danger immédiat, n’attendez pas de réponse ici. Mettez-vous en sécurité si possible, contactez une personne de confiance ou les secours. Vérifiez les coordonnées et horaires avant de vous déplacer.")}</p>
       </section>
     </main>
   );

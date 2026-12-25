@@ -25,6 +25,7 @@ const reportReasons = [
 export default function CommunityFeed() {
   const { lang } = useLanguage();
   const t = (rw: string, en: string, fr: string) => lang === "en" ? en : lang === "fr" ? fr : rw;
+  const reasonLabels = [["Harassment or bullying","Harcèlement ou intimidation"],["Violence or threats","Violence ou menaces"],["Sharing personal information","Divulgation de données personnelles"],["Information that could put someone at risk","Informations pouvant mettre quelqu’un en danger"],["Other rule violation","Autre infraction"]];
   const [posts, setPosts] = useState<Post[]>([]);
   const [userId, setUserId] = useState<string | null>(null);
   const [body, setBody] = useState("");
@@ -38,7 +39,6 @@ export default function CommunityFeed() {
 
   async function loadFeed() {
     setLoading(true);
-    setMessage("");
     try {
       const supabase = createClient();
       const { data: auth } = await supabase.auth.getUser();
@@ -65,7 +65,7 @@ export default function CommunityFeed() {
       const supabase = createClient();
       const { data: auth, error: authError } = await supabase.auth.getUser();
       if (authError || !auth.user) {
-        setMessage("Banza winjire muri konti yawe kugira ngo utange igitekerezo.");
+        setMessage(t("Banza winjire muri konti yawe kugira ngo utange igitekerezo.","Sign in to submit a post.","Connectez-vous pour publier."));
         return;
       }
       const { error } = await supabase.from("community_posts").insert({
@@ -76,7 +76,7 @@ export default function CommunityFeed() {
       });
       if (error) throw error;
       setBody("");
-      setMessage("Igitekerezo cyawe cyakiriwe. Kizabanza gusuzumwa mbere y'uko kigaragara ku bandi.");
+      setMessage(t("Igitekerezo cyawe cyakiriwe. Kizabanza gusuzumwa mbere y'uko kigaragara ku bandi.","Your post was received and will be reviewed before publication.","Votre publication a été reçue et sera modérée avant diffusion."));
       await loadFeed();
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Ntibyashobotse kohereza igitekerezo.");
@@ -91,7 +91,7 @@ export default function CommunityFeed() {
       const supabase = createClient();
       const { data: auth } = await supabase.auth.getUser();
       if (!auth.user) {
-        setReportMessage("Banza winjire muri konti yawe.");
+        setReportMessage(t("Banza winjire muri konti yawe.","Please sign in first.","Connectez-vous d’abord."));
         return;
       }
       const { error } = await supabase.from("community_reports").insert({
@@ -104,7 +104,7 @@ export default function CommunityFeed() {
         throw error;
       }
       setReporting(null);
-      setReportMessage("Murakoze. Itangazo ryanyu ryakiriwe kugira ngo risuzumwe.");
+      setReportMessage(t("Murakoze. Itangazo ryanyu ryakiriwe kugira ngo risuzumwe.","Thank you. Your report was received for review.","Merci. Votre signalement a été reçu pour examen."));
     } catch (error) {
       setReportMessage(error instanceof Error ? error.message : "Ntibyashobotse gutanga raporo.");
     }
@@ -122,11 +122,11 @@ export default function CommunityFeed() {
 
         {userId ? (
           <form onSubmit={submitPost} className="mt-5 space-y-3">
-            <label className="block text-sm font-bold text-[#264653]">Igitekerezo cyawe
-              <textarea value={body} onChange={(event) => setBody(event.target.value)} minLength={1} maxLength={2000} rows={5} required placeholder="Andika mu bwisanzure, wubaha abandi..." className="mt-2 w-full rounded-2xl border border-[#D1F4F2] bg-[#F5FFFE] p-4 font-normal outline-none focus:border-[#2A9D8F]" />
+            <label className="block text-sm font-bold text-[#264653]">{t("Igitekerezo cyawe","Your post","Votre publication")}
+              <textarea value={body} onChange={(event) => setBody(event.target.value)} minLength={1} maxLength={2000} rows={5} required placeholder={t("Andika mu bwisanzure, wubaha abandi...","Write freely and respectfully...","Écrivez librement et avec respect…")} className="mt-2 w-full rounded-2xl border border-[#D1F4F2] bg-[#F5FFFE] p-4 font-normal outline-none focus:border-[#2A9D8F]" />
             </label>
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <label className="text-sm font-semibold text-[#264653]">Ururimi
+              <label className="text-sm font-semibold text-[#264653]">{t("Ururimi","Language","Langue")}
                 <select value={language} onChange={(event) => setLanguage(event.target.value)} className="ml-2 rounded-lg border border-[#D1F4F2] bg-white px-3 py-2">
                   <option value="rw">Ikinyarwanda</option><option value="en">English</option><option value="fr">Français</option>
                 </select>
@@ -148,8 +148,8 @@ export default function CommunityFeed() {
 
       {ownPending.length > 0 && (
         <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-5">
-          <h3 className="font-extrabold text-amber-950">Ibitekerezo byawe bigisuzumwa ({ownPending.length})</h3>
-          <p className="mt-1 text-sm text-amber-900">Ibi bigaragara kuri wowe gusa kugeza igihe umuyobozi abisuzumye.</p>
+          <h3 className="font-extrabold text-amber-950">{t("Ibitekerezo byawe bigisuzumwa","Your pending posts","Vos publications en attente")} ({ownPending.length})</h3>
+          <p className="mt-1 text-sm text-amber-900">{t("Ibi bigaragara kuri wowe gusa kugeza igihe umuyobozi abisuzumye.","Only you can see these until a moderator reviews them.","Vous seul les voyez en attendant leur modération.")}</p>
           {ownPending.map((post) => <p key={post.id} className="mt-3 rounded-xl bg-white/80 p-3 text-sm text-gray-700">{post.body}</p>)}
         </div>
       )}
@@ -164,12 +164,12 @@ export default function CommunityFeed() {
         <div className="mt-4 grid gap-4">
           {approved.map((post) => (
             <article key={post.id} className="rounded-2xl border border-[#D1F4F2] bg-white p-5 shadow-sm">
-              <div className="flex items-center justify-between gap-3"><span className="text-xs font-bold text-[#2A9D8F]">Umunyamuryango · {post.language.toUpperCase()}</span><time className="text-xs text-gray-500" dateTime={post.created_at}>{new Date(post.created_at).toLocaleDateString("rw-RW")}</time></div>
+              <div className="flex items-center justify-between gap-3"><span className="text-xs font-bold text-[#2A9D8F]">{t("Umunyamuryango","Member","Membre")} · {post.language.toUpperCase()}</span><time className="text-xs text-gray-500" dateTime={post.created_at}>{new Date(post.created_at).toLocaleDateString(lang === "rw" ? "rw-RW" : lang === "fr" ? "fr-FR" : "en-GB")}</time></div>
               <p className="mt-3 whitespace-pre-wrap leading-7 text-[#264653]">{post.body}</p>
               <div className="mt-4 border-t border-[#D1F4F2] pt-3">
                 {reporting === post.id ? (
                   <div className="flex flex-wrap items-center gap-2">
-                    <select value={reportReason} onChange={(event) => setReportReason(event.target.value)} className="min-w-0 flex-1 rounded-lg border border-[#D1F4F2] px-3 py-2 text-sm">{reportReasons.map((reason) => <option key={reason}>{reason}</option>)}</select>
+                    <select value={reportReason} onChange={(event) => setReportReason(event.target.value)} className="min-w-0 flex-1 rounded-lg border border-[#D1F4F2] px-3 py-2 text-sm">{reportReasons.map((reason, i) => <option key={reason} value={reason}>{t(reason, reasonLabels[i][0], reasonLabels[i][1])}</option>)}</select>
                     <button type="button" onClick={() => void submitReport(post.id)} className="rounded-lg bg-[#264653] px-3 py-2 text-xs font-bold text-white">{t("Ohereza raporo","Submit report","Envoyer le signalement")}</button>
                     <button type="button" onClick={() => setReporting(null)} className="rounded-lg border px-3 py-2 text-xs">{t("Reka","Cancel","Annuler")}</button>
                   </div>
@@ -179,7 +179,7 @@ export default function CommunityFeed() {
           ))}
         </div>
       }
-      <p className="mt-5 text-xs leading-5 text-gray-500">Ibitekerezo byose bisuzumwa mbere yo kugaragara. Kwirinda gutangaza amakuru bwite ni inshingano ya buri wese. Community si serivisi y'ubutabazi cyangwa ubujyanama bw'inzobere.</p>
+      <p className="mt-5 text-xs leading-5 text-gray-500">{t("Ibitekerezo byose bisuzumwa mbere yo kugaragara. Kwirinda gutangaza amakuru bwite ni inshingano ya buri wese. Community si serivisi y'ubutabazi cyangwa ubujyanama bw'inzobere.","Posts are reviewed before publication. Avoid sharing personal information. Community is not an emergency or professional counseling service.","Les publications sont modérées avant leur diffusion. Évitez les données personnelles. La communauté n’est pas un service d’urgence ou de conseil professionnel.")}</p>
     </section>
   );
 }

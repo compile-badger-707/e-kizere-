@@ -16,6 +16,7 @@ const starters = [
 export default function CompanionPage() {
   const { lang } = useLanguage();
   const t = (rw: string, en: string, fr: string) => lang === "en" ? en : lang === "fr" ? fr : rw;
+  const translatedStarters = lang === "en" ? ["I want to talk about how I feel.", "Help me think about how to calm down.", "I have a relationship problem.", "I need general information.", "I need someone to support me."] : lang === "fr" ? ["Je veux parler de ce que je ressens.", "Aidez-moi à trouver comment me calmer.", "J’ai un problème relationnel.", "J’ai besoin d’informations générales.", "J’ai besoin de soutien."] : starters;
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
@@ -82,11 +83,11 @@ export default function CompanionPage() {
               <div>
                 <h2 className="text-lg font-extrabold text-kizere-forest">{t("Watangirira kuri iki?","Where would you like to start?","Par où souhaitez-vous commencer ?")}</h2>
                 <div className="mt-3 grid gap-2 sm:grid-cols-2">
-                  {starters.map((starter) => (
+                  {starters.map((starter, index) => (
                     <button
-                      key={starter}
+                      key={translatedStarters[index]}
                       type="button"
-                      onClick={() => sendMessage(undefined, starter)}
+                      onClick={() => sendMessage(undefined, translatedStarters[index])}
                       disabled={loading}
                       className="rounded-xl border border-gray-200 px-4 py-3 text-left text-sm font-semibold text-gray-700 transition hover:border-kizere-green hover:bg-kizere-cream disabled:opacity-50"
                     >
@@ -134,7 +135,7 @@ export default function CompanionPage() {
                   onClick={() => { setMessages([]); setInput(""); setError(""); }}
                   className="rounded-lg border border-gray-300 px-3 py-2 text-xs font-bold text-gray-600 hover:border-kizere-green hover:text-kizere-green"
                 >
-                  Tangira ikiganiro gishya
+                  {t("Tangira ikiganiro gishya","Start a new conversation","Commencer une nouvelle conversation")}
                 </button>
               </div>
             )}
@@ -147,7 +148,7 @@ export default function CompanionPage() {
 
             <form onSubmit={sendMessage} className="space-y-3">
               <label htmlFor="companion-message" className="block text-sm font-bold text-kizere-forest">
-                Ubutumwa bwawe
+                {t("Ubutumwa bwawe","Your message","Votre message")}
               </label>
               <textarea
                 id="companion-message"
@@ -155,7 +156,7 @@ export default function CompanionPage() {
                 onChange={(event) => setInput(event.target.value)}
                 maxLength={1200}
                 rows={3}
-                placeholder="Andika hano... (nturenze inyuguti 1,200)"
+                placeholder={t("Andika hano... (nturenze inyuguti 1,200)","Type here... (up to 1,200 characters)","Écrivez ici… (1 200 caractères maximum)")}
                 className="w-full resize-y rounded-xl border border-gray-300 p-4 text-sm text-gray-800 outline-none focus:border-kizere-green focus:ring-2 focus:ring-kizere-green/20"
               />
               <div className="flex items-center justify-between gap-3">
@@ -165,25 +166,23 @@ export default function CompanionPage() {
                   disabled={loading || !input.trim()}
                   className="rounded-xl bg-kizere-forest px-5 py-3 text-sm font-bold text-white hover:bg-kizere-green disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                  {loading ? "Tegereza..." : "Ohereza"}
+                  {loading ? t("Tegereza...","Please wait...","Patientez…") : t("Ohereza","Send","Envoyer")}
                 </button>
               </div>
             </form>
 
             <section className="rounded-2xl border border-amber-200 bg-amber-50 p-5">
-              <h2 className="font-extrabold text-amber-950">Icyitonderwa cy&apos;umutekano</h2>
+              <h2 className="font-extrabold text-amber-950">{t("Icyitonderwa cy&apos;umutekano","Safety notice","Avis de sécurité")}</h2>
               <p className="mt-2 text-sm leading-6 text-amber-950">
-                Iyi serivisi itanga amakuru rusange gusa; ntabwo isuzuma indwara, itanga ubuvuzi
-                cyangwa ngo isimbure inzobere. Niba wowe cyangwa undi muntu muri mu kaga ako kanya,
-                jya ahantu hatekanye, wegere umuntu wizeye cyangwa inzego z&apos;ubutabazi zo mu gace urimo.
+                {t("Iyi serivisi itanga amakuru rusange gusa; ntabwo isuzuma indwara, itanga ubuvuzi cyangwa ngo isimbure inzobere. Niba uri mu kaga ako kanya, jya ahantu hatekanye, wegere umuntu wizeye cyangwa inzego z’ubutabazi zo mu gace urimo.","This service provides general information, not diagnosis or treatment, and does not replace a professional. If you are in immediate danger, move somewhere safe and contact someone you trust or local emergency services.","Ce service fournit des informations générales, sans diagnostic ni traitement, et ne remplace pas un professionnel. En cas de danger immédiat, mettez-vous en sécurité et contactez une personne de confiance ou les secours locaux.")}
               </p>
               <a href="/her" className="mt-3 inline-block text-sm font-bold text-kizere-forest underline">
-                Reba ibigo n&apos;imirongo y&apos;ubufasha →
+                {t("Reba ibigo n&apos;imirongo y&apos;ubufasha →","View support organizations and helplines →","Voir les organismes et lignes d’aide →")}
               </a>
             </section>
 
             <p className="text-center text-xs leading-5 text-gray-500">
-              Ibiganiro byo kuri iyi paji biguma muri browser ukoresha kandi bishobora kuzimira igihe refresh ikozwe. Ubutumwa bwoherezwa kuri serivisi ya AI kugira ngo itange igisubizo. Ntutange amakuru akuranga cyangwa ay’ibanga.
+              {t("Ibiganiro byo kuri iyi paji biguma muri browser ukoresha kandi bishobora kuzimira igihe refresh ikozwe. Ubutumwa bwoherezwa kuri serivisi ya AI kugira ngo itange igisubizo. Ntutange amakuru akuranga cyangwa ay’ibanga.","This conversation is kept in your browser and may disappear on refresh. Messages are sent to the AI service to generate replies. Do not share identifying or confidential information.","La conversation reste dans votre navigateur et peut disparaître au rechargement. Les messages sont envoyés au service d’IA pour générer des réponses. Ne partagez pas d’informations personnelles ou confidentielles.")}
             </p>
           </div>
         </section>

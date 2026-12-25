@@ -24,7 +24,7 @@ export default function HomePage() {
     <main className="min-h-screen bg-white text-kizere-ink">
       <header className="absolute left-0 right-0 top-4 z-40 px-4">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-full border border-white/70 bg-white px-5 py-3 shadow-xl md:px-7">
-          <a href="/" className="flex shrink-0 items-center gap-2 text-xl font-black tracking-tight text-kizere-deep"><span className="grid h-9 w-9 place-items-center rounded-full bg-kizere-teal text-xl text-white">♡</span><span>E-Kizere</span></a>
+          <a href="/" className="flex shrink-0 items-center gap-2 text-xl font-black tracking-tight text-kizere-deep"><img src="/images/log.png" alt="" className="h-10 w-10 rounded-lg object-contain"/><span>E-Kizere</span></a>
           <nav aria-label="Main navigation" className="hidden items-center gap-4 overflow-x-auto whitespace-nowrap text-xs font-bold text-slate-600 lg:flex">
             <a className="hover:text-kizere-teal" href="/community">{t("Community","Community","Communauté")}</a><a className="hover:text-kizere-teal" href="/her">{t("HER","HER","HER")}</a><a className="hover:text-kizere-teal" href="/companion">{t("AI Companion","AI Companion","Assistant IA")}</a><a className="hover:text-kizere-teal" href="/help-map">{t("Help Map","Help Map","Carte d’aide")}</a><a className="hover:text-kizere-teal" href="/professional-support">{t("Professional Support","Professional Support","Soutien professionnel")}</a><a className="hover:text-kizere-teal" href="/learning">{t("Learning","Learning","Apprentissage")}</a>
           </nav>

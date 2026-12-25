@@ -5,7 +5,7 @@ export const revalidate = 43200;
 // National Rwanda public health-facility dataset maintained by RBC.
 // The previous bug_Health_facilities service is a Bugesera-only project.
 const GIS_BASE =
-  "https://gis.rbc.gov.rw/server/rest/services/Public_Health_Facilities_Mapping1_MIL1/MapServer";
+  "https://www.gis.rbc.gov.rw/server/rest/services/Public_Health_Facilities_Mapping1_MIL1/MapServer";
 
 type LayerConfig = {
   id: number;

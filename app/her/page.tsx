@@ -1,4 +1,5 @@
 "use client";
+import { useLanguage } from "../components/Language";
 
 import Link from "next/link";
 import PhotoBanner from "../components/PhotoBanner";
@@ -94,6 +95,8 @@ const categories = ["Byose", "Kwiyitaho", "Umutekano", "Uburenganzira"] as const
 type Category = (typeof categories)[number];
 
 export default function HerPage() {
+  const { lang } = useLanguage();
+  const t = (rw: string, en: string, fr: string) => lang === "en" ? en : lang === "fr" ? fr : rw;
   const [category, setCategory] = useState<Category>("Byose");
   const [query, setQuery] = useState("");
   const [openId, setOpenId] = useState<string | null>(null);
@@ -115,10 +118,10 @@ export default function HerPage() {
       <section className="bg-gradient-to-br from-kizere-cream to-kizere-mint px-5 py-16 md:py-20">
         <div className="mx-auto grid max-w-5xl gap-10 md:grid-cols-2 md:items-center">
           <div>
-            <span className="inline-flex rounded-full bg-white px-4 py-2 text-sm font-bold text-kizere-green">E-Kizere HER · Inkingi ya kabiri</span>
+            <span className="inline-flex rounded-full bg-white px-4 py-2 text-sm font-bold text-kizere-green">{t("E-Kizere HER · Inkingi ya kabiri","E-Kizere HER · Pillar two","E-Kizere HER · Deuxième pilier")}</span>
             <div className="mt-7 text-5xl">💜</div>
-            <h1 className="mt-5 text-4xl font-black leading-tight text-kizere-forest md:text-5xl">Ahantu abagore n’abakobwa bumvwa, bagashyigikirwa.</h1>
-            <p className="mt-6 text-lg leading-8 text-gray-700">E-Kizere HER igamije guteza imbere umutekano, icyubahiro, ubuzima bwiza n'amahirwe y'abagore n'abakobwa.</p>
+            <h1 className="mt-5 text-4xl font-black leading-tight text-kizere-forest md:text-5xl">{t("Ahantu abagore n’abakobwa bumvwa, bagashyigikirwa.","A space where women and girls are heard and supported.","Un espace où les femmes et les filles sont écoutées et soutenues.")}</h1>
+            <p className="mt-6 text-lg leading-8 text-gray-700">{t("E-Kizere HER igamije guteza imbere umutekano, icyubahiro, ubuzima bwiza n'amahirwe y'abagore n'abakobwa.","E-Kizere HER promotes safety, dignity, well-being and opportunities for women and girls.","E-Kizere HER favorise la sécurité, la dignité, le bien-être et les opportunités des femmes et des filles.")}</p>
           </div>
           <div>
             <PhotoBanner
@@ -128,8 +131,8 @@ export default function HerPage() {
               creditHref="https://unsplash.com/license"
             />
             <div className="mt-4 rounded-2xl bg-kizere-forest p-6 text-white">
-              <p className="text-sm font-bold uppercase tracking-widest text-kizere-mint">Ubutumwa bwacu</p>
-              <p className="mt-3 text-xl font-bold leading-relaxed">“Ijwi ryawe rifite agaciro. Ukwiriye kubahwa, kumvwa no kugira amahitamo atekanye.”</p>
+              <p className="text-sm font-bold uppercase tracking-widest text-kizere-mint">{t("Ubutumwa bwacu","Our message","Notre message")}</p>
+              <p className="mt-3 text-xl font-bold leading-relaxed">{t("“Ijwi ryawe rifite agaciro. Ukwiriye kubahwa, kumvwa no kugira amahitamo atekanye.”","Your voice matters. You deserve respect, to be heard and to make safe choices.","Votre voix compte. Vous méritez le respect, d’être écoutée et de faire des choix sûrs.")}</p>
             </div>
           </div>
         </div>
@@ -137,12 +140,12 @@ export default function HerPage() {
 
       <section className="mx-auto max-w-5xl px-5 py-14">
         <div className="max-w-2xl">
-          <p className="font-bold uppercase tracking-widest text-kizere-green">Isomere kandi wifashishe</p>
-          <h2 className="mt-3 text-3xl font-extrabold text-kizere-forest">Amakuru n'intambwe z'ingirakamaro</h2>
-          <p className="mt-4 leading-7 text-gray-600">Hitamo icyiciro cyangwa ushakishe ijambo ushaka. Kanda ku ngingo kugira ngo usome ibisobanuro birambuye.</p>
+          <p className="font-bold uppercase tracking-widest text-kizere-green">{t("Isomere kandi wifashishe","Read and use","Lire et utiliser")}</p>
+          <h2 className="mt-3 text-3xl font-extrabold text-kizere-forest">{t("Amakuru n'intambwe z'ingirakamaro","Information and practical steps","Informations et étapes pratiques")}</h2>
+          <p className="mt-4 leading-7 text-gray-600">{t("Hitamo icyiciro cyangwa ushakishe ijambo ushaka. Kanda ku ngingo kugira ngo usome ibisobanuro birambuye.","Choose a category or search. Open a topic to read more.","Choisissez une catégorie ou recherchez un sujet. Ouvrez-le pour en savoir plus.")}</p>
         </div>
 
-        <label htmlFor="her-search" className="mt-8 block text-sm font-bold text-kizere-forest">Shakisha ingingo</label>
+        <label htmlFor="her-search" className="mt-8 block text-sm font-bold text-kizere-forest">{t("Shakisha ingingo","Search topics","Rechercher un sujet")}</label>
         <input
           id="her-search"
           type="search"
@@ -199,9 +202,9 @@ export default function HerPage() {
           })}
           {filteredResources.length === 0 && (
             <div className="rounded-2xl border border-dashed border-gray-300 bg-white p-8 text-center">
-              <p className="font-bold text-kizere-forest">Nta ngingo ibonetse.</p>
-              <p className="mt-2 text-sm text-gray-600">Gerageza irindi jambo cyangwa uhitemo icyiciro cya “Byose”.</p>
-              <button type="button" onClick={() => { setQuery(""); setCategory("Byose"); }} className="mt-4 rounded-xl bg-kizere-forest px-4 py-2 text-sm font-bold text-white">Siba ibyo washakishije</button>
+              <p className="font-bold text-kizere-forest">{t("Nta ngingo ibonetse.","No topics found.","Aucun sujet trouvé.")}</p>
+              <p className="mt-2 text-sm text-gray-600">{t("Gerageza irindi jambo cyangwa uhitemo icyiciro cya “Byose”.","Try another term or select All.","Essayez un autre mot ou sélectionnez Tout.")}</p>
+              <button type="button" onClick={() => { setQuery(""); setCategory("Byose"); }} className="mt-4 rounded-xl bg-kizere-forest px-4 py-2 text-sm font-bold text-white">{t("Siba ibyo washakishije","Clear search","Effacer la recherche")}</button>
             </div>
           )}
         </div>
@@ -210,8 +213,8 @@ export default function HerPage() {
       <section className="bg-kizere-cream px-5 py-14">
         <div className="mx-auto max-w-5xl">
           <div className="max-w-2xl">
-            <p className="font-bold uppercase tracking-widest text-kizere-green">Ubufasha n'ubwitonzi</p>
-            <h2 className="mt-3 text-3xl font-extrabold text-kizere-forest">Ukeneye kuvugana n'umuntu wagufasha?</h2>
+            <p className="font-bold uppercase tracking-widest text-kizere-green">{t("Ubufasha n'ubwitonzi","Support and care","Soutien et bienveillance")}</p>
+            <h2 className="mt-3 text-3xl font-extrabold text-kizere-forest">{t("Ukeneye kuvugana n'umuntu wagufasha?","Need to talk to someone?","Besoin de parler à quelqu’un ?")}</h2>
             <p className="mt-4 leading-7 text-gray-600">Ntugomba gusobanura ibyakubayeho byose icyarimwe. Ushobora gutangira n'intambwe nto, wihitiyemo umuntu wizeye n'igihe cyakubera gitekanye.</p>
           </div>
 
@@ -219,7 +222,7 @@ export default function HerPage() {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <span className="text-2xl" aria-hidden="true">🤍</span>
             </div>
-            <h3 className="mt-4 text-xl font-extrabold text-kizere-forest">Uburyo bwizewe bwo gutangira</h3>
+            <h3 className="mt-4 text-xl font-extrabold text-kizere-forest">{t("Uburyo bwizewe bwo gutangira","Safe ways to start","Comment commencer en sécurité")}</h3>
             <p className="mt-2 leading-7 text-gray-600">Ushobora guhitamo inzira y'ubufasha ijyanye n'icyo ukeneye. Ntugomba gusobanura ibyakubayeho byose icyarimwe; tangira ku kintu wumva ko gitekanye kandi gikwiye.</p>
             <button
               type="button"
@@ -248,8 +251,8 @@ export default function HerPage() {
 
       <section className="bg-white px-5 py-14">
         <div className="mx-auto max-w-5xl">
-          <p className="font-bold uppercase tracking-widest text-kizere-green">Aho wabonera ubufasha</p>
-          <h2 className="mt-3 text-3xl font-extrabold text-kizere-forest">Ibigo na serivisi zifasha mu Rwanda</h2>
+          <p className="font-bold uppercase tracking-widest text-kizere-green">{t("Aho wabonera ubufasha","Where to find support","Où trouver du soutien")}</p>
+          <h2 className="mt-3 text-3xl font-extrabold text-kizere-forest">{t("Ibigo na serivisi zifasha mu Rwanda","Support organizations in Rwanda","Organismes de soutien au Rwanda")}</h2>
           <p className="mt-4 max-w-3xl leading-7 text-gray-600">Aya ni amakuru y'ibanze twakuye ku mbuga z'inzego za Leta n'ibigo ubwabyo. Hamagara cyangwa ubanze ugenzure serivisi n'igihe ikorera mbere yo kujyayo. E-Kizere ntihagarariye ibi bigo kandi ntigenzura uko buri dosiye yihariye ikurikiranwa.</p>
 
           <div className="mt-7 grid gap-4 md:grid-cols-2">
@@ -263,7 +266,7 @@ export default function HerPage() {
               <p className="mt-1 text-sm text-gray-700"><a href="tel:166" className="underline decoration-dotted">166 — Ubutabazi bwihutirwa cyangwa gutanga amakuru ku cyaha</a></p>
               <p className="mt-1 text-sm text-gray-700"><a href="tel:116" className="underline decoration-dotted">116 — Kumenyesha ihohoterwa rikorerwa abana</a></p>
               <p className="mt-2 text-xs leading-5 text-gray-600">RIB ivuga ko serivisi za Isange zitangirwa mu bigo 48, amasaha 24 kuri 24 kandi ku buntu.</p>
-              <a href="https://www.rib.gov.rw/contact-us" target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-sm font-bold text-kizere-green underline">Reba amakuru kuri RIB</a>
+              <a href="https://www.rib.gov.rw/contact-us" target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-sm font-bold text-kizere-green underline">{t("Reba amakuru kuri RIB","Visit RIB","Voir RIB")}</a>
             </article>
 
             <article className="rounded-2xl border border-kizere-mint bg-kizere-cream p-6">
@@ -273,7 +276,7 @@ export default function HerPage() {
               <p className="mt-3 leading-7 text-gray-700">Haguruka ivuga ko itanga ubufasha mu mategeko ku buntu ku bagore n'abakobwa, harimo inama, kubahagararira, kubohereza ku zindi serivisi n'ubufasha bwo mu mitekerereze.</p>
               <p className="mt-4 text-sm font-bold text-kizere-forest"><a href="tel:4311" className="underline decoration-dotted">4311 — Umurongo wa Haguruka</a></p>
               <p className="mt-1 text-sm text-gray-700"><a href="tel:+250788300834" className="underline decoration-dotted">+250 788 300 834</a> · Remera, KG 182 St 19, Kigali</p>
-              <a href="https://haguruka.org.rw/legal-aid/" target="_blank" rel="noreferrer" className="mt-4 inline-block text-sm font-bold text-kizere-green underline">Soma serivisi za Haguruka</a>
+              <a href="https://haguruka.org.rw/legal-aid/" target="_blank" rel="noreferrer" className="mt-4 inline-block text-sm font-bold text-kizere-green underline">{t("Soma serivisi za Haguruka","Explore Haguruka services","Voir les services de Haguruka")}</a>
             </article>
 
             <article className="rounded-2xl border border-kizere-mint bg-kizere-cream p-6 md:col-span-2">
@@ -282,7 +285,7 @@ export default function HerPage() {
               <p className="mt-2 text-sm font-bold text-kizere-green">Amakuru n'ubufasha ku muryango, abagore, abakobwa n'uburenganzira bw'abana</p>
               <p className="mt-3 leading-7 text-gray-700">MIGEPROF ihuza ibikorwa byo gukumira no kurwanya ihohoterwa rikorerwa abagore, abakobwa n'abana. Urubuga rwayo rutangaza umurongo utishyurwa wo kuyibazaho.</p>
               <p className="mt-4 text-sm font-bold text-kizere-forest"><a href="tel:9059" className="underline decoration-dotted">9059 — Umurongo wa MIGEPROF</a></p>
-              <a href="https://www.migeprof.gov.rw/family-promotion-and-child-right-protection" target="_blank" rel="noreferrer" className="mt-4 inline-block text-sm font-bold text-kizere-green underline">Reba amakuru ya MIGEPROF</a>
+              <a href="https://www.migeprof.gov.rw/family-promotion-and-child-right-protection" target="_blank" rel="noreferrer" className="mt-4 inline-block text-sm font-bold text-kizere-green underline">{t("Reba amakuru ya MIGEPROF","Visit MIGEPROF","Voir MIGEPROF")}</a>
             </article>
           </div>
 
@@ -295,7 +298,7 @@ export default function HerPage() {
 
       <section className="bg-white px-5 py-14">
         <div className="mx-auto max-w-5xl rounded-3xl border border-kizere-mint bg-kizere-cream p-7 md:p-10">
-          <h2 className="text-2xl font-extrabold text-kizere-forest">Umutekano wawe ni ingenzi</h2>
+          <h2 className="text-2xl font-extrabold text-kizere-forest">{t("Umutekano wawe ni ingenzi","Your safety matters","Votre sécurité compte")}</h2>
           <ul className="mt-5 list-disc space-y-3 pl-5 leading-7 text-gray-700">
             <li>Ntugasangize amakuru akuranga, aho uba cyangwa ijambo ry'ibanga ku mugaragaro.</li>
             <li>Niba umuntu agukorera ihohoterwa cyangwa uri mu kaga ako kanya, shaka ahantu hatekanye niba bishoboka, wegere umuntu wizeye cyangwa inzego z'ubutabazi zibishinzwe.</li>
@@ -305,7 +308,7 @@ export default function HerPage() {
         </div>
       </section>
 
-      <footer className="bg-kizere-forest px-5 py-8 text-center text-sm text-white">© {new Date().getFullYear()} E-Kizere. Icyizere gitangirira hano.</footer>
+      <footer className="bg-kizere-forest px-5 py-8 text-center text-sm text-white">© {new Date().getFullYear()} E-Kizere. {t("Icyizere gitangirira hano.","Hope starts here.","L’espoir commence ici.")}</footer>
     </main>
   );
 }

@@ -15,7 +15,7 @@ export default function SiteFooter() {
  const t = (rw:string,en:string,fr:string) => lang === "rw" ? rw : lang === "en" ? en : fr;
  return <footer className="mt-12 bg-[#264653] text-[#F5FFFE]">
   <div className="mx-auto grid max-w-7xl gap-10 px-6 py-12 md:grid-cols-3">
-   <div><Link href="/" className="text-2xl font-black"><span className="mr-2 text-[#74D3CE]">♡</span>E-Kizere</Link>
+   <div><Link href="/" className="text-2xl font-black"><svg aria-hidden="true" viewBox="0 0 24 24" className="mr-2 inline-block h-7 w-7 fill-[#74D3CE]"><path d="M21 3C9 3 3 8 5 17c5 4 15 0 16-14Z"/><path d="M3 21c3-6 7-10 13-14" fill="none" stroke="#264653" strokeWidth="1.5" strokeLinecap="round"/></svg>E-Kizere</Link>
    <p className="mt-4 max-w-sm text-sm leading-6 text-[#D1F4F2]">{t("Ahantu ho kubona amakuru n’ubufasha ku buzima bwo mu mutwe mu Rwanda.","A place for mental health information and support in Rwanda.","Un espace d’information et de soutien en santé mentale au Rwanda.")}</p></div>
    <div><h2 className="mb-4 font-bold">{t("Serivisi","Services","Services")}</h2>
    <nav aria-label="Footer services" className="grid gap-3 text-sm text-[#D1F4F2]">{links.map(([href,rw,en,fr])=><Link key={href} href={href} className="hover:text-white hover:underline">{t(rw,en,fr)}</Link>)}</nav></div>

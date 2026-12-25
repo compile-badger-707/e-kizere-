@@ -53,7 +53,13 @@ export default function RwandaFacilitiesMap() {
     let cancelled = false;
     fetch("/api/health-facilities")
       .then(async (response) => {
-        const data = await response.json();
+        const responseText = await response.text();
+        let data: any;
+        try {
+          data = JSON.parse(responseText);
+        } catch {
+          throw new Error("Seriveri ntiyagaruye amakuru asomeka. Ongera ugerageze nyuma.");
+        }
         if (!response.ok) throw new Error(data.error || "Ntibyashobotse kubona amakuru.");
         return data;
       })

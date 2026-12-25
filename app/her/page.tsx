@@ -91,12 +91,14 @@ const resources: Resource[] = [
   }
 ];
 
+const translations: Record<string, string[][]> = {"en":[["Recognizing and accepting emotions","Understanding how you feel is a first step in caring for yourself.","Pause and name your feeling without judging it.","If possible, note one cause and one small thing that could help now.","If feelings persist or overwhelm you, talk to someone you trust or a professional."],["Daily self-care","Small steps you can take depending on your resources and circumstances.","Rest and sleep enough when possible.","Eat and drink water as your body needs and circumstances allow.","Try a calming activity: walking, slow breathing, reading or talking to someone you trust.","Self-care means treating yourself as someone who matters."],["Choosing someone you trust","Having someone to turn to can help during difficult times.","Choose someone who respects and listens to you and does not put you at risk.","Tell them whether you need listening, accompaniment or help finding a service.","Share only what you feel ready to share."],["Planning for safety","If you have safety concerns, consider feasible steps that do not increase your risk.","If possible, identify a safe place and someone you can contact.","If your device may be monitored, use a safe one if available when seeking help.","Avoid steps that could increase danger; choose what is safe in your circumstances.","In immediate danger, move somewhere safe if possible and contact local emergency services or a trusted person."],["Your dignity and rights","You deserve respect and freedom from abuse and discrimination.","You deserve respect at home, school, work and elsewhere.","For advice about a specific issue, contact relevant authorities or a trusted adviser.","This page provides general information, not legal advice."],["Finding reliable support","You do not have to face every problem alone.","Consider a trusted adult, social worker, health service or recognized support organization.","Check that the service is legitimate and safe for you to contact.","E-Kizere is still preparing its verified directory; no facility has yet been verified on this page."]],"fr":[["Reconnaître et accepter ses émotions","Comprendre ce que vous ressentez est un premier pas pour prendre soin de vous.","Faites une pause et nommez votre émotion sans la juger.","Si possible, notez une cause et un petit geste qui pourrait aider maintenant.","Si les émotions persistent ou vous submergent, parlez à une personne de confiance ou à un professionnel."],["Prendre soin de soi au quotidien","De petits gestes adaptés à vos moyens et à votre situation.","Reposez-vous et dormez suffisamment si possible.","Mangez et buvez selon vos besoins et vos possibilités.","Essayez une activité apaisante : marcher, respirer lentement, lire ou parler à une personne de confiance.","Prendre soin de soi, c’est reconnaître sa propre valeur."],["Choisir une personne de confiance","Avoir quelqu’un vers qui se tourner peut aider dans les moments difficiles.","Choisissez une personne qui vous respecte, vous écoute et ne vous met pas en danger.","Dites-lui si vous souhaitez être écouté, accompagné ou aidé à trouver un service.","Ne partagez que ce que vous êtes prêt à partager."],["Préparer sa sécurité","En cas de souci de sécurité, envisagez des mesures possibles qui n’augmentent pas le risque.","Si possible, repérez un lieu sûr et une personne à contacter.","Si votre appareil peut être surveillé, utilisez-en un sûr si possible pour chercher de l’aide.","Évitez les gestes qui pourraient accroître le danger ; choisissez ce qui est sûr dans votre situation.","En cas de danger immédiat, mettez-vous en sécurité si possible et contactez les secours locaux ou une personne de confiance."],["Votre dignité et vos droits","Vous méritez le respect et d’être à l’abri des violences et discriminations.","Vous méritez le respect en famille, à l’école, au travail et ailleurs.","Pour une question précise, contactez les autorités compétentes ou un conseiller de confiance.","Cette page fournit des informations générales, pas des conseils juridiques."],["Trouver un soutien fiable","Vous n’avez pas à affronter chaque problème seul.","Envisagez un adulte de confiance, un travailleur social, un service de santé ou une organisation reconnue.","Vérifiez que le service est légitime et que le contacter est sûr pour vous.","E-Kizere prépare encore son répertoire vérifié ; aucun établissement n’est encore vérifié sur cette page."]]};
 const categories = ["Byose", "Kwiyitaho", "Umutekano", "Uburenganzira"] as const;
 type Category = (typeof categories)[number];
 
 export default function HerPage() {
   const { lang } = useLanguage();
   const t = (rw: string, en: string, fr: string) => lang === "en" ? en : lang === "fr" ? fr : rw;
+  const localized = useMemo(() => resources.map((r,i) => { if (lang === "rw") return r; const v = translations[lang][i]; return {...r, title:v[0], summary:v[1], details:v.slice(2)}; }), [lang]);
   const [category, setCategory] = useState<Category>("Byose");
   const [query, setQuery] = useState("");
   const [openId, setOpenId] = useState<string | null>(null);
@@ -104,12 +106,12 @@ export default function HerPage() {
 
   const filteredResources = useMemo(() => {
     const normalizedQuery = query.trim().toLocaleLowerCase();
-    return resources.filter((resource) => {
+    return localized.filter((resource) => {
       const matchesCategory = category === "Byose" || resource.category === category;
       const searchableText = `${resource.title} ${resource.summary} ${resource.category} ${resource.details.join(" ")}`.toLocaleLowerCase();
       return matchesCategory && (!normalizedQuery || searchableText.includes(normalizedQuery));
     });
-  }, [category, query]);
+  }, [category, query, localized]);
 
   return (
     <main className="min-h-screen bg-kizere-cream">
@@ -169,7 +171,7 @@ export default function HerPage() {
           ))}
         </div>
 
-        <p className="mt-5 text-sm text-gray-500" aria-live="polite">Habonetse ingingo {filteredResources.length}.</p>
+        <p className="mt-5 text-sm text-gray-500" aria-live="polite">{t("Habonetse ingingo","Topics found","Sujets trouvés")} {filteredResources.length}.</p>
         <div className="mt-4 space-y-3">
           {filteredResources.map((resource) => {
             const isOpen = openId === resource.id;
@@ -184,7 +186,7 @@ export default function HerPage() {
                 >
                   <span className="text-3xl" aria-hidden="true">{resource.icon}</span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-xs font-bold uppercase tracking-wide text-kizere-green">{resource.category}</span>
+                    <span className="block text-xs font-bold uppercase tracking-wide text-kizere-green">{resource.category === "Kwiyitaho" ? t("Kwiyitaho","Self-care","Bien-être") : resource.category === "Umutekano" ? t("Umutekano","Safety","Sécurité") : t("Uburenganzira","Rights","Droits")}</span>
                     <span className="mt-1 block text-lg font-bold text-kizere-forest">{resource.title}</span>
                     <span className="mt-2 block leading-6 text-gray-600">{resource.summary}</span>
                   </span>

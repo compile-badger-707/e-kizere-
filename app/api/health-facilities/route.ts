@@ -2,88 +2,150 @@ import { NextResponse } from "next/server";
 
 export const revalidate = 43200;
 
-const GIS_QUERY = "https://infrastructure.space.gov.rw/server/rest/services/bug_Health_facilities/MapServer/0/query";
+// National Rwanda public health-facility dataset maintained by RBC.
+// The previous bug_Health_facilities service is a Bugesera-only project.
+const GIS_BASE =
+  "https://www.gis.rbc.gov.rw/server/rest/services/Public_Health_Facilities_Mapping1_MIL1/MapServer";
+
+type LayerConfig = {
+  id: number;
+  fields: string;
+  nameField: string;
+  layerType: "hospital" | "health-post" | "health-centre";
+};
+
+const LAYERS: LayerConfig[] = [
+  {
+    id: 0,
+    fields: "OBJECTID,Hospital_Name,Province,District,Latitude,Longitude,Type,Sector",
+    nameField: "Hospital_Name",
+    layerType: "hospital",
+  },
+  {
+    id: 2,
+    fields: "OBJECTID,Health_Center,Province,District,Latitude,Longitude,Sector",
+    nameField: "Health_Center",
+    layerType: "health-post",
+  },
+  {
+    id: 4,
+    fields: "OBJECTID,Health_Center_Name,Province,District,Latitude,Longitude,Sector",
+    nameField: "Health_Center_Name",
+    layerType: "health-centre",
+  },
+];
+
+async function fetchLayer(config: LayerConfig) {
+  const allFeatures: any[] = [];
+  const pageSize = 2000;
+
+  for (let offset = 0; offset < 20000; offset += pageSize) {
+    const url = new URL(`${GIS_BASE}/${config.id}/query`);
+    url.search = new URLSearchParams({
+      where: "1=1",
+      outFields: config.fields,
+      returnGeometry: "true",
+      outSR: "4326",
+      resultRecordCount: String(pageSize),
+      resultOffset: String(offset),
+      orderByFields: "OBJECTID",
+      f: "geojson",
+    }).toString();
+
+    const response = await fetch(url, { next: { revalidate: 43200 } });
+    if (!response.ok) {
+      throw new Error(`RBC GIS layer ${config.id} returned ${response.status}`);
+    }
+
+    const data = await response.json();
+    if (data.error) {
+      throw new Error(data.error.message || `RBC GIS layer ${config.id} query failed`);
+    }
+
+    const page = Array.isArray(data.features) ? data.features : [];
+    allFeatures.push(...page);
+    if (page.length < pageSize) break;
+  }
+
+  return allFeatures.map((feature: any) => {
+    const p = feature.properties ?? {};
+    const name = String(p[config.nameField] ?? "").trim();
+    const coords = feature.geometry?.coordinates ?? [];
+    const latitude = Number(p.Latitude ?? coords[1]);
+    const longitude = Number(p.Longitude ?? coords[0]);
+    if (
+      !name ||
+      !Number.isFinite(latitude) ||
+      !Number.isFinite(longitude) ||
+      latitude < -3.2 ||
+      latitude > -0.8 ||
+      longitude < 28.5 ||
+      longitude > 31.2
+    ) {
+      return null;
+    }
+
+    const rawType = String(p.Type ?? "").trim();
+    const searchable = `${name} ${rawType}`.toLocaleLowerCase();
+    const isMentalHealth = /mental|neuropsychi|psychotherapeut|caraes|isange|icyizere/i.test(searchable);
+    const isDistrictHospital = config.layerType === "hospital" && /district/i.test(rawType);
+    const isReferralOrProvincial =
+      config.layerType === "hospital" &&
+      /referral|provincial|teaching|specialized|specialised|national/i.test(rawType);
+
+    const category = isMentalHealth
+      ? "Ikigo gitanga serivisi za mental health"
+      : isDistrictHospital
+        ? "Ibitaro by'Akarere"
+        : config.layerType === "hospital" && isReferralOrProvincial
+          ? "Ibitaro by'icyitegererezo / ibyoherezwa"
+          : "Ikigo nderabuzima";
+
+    return {
+      id: `${config.id}-${String(p.OBJECTID ?? name)}`,
+      name,
+      type: rawType || category,
+      district: String(p.District ?? ""),
+      province: String(p.Province ?? ""),
+      sector: String(p.Sector ?? ""),
+      cell: "",
+      latitude,
+      longitude,
+      category,
+      mentalHealthStatus:
+        "Iyi registry yerekana aho ikigo giherereye n'icyiciro cyacyo gusa. Ntihamya ko serivisi za mental health zihari. Baza ikigo cyangwa ubuyobozi bw'ubuzima wemeze serivisi zitangwa mbere yo kugisura.",
+      source: "Rwanda Biomedical Centre (RBC) — Public Health Facilities Mapping",
+    };
+  }).filter(Boolean);
+}
 
 export async function GET() {
   try {
-    const allFeatures: any[] = [];
-    const pageSize = 2000;
+    const layerResults = await Promise.all(LAYERS.map(fetchLayer));
+    const facilities = layerResults.flat() as any[];
+    const unique = Array.from(
+      new Map(facilities.map((item) => [item.id, item])).values()
+    );
 
-    for (let offset = 0; offset < 10000; offset += pageSize) {
-      const url = new URL(GIS_QUERY);
-      url.search = new URLSearchParams({
-        where: "1=1",
-        outFields: "objectid,name,type,layer,district,sector,cell,lat,long,source",
-        returnGeometry: "true",
-        outSR: "4326",
-        resultRecordCount: String(pageSize),
-        resultOffset: String(offset),
-        orderByFields: "name",
-        f: "geojson",
-      }).toString();
-
-      const response = await fetch(url, { next: { revalidate: 43200 } });
-      if (!response.ok) throw new Error("Rwanda GIS returned " + response.status);
-      const data = await response.json();
-      if (data.error) throw new Error(data.error.message || "GIS query failed");
-      const page = Array.isArray(data.features) ? data.features : [];
-      allFeatures.push(...page);
-      if (page.length < pageSize) break;
-    }
-
-    const facilities = allFeatures.flatMap((feature: any) => {
-      const p = feature.properties ?? {};
-      const name = String(p.name ?? "").trim();
-      const type = String(p.type ?? p.layer ?? "").trim();
-      const classification = (type + " " + String(p.layer ?? "")).toLocaleLowerCase();
-      const searchableName = name.toLocaleLowerCase();
-
-      const isDistrictHospital = classification.includes("district hospital") || classification.includes("districts hospitals");
-      const isReferralOrProvincial = classification.includes("referral") || classification.includes("reference") || classification.includes("provincial") || classification.includes("teaching hospital");
-      const isHealthCentre = classification.includes("health center") || classification.includes("health centre") || classification.includes("health post") || classification.includes("family health");
-      const isSpecialistMentalHealth = /mental|neuropsychi|psychotherapeut|caraes|isange|icyizere/i.test(searchableName + " " + classification);
-      const isRbcMentalHealthProvider = /chuk|chub|butare university|kigali university teaching|rwanda military|kibungo|kibuye|ruhengeri/i.test(searchableName);
-      if (!name || !(isDistrictHospital || isReferralOrProvincial || isHealthCentre || isSpecialistMentalHealth || isRbcMentalHealthProvider)) return [];
-
-      const coords = feature.geometry?.coordinates ?? [];
-      const latitude = Number(p.lat ?? coords[1]);
-      const longitude = Number(p.long ?? coords[0]);
-      if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) return [];
-      if (latitude < -3.2 || latitude > -0.8 || longitude < 28.5 || longitude > 31.2) return [];
-
-      const category = (isSpecialistMentalHealth || isRbcMentalHealthProvider)
-        ? "Ikigo gitanga serivisi za mental health"
-        : isDistrictHospital
-          ? "Ibitaro by'Akarere"
-          : isReferralOrProvincial
-            ? "Ibitaro by'icyitegererezo / ibyoherezwa"
-            : "Ikigo nderabuzima";
-
-      return [{
-        id: String(p.objectid ?? name),
-        name,
-        type: category,
-        district: String(p.district ?? ""),
-        province: "",
-        sector: String(p.sector ?? ""),
-        cell: String(p.cell ?? ""),
-        latitude,
-        longitude,
-        category,
-        mentalHealthStatus: "Iyi registry ntihamya ko serivisi za mental health zihari kuri iki kigo. Baza ikigo cyangwa ubuyobozi bw'ubuzima wemeze serivisi zitangwa mbere yo kugisura.",
-        source: String(p.source || "Rwanda Health Facilities GIS — Ministry of Health"),
-      }];
-    });
-
-    const unique = Array.from(new Map(facilities.map((item: any) => [item.id, item])).values());
     return NextResponse.json(
-      { facilities: unique, count: unique.length, source: "Rwanda Health Facilities GIS / Ministry of Health" },
-      { headers: { "Cache-Control": "public, s-maxage=43200, stale-while-revalidate=86400" } }
+      {
+        facilities: unique,
+        count: unique.length,
+        source: "Rwanda Biomedical Centre (RBC) — Public Health Facilities Mapping",
+      },
+      {
+        headers: {
+          "Cache-Control": "public, s-maxage=43200, stale-while-revalidate=86400",
+        },
+      }
     );
   } catch (error) {
     console.error("Rwanda health facility lookup failed:", error);
     return NextResponse.json(
-      { error: "Amakuru y'ibigo by'ubuzima ntiyabonetse muri aka kanya. Ongera ugerageze nyuma." },
+      {
+        error:
+          "Amakuru y'ibigo by'ubuzima ntiyabonetse muri aka kanya. Ongera ugerageze nyuma.",
+      },
       { status: 502 }
     );
   }

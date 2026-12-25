@@ -16,9 +16,9 @@ const districts = [
   "Nyamagabe","Nyamasheke","Nyanza","Nyarugenge","Nyaruguru","Rubavu","Ruhango","Rulindo","Rusizi","Rutsiro","Rwamagana"
 ];
 
-function normalizeDistrict(value: string) {
+function normalizeText(value: string) {
   return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase()
-    .replace(/\bdistrict\b/g, "").replace(/\bakarere ka\b/g, "").replace(/\s+/g, " ").trim();
+    .replace(/\bdistrict\b/g, "").replace(/\bakarere ka\b/g, "").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
 }
 
 export default function RwandaFacilitiesMap() {
@@ -113,15 +113,19 @@ export default function RwandaFacilitiesMap() {
   }, []);
 
   const filtered = useMemo(() => {
-    const term = query.trim().toLocaleLowerCase();
+    const term = normalizeText(query);
+    const selectedDistrict = normalizeText(district);
     return facilities.filter((item) => {
-      const matchesDistrict = district === "Akarere kose" || normalizeDistrict(item.district) === normalizeDistrict(district);
+      const itemDistrict = normalizeText(item.district || "");
+      const matchesDistrict = district === "Akarere kose" || itemDistrict === selectedDistrict ||
+        itemDistrict.includes(selectedDistrict) || (itemDistrict.length > 2 && selectedDistrict.includes(itemDistrict));
+      const category = normalizeText(item.category || item.type || "");
       const matchesKind = facilityKind === "Byose" ||
-        (facilityKind === "Ibitaro by'Akarere" && item.category === "Ibitaro by'Akarere") ||
-        (facilityKind === "Ibigo bifite serivisi za mental health" && item.category === "Ikigo gitanga serivisi za mental health") ||
-        (facilityKind === "Ibigo nderabuzima" && item.category === "Ikigo nderabuzima");
-      const text = [item.name, item.type, item.district, item.province, item.sector, item.cell].join(" ").toLocaleLowerCase();
-      return matchesDistrict && matchesKind && (!term || text.includes(term));
+        (facilityKind === "Ibitaro by'Akarere" && category.includes("ibitaro by akarere")) ||
+        (facilityKind === "Ibigo bifite serivisi za mental health" && category.includes("mental health")) ||
+        (facilityKind === "Ibigo nderabuzima" && (category.includes("ikigo nderabuzima") || category.includes("health centre") || category.includes("health center")));
+      const searchable = normalizeText([item.name, item.type, item.category, item.district, item.province, item.sector, item.cell].join(" "));
+      return matchesDistrict && matchesKind && (!term || searchable.includes(term));
     });
   }, [facilities, query, district, facilityKind]);
 

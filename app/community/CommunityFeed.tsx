@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
+import { useLanguage } from "../components/Language";
 import { createClient } from "@/lib/supabase/client";
 
 type Post = {
@@ -22,6 +23,8 @@ const reportReasons = [
 ];
 
 export default function CommunityFeed() {
+  const { lang } = useLanguage();
+  const t = (rw: string, en: string, fr: string) => lang === "en" ? en : lang === "fr" ? fr : rw;
   const [posts, setPosts] = useState<Post[]>([]);
   const [userId, setUserId] = useState<string | null>(null);
   const [body, setBody] = useState("");
@@ -113,9 +116,9 @@ export default function CommunityFeed() {
   return (
     <section className="mt-12" aria-labelledby="community-feed-title">
       <div className="rounded-3xl border border-[#D1F4F2] bg-white p-5 shadow-sm sm:p-7">
-        <p className="text-xs font-extrabold uppercase tracking-widest text-[#2A9D8F]">Ibiganiro by'abanyamuryango</p>
-        <h2 id="community-feed-title" className="mt-2 text-2xl font-black">Sangiza abandi ibitekerezo byawe</h2>
-        <p className="mt-2 text-sm leading-6 text-gray-600">Andika icyo wifuza gusangiza abandi. Ntushyiremo amazina yawe bwite, telefone, aderesi cyangwa amakuru y'undi muntu.</p>
+        <p className="text-xs font-extrabold uppercase tracking-widest text-[#2A9D8F]">{t("Ibiganiro by'abanyamuryango","Community discussions","Discussions communautaires")}</p>
+        <h2 id="community-feed-title" className="mt-2 text-2xl font-black">{t("Sangiza abandi ibitekerezo byawe","Share your thoughts","Partagez vos réflexions")}</h2>
+        <p className="mt-2 text-sm leading-6 text-gray-600">{t("Andika icyo wifuza gusangiza abandi. Ntushyiremo amazina yawe bwite, telefone, aderesi cyangwa amakuru y'undi muntu.","Write what you want to share. Do not include names, phone numbers, addresses or anyone's personal information.","Écrivez ce que vous souhaitez partager. N’incluez pas de noms, numéros, adresses ou informations personnelles.")}</p>
 
         {userId ? (
           <form onSubmit={submitPost} className="mt-5 space-y-3">
@@ -129,13 +132,13 @@ export default function CommunityFeed() {
                 </select>
               </label>
               <span className="text-xs text-gray-500">{body.length}/2000</span>
-              <button disabled={sending || !body.trim()} className="rounded-xl bg-[#264653] px-5 py-3 text-sm font-bold text-white disabled:opacity-50">{sending ? "Birimo koherezwa..." : "Ohereza igitekerezo"}</button>
+              <button disabled={sending || !body.trim()} className="rounded-xl bg-[#264653] px-5 py-3 text-sm font-bold text-white disabled:opacity-50">{sending ? t("Birimo koherezwa...","Sending...","Envoi...") : t("Ohereza igitekerezo","Submit post","Publier")}</button>
             </div>
           </form>
         ) : (
           <div className="mt-5 rounded-2xl bg-[#F5FFFE] p-5">
-            <p className="text-sm text-gray-700">Kugira ngo usangize abandi igitekerezo, banza winjire cyangwa ufungure konti.</p>
-            <div className="mt-3 flex flex-wrap gap-3"><Link href="/login" className="rounded-xl bg-[#264653] px-4 py-2.5 text-sm font-bold text-white">Injira</Link><Link href="/signup" className="rounded-xl border border-[#2A9D8F] px-4 py-2.5 text-sm font-bold text-[#264653]">Fungura konti</Link></div>
+            <p className="text-sm text-gray-700">{t("Kugira ngo usangize abandi igitekerezo, banza winjire cyangwa ufungure konti.","Sign in or create an account to share a post.","Connectez-vous ou créez un compte pour publier.")}</p>
+            <div className="mt-3 flex flex-wrap gap-3"><Link href="/login" className="rounded-xl bg-[#264653] px-4 py-2.5 text-sm font-bold text-white">{t("Injira","Sign in","Connexion")}</Link><Link href="/signup" className="rounded-xl border border-[#2A9D8F] px-4 py-2.5 text-sm font-bold text-[#264653]">{t("Fungura konti","Sign up","Créer un compte")}</Link></div>
           </div>
         )}
 
@@ -152,12 +155,12 @@ export default function CommunityFeed() {
       )}
 
       <div className="mt-8 flex items-end justify-between gap-3">
-        <div><p className="text-xs font-extrabold uppercase tracking-widest text-[#2A9D8F]">Umuryango</p><h2 className="mt-1 text-2xl font-black">Ibiganiro byemejwe</h2></div>
-        <button type="button" onClick={() => void loadFeed()} className="rounded-lg border border-[#2A9D8F] px-3 py-2 text-xs font-bold text-[#264653]">Ongera urebe</button>
+        <div><p className="text-xs font-extrabold uppercase tracking-widest text-[#2A9D8F]">{t("Umuryango","Community","Communauté")}</p><h2 className="mt-1 text-2xl font-black">{t("Ibiganiro byemejwe","Approved discussions","Discussions approuvées")}</h2></div>
+        <button type="button" onClick={() => void loadFeed()} className="rounded-lg border border-[#2A9D8F] px-3 py-2 text-xs font-bold text-[#264653]">{t("Ongera urebe","Refresh","Actualiser")}</button>
       </div>
 
-      {loading ? <p className="mt-4 rounded-2xl bg-white p-6 text-sm text-gray-600">Turimo gufungura ibiganiro...</p> :
-        approved.length === 0 ? <p className="mt-4 rounded-2xl border border-[#D1F4F2] bg-white p-6 text-sm text-gray-600">Nta biganiro byemejwe birashyirwaho. Ushobora gutanga igitekerezo cya mbere.</p> :
+      {loading ? <p className="mt-4 rounded-2xl bg-white p-6 text-sm text-gray-600">{t("Turimo gufungura ibiganiro...","Loading discussions...","Chargement...")}</p> :
+        approved.length === 0 ? <p className="mt-4 rounded-2xl border border-[#D1F4F2] bg-white p-6 text-sm text-gray-600">{t("Nta biganiro byemejwe birashyirwaho. Ushobora gutanga igitekerezo cya mbere.","No approved posts yet. You can submit the first one.","Aucune publication approuvée pour le moment.")}</p> :
         <div className="mt-4 grid gap-4">
           {approved.map((post) => (
             <article key={post.id} className="rounded-2xl border border-[#D1F4F2] bg-white p-5 shadow-sm">
@@ -167,10 +170,10 @@ export default function CommunityFeed() {
                 {reporting === post.id ? (
                   <div className="flex flex-wrap items-center gap-2">
                     <select value={reportReason} onChange={(event) => setReportReason(event.target.value)} className="min-w-0 flex-1 rounded-lg border border-[#D1F4F2] px-3 py-2 text-sm">{reportReasons.map((reason) => <option key={reason}>{reason}</option>)}</select>
-                    <button type="button" onClick={() => void submitReport(post.id)} className="rounded-lg bg-[#264653] px-3 py-2 text-xs font-bold text-white">Ohereza raporo</button>
-                    <button type="button" onClick={() => setReporting(null)} className="rounded-lg border px-3 py-2 text-xs">Reka</button>
+                    <button type="button" onClick={() => void submitReport(post.id)} className="rounded-lg bg-[#264653] px-3 py-2 text-xs font-bold text-white">{t("Ohereza raporo","Submit report","Envoyer le signalement")}</button>
+                    <button type="button" onClick={() => setReporting(null)} className="rounded-lg border px-3 py-2 text-xs">{t("Reka","Cancel","Annuler")}</button>
                   </div>
-                ) : <button type="button" onClick={() => setReporting(post.id)} className="text-xs font-bold text-gray-500 underline">Tanga raporo kuri iki gitekerezo</button>}
+                ) : <button type="button" onClick={() => setReporting(post.id)} className="text-xs font-bold text-gray-500 underline">{t("Tanga raporo kuri iki gitekerezo","Report this post","Signaler cette publication")}</button>}
               </div>
             </article>
           ))}

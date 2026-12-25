@@ -38,9 +38,9 @@ export async function GET() {
       const classification = (type + " " + String(p.layer ?? "")).toLocaleLowerCase();
       const searchableName = name.toLocaleLowerCase();
 
-      const isDistrictHospital = classification.includes("district hospital");
+      const isDistrictHospital = classification.includes("district hospital") || classification.includes("districts hospitals");
       const isReferralOrProvincial = classification.includes("referral") || classification.includes("reference") || classification.includes("provincial") || classification.includes("teaching hospital");
-      const isHealthCentre = classification.includes("health center") || classification.includes("health centre");
+      const isHealthCentre = classification.includes("health center") || classification.includes("health centre") || classification.includes("health post") || classification.includes("family health");
       const isSpecialistMentalHealth = /mental|neuropsychi|psychotherapeut|caraes|isange|icyizere/i.test(searchableName + " " + classification);
       const isRbcMentalHealthProvider = /chuk|chub|butare university|kigali university teaching|rwanda military|kibungo|kibuye|ruhengeri/i.test(searchableName);
       if (!name || !(isDistrictHospital || isReferralOrProvincial || isHealthCentre || isSpecialistMentalHealth || isRbcMentalHealthProvider)) return [];

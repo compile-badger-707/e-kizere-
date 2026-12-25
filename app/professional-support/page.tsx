@@ -38,7 +38,7 @@ export default function ProfessionalSupportPage() {
             <h1 className="mt-4 text-4xl font-black leading-tight md:text-5xl">Professional Support</h1>
             <p className="mt-5 text-lg leading-8">Shaka inzira zo kugera ku bufasha bw'abakozi n'inzego zibifitiye ubumenyi. E-Kizere ishyira imbere ubufasha bwizewe, kubaha ibanga no kurinda umutekano w'abagana serivisi.</p>
           </div>
-          <PhotoBanner src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1600&q=85" alt="Umujyanama ateze amatwi umuntu mu biro" credit="Unsplash" creditHref="https://unsplash.com/license" />
+          <PhotoBanner src="https://images.unsplash.com/photo-1758273241078-8eec353836be?auto=format&fit=crop&w=1600&q=85" alt="Umujyanama ateze amatwi umukobwa mu kiganiro" credit="Vitaly Gariev / Unsplash" creditHref="https://unsplash.com/photos/two-women-talking-in-a-therapy-session-rG5elqddGzo" />
         </div>
       </section>
       <section className="mx-auto max-w-6xl px-5 py-12">

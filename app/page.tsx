@@ -111,14 +111,7 @@ export default function HomePage() {
         <a href="#services" className="mt-6 inline-flex rounded-xl bg-kizere-teal px-6 py-3 font-extrabold text-white shadow transition hover:bg-kizere-deep">{tr("Menya serivisi zacu")}</a>
       </section>
 
-      <footer className="bg-[#062B38] px-5 py-10 text-white">
-        <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-3">
-          <div><a href="/" className="text-2xl font-black">♡ E-Kizere</a><p className="mt-3 max-w-sm text-sm leading-6 text-slate-300">{tr("Ubufasha, kumva n'icyizere. Ahantu ho gushakira amakuru n'inzira z'ubufasha mu Rwanda.")}</p></div>
-          <div><h3 className="font-extrabold">{tr("Imiyoboro")}</h3><div className="mt-3 grid gap-2 text-sm text-slate-300"><a href="/her">E-Kizere HER</a><a href="/help-map">Help Map</a><a href="/learning">{t("Learning Center","Learning Center","Centre d’apprentissage")}</a></div></div>
-          <div><h3 className="font-extrabold">{tr("Icyitonderwa cy'umutekano")}</h3><p className="mt-3 text-sm leading-6 text-slate-300">{tr("E-Kizere ntisimbura inzobere cyangwa ubutabazi bwihutirwa. Niba uri mu kaga aka kanya, shakisha ahantu hatekanye kandi wegere umuntu wizeye cyangwa inzego z'ubutabazi.")}</p></div>
-        </div>
-        <div className="mx-auto mt-8 max-w-7xl border-t border-white/15 pt-5 text-xs text-slate-400">© {new Date().getFullYear()} E-Kizere. Icyizere gitangirira hano.</div>
-      </footer>
+
     </main>
   );
 }

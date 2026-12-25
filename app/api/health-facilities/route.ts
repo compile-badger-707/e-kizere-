@@ -5,7 +5,7 @@ export const revalidate = 43200;
 // National Rwanda public health-facility dataset maintained by RBC.
 // The previous bug_Health_facilities service is a Bugesera-only project.
 const GIS_BASE =
-  "https://www.gis.rbc.gov.rw/server/rest/services/Public_Health_Facilities_Mapping1_MIL1/MapServer";
+  "https://gis.rbc.gov.rw/server/rest/services/Public_Health_Facilities_Mapping1_MIL1/MapServer";
 
 type LayerConfig = {
   id: number;
@@ -57,7 +57,13 @@ async function fetchLayer(config: LayerConfig) {
       throw new Error(`RBC GIS layer ${config.id} returned ${response.status}`);
     }
 
-    const data = await response.json();
+    const responseText = await response.text();
+    let data: any;
+    try {
+      data = JSON.parse(responseText);
+    } catch {
+      throw new Error(`RBC GIS layer ${config.id} did not return valid JSON`);
+    }
     if (data.error) {
       throw new Error(data.error.message || `RBC GIS layer ${config.id} query failed`);
     }

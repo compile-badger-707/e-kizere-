@@ -187,12 +187,12 @@ export default function RwandaFacilitiesMap() {
         </div>
         <label className="text-sm font-bold text-[#264653]">Akarere
           <select value={district} onChange={(e) => { setDistrict(e.target.value); setSelected(null); }} className="mt-2 w-full rounded-xl border border-[#D1F4F2] bg-white px-4 py-3">
-            <option>{t("Akarere kose","All districts","Tous les districts")}</option>{districts.map((name) => <option key={name}>{name}</option>)}
+            <option value={"Akarere kose"}>{t("Akarere kose","All districts","Tous les districts")}</option>{districts.map((name) => <option key={name}>{name}</option>)}
           </select>
         </label>
         <label className="text-sm font-bold text-[#264653]">Ubwoko bw’ikigo
           <select value={facilityKind} onChange={(e) => { setFacilityKind(e.target.value); setSelected(null); }} className="mt-2 w-full rounded-xl border border-[#D1F4F2] bg-white px-4 py-3">
-            <option>{t("Byose","All","Tout")}</option><option>{t("Ibitaro by'Akarere","District hospitals","Hôpitaux de district")}</option><option>{t("Ibigo bifite serivisi za mental health","Mental health services","Services de santé mentale")}</option><option>{t("Ibigo nderabuzima","Health centres","Centres de santé")}</option>
+            <option value={"Byose"}>{t("Byose","All","Tout")}</option><option value={"Ibitaro by'Akarere"}>{t("Ibitaro by'Akarere","District hospitals","Hôpitaux de district")}</option><option value={"Ibigo bifite serivisi za mental health"}>{t("Ibigo bifite serivisi za mental health","Mental health services","Services de santé mentale")}</option><option value={"Ibigo nderabuzima"}>{t("Ibigo nderabuzima","Health centres","Centres de santé")}</option>
           </select>
         </label>
       </div>

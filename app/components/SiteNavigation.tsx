@@ -25,7 +25,7 @@ export default function SiteNavigation() {
     <header className="sticky top-0 z-50 border-b border-[#D1F4F2] bg-[#F5FFFE]/95 shadow-sm backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <Link href="/" className="shrink-0 text-xl font-black tracking-tight text-[#264653]">
-          <span className="mr-2 inline-grid h-9 w-9 place-items-center rounded-xl bg-[#2A9D8F] text-white">♡</span>
+          <img src="/images/log.png" alt="" className="mr-2 inline-block h-10 w-10 rounded-lg object-contain"/>
           E-Kizere
         </Link>
 

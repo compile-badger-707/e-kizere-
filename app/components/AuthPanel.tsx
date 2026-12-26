@@ -1,0 +1,198 @@
+"use client";
+
+import Link from "next/link";
+import { useState, type FormEvent } from "react";
+import { useLanguage } from "./Language";
+import { createClient } from "@/lib/supabase/client";
+
+type Props = { mode: "login" | "signup" };
+
+export default function AuthPanel({ mode }: Props) {
+  const isLogin = mode === "login";
+  const { lang } = useLanguage();
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const copy = {
+    rw: {
+      login: "Injira", signup: "Iyandikishe", welcome: "URAKAZA NEZA!",
+      back: "ONGERA KUGARUKA!", loginTitle: "Injira muri konti yawe",
+      signupTitle: "Fungura konti yawe", intro: "Ahantu hatekanye ho gutangirira urugendo rwo kongera kugira icyizere.",
+      name: "Amazina", email: "Email", password: "Ijambo ry'ibanga",
+      noAccount: "Nta konti ufite?", haveAccount: "Usanzwe ufite konti?",
+      switchSignup: "Iyandikishe", switchLogin: "Injira hano",
+      privacy: "Ibanga ryawe ni ingenzi. Amakuru yawe ararinzwe.",
+      loadingLogin: "Turimo kukwinjiza...", loadingSignup: "Turimo gukora konti...",
+      success: "Reba muri email yawe wemeze konti yawe.",
+      forgot: "Wibagiwe ijambo ry'ibanga?"
+    },
+    en: {
+      login: "Log in", signup: "Sign up", welcome: "WELCOME!",
+      back: "WELCOME BACK!", loginTitle: "Log in to your account",
+      signupTitle: "Create your account", intro: "A safe place to begin your journey toward hope and wellbeing.",
+      name: "Full name", email: "Email address", password: "Password",
+      noAccount: "Don't have an account?", haveAccount: "Already have an account?",
+      switchSignup: "Sign up", switchLogin: "Log in here",
+      privacy: "Your privacy matters. Your information is protected.",
+      loadingLogin: "Signing you in...", loadingSignup: "Creating account...",
+      success: "Check your email to confirm your account.",
+      forgot: "Forgot password?"
+    },
+    fr: {
+      login: "Connexion", signup: "S'inscrire", welcome: "BIENVENUE !",
+      back: "HEUREUX DE VOUS REVOIR !", loginTitle: "Connectez-vous à votre compte",
+      signupTitle: "Créez votre compte", intro: "Un espace sûr pour commencer votre chemin vers l'espoir et le bien-être.",
+      name: "Nom complet", email: "Adresse e-mail", password: "Mot de passe",
+      noAccount: "Pas encore de compte ?", haveAccount: "Vous avez déjà un compte ?",
+      switchSignup: "S'inscrire", switchLogin: "Se connecter",
+      privacy: "Votre confidentialité compte. Vos informations sont protégées.",
+      loadingLogin: "Connexion en cours...", loadingSignup: "Création du compte...",
+      success: "Consultez votre e-mail pour confirmer votre compte.",
+      forgot: "Mot de passe oublié ?"
+    }
+  }[lang];
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setLoading(true);
+    setMessage("");
+    try {
+      const supabase = createClient();
+      if (isLogin) {
+        const { error } = await supabase.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        window.location.assign("/dashboard");
+      } else {
+        const { error } = await supabase.auth.signUp({
+          email,
+          password,
+          options: {
+            data: { display_name: name, full_name: name },
+            emailRedirectTo: window.location.origin + "/auth/confirm"
+          }
+        });
+        if (error) throw error;
+        setMessage(copy.success);
+      }
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Habaye ikibazo. Ongera ugerageze.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <main className={`auth-page ${isLogin ? "auth-login" : "auth-signup"}`}>
+      <div className="auth-orb auth-orb-one" />
+      <div className="auth-orb auth-orb-two" />
+      <Link href="/" className="auth-brand"><span className="auth-brand-mark">♡</span> E-Kizere</Link>
+      <section className="auth-card" aria-label={isLogin ? "Login" : "Sign up"}>
+        <div className="auth-welcome">
+          <div className="auth-welcome-content">
+            <span className="auth-small-label">UBUFASHA N'IKIZERE</span>
+            <h2>{isLogin ? copy.back : copy.welcome}</h2>
+            <p>{copy.intro}</p>
+            <span className="auth-welcome-line" />
+          </div>
+        </div>
+        <div className="auth-form-side">
+          <div className="auth-form-inner">
+            <div className="auth-mobile-brand">♡ E-Kizere</div>
+            <span className="auth-eyebrow">{isLogin ? "YOUR SAFE SPACE" : "START YOUR JOURNEY"}</span>
+            <h1>{isLogin ? copy.loginTitle : copy.signupTitle}</h1>
+            <p className="auth-subtitle">{copy.privacy}</p>
+            <form onSubmit={handleSubmit} className="auth-form">
+              {!isLogin && (
+                <label>{copy.name}
+                  <span className="auth-input-wrap"><span aria-hidden="true">♙</span><input required minLength={2} autoComplete="name" value={name} onChange={e => setName(e.target.value)} placeholder={copy.name} /></span>
+                </label>
+              )}
+              <label>{copy.email}
+                <span className="auth-input-wrap"><span aria-hidden="true">✉</span><input required type="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="name@example.com" /></span>
+              </label>
+              <label>{copy.password}
+                <span className="auth-input-wrap"><span aria-hidden="true">♙</span><input required minLength={isLogin ? 1 : 8} type="password" autoComplete={isLogin ? "current-password" : "new-password"} value={password} onChange={e => setPassword(e.target.value)} placeholder={isLogin ? "••••••••" : "At least 8 characters"} /></span>
+              </label>
+              {isLogin && <div className="auth-forgot"><span /> <span>{copy.forgot}</span></div>}
+              {message && <p role={isLogin ? "alert" : "status"} className="auth-message">{message}</p>}
+              <button className="auth-submit" disabled={loading}>{loading ? (isLogin ? copy.loadingLogin : copy.loadingSignup) : (isLogin ? copy.login : copy.signup)} <span>→</span></button>
+            </form>
+            <p className="auth-switch">
+              {isLogin ? copy.noAccount : copy.haveAccount}{" "}
+              <Link href={isLogin ? "/signup" : "/login"}>{isLogin ? copy.switchSignup : copy.switchLogin}</Link>
+            </p>
+            <p className="auth-bottom-note">🔒 {copy.privacy}</p>
+          </div>
+        </div>
+      </section>
+      <p className="auth-footer">© {new Date().getFullYear()} E-Kizere · UBUFASHA N'IKIZERE</p>
+      <style jsx global>{`
+        body:has(.auth-page) { background: #264653; }
+        body:has(.auth-page) > header, body:has(.auth-page) footer { display: none !important; }
+        .auth-page { --aqua:#74D3CE; --mint:#D1F4F2; --pale:#F5FFFE; --deep:#264653; --teal:#2A9D8F; min-height:100vh; padding:76px 24px 48px; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; isolation:isolate; background:radial-gradient(circle at 12% 15%,rgba(116,211,206,.18),transparent 28%),radial-gradient(circle at 88% 85%,rgba(42,157,143,.2),transparent 28%),#172c3b; font-family:Arial,Helvetica,sans-serif; }
+        .auth-page * { box-sizing:border-box; }
+        .auth-orb { position:absolute; border:1px solid rgba(209,244,242,.14); border-radius:50%; z-index:-1; }
+        .auth-orb-one { width:420px;height:420px;top:-220px;left:-120px; }
+        .auth-orb-two { width:560px;height:560px;bottom:-370px;right:-170px; }
+        .auth-brand { position:absolute;top:26px;left:max(28px,calc((100% - 1080px)/2));color:#F5FFFE;font-size:22px;font-weight:900;letter-spacing:-.7px;display:flex;align-items:center;gap:9px; }
+        .auth-brand-mark { width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#2A9D8F;color:white;font-size:24px; }
+        .auth-card { width:min(100%,900px);min-height:510px;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden;border-radius:22px;background:#F5FFFE;border:1px solid rgba(116,211,206,.8);box-shadow:0 0 0 1px rgba(116,211,206,.12),0 18px 65px rgba(0,0,0,.35),0 0 28px rgba(42,157,143,.28);animation:auth-rise .65s ease both; }
+        .auth-welcome { position:relative;display:flex;align-items:center;padding:54px 42px;color:#F5FFFE;background:linear-gradient(135deg,#2A9D8F 0%,#74D3CE 100%); }
+        .auth-welcome:after { content:"";position:absolute;inset:0;background:#172c3b;clip-path:polygon(100% 0,100% 100%,0 100%); }
+        .auth-signup .auth-welcome:after { clip-path:polygon(0 0,100% 0,0 100%); }
+        .auth-welcome-content { position:relative;z-index:1;max-width:280px; }
+        .auth-small-label,.auth-eyebrow { font-size:10px;font-weight:800;letter-spacing:2.4px;opacity:.82; }
+        .auth-welcome h2 { margin:14px 0 12px;font-size:clamp(27px,4vw,39px);line-height:1.12;font-weight:900;letter-spacing:-1.2px; }
+        .auth-welcome p { max-width:255px;font-size:13px;line-height:1.7;color:rgba(245,255,254,.9); }
+        .auth-welcome-line { display:block;width:48px;height:4px;border-radius:8px;background:#F5FFFE;margin-top:25px; }
+        .auth-form-side { display:flex;align-items:center;justify-content:center;padding:48px 46px;background:#172c3b;color:#F5FFFE; }
+        .auth-form-inner { width:100%;max-width:330px; }
+        .auth-form-inner h1 { margin:12px 0 9px;font-size:27px;line-height:1.15;font-weight:850;letter-spacing:-.8px;color:#F5FFFE; }
+        .auth-eyebrow { color:#74D3CE;font-size:9px; }
+        .auth-subtitle { margin:0;color:#a9c3c8;font-size:12px;line-height:1.6; }
+        .auth-form { display:grid;gap:16px;margin-top:27px; }
+        .auth-form label { display:grid;gap:7px;color:#d1e6e5;font-size:11px;font-weight:700;letter-spacing:.2px; }
+        .auth-input-wrap { height:43px;display:flex;align-items:center;gap:11px;padding:0 13px;border:1px solid rgba(116,211,206,.38);border-radius:9px;background:rgba(245,255,254,.055);transition:border-color .2s,box-shadow .2s,background .2s; }
+        .auth-input-wrap:focus-within { border-color:#74D3CE;background:rgba(116,211,206,.09);box-shadow:0 0 0 3px rgba(116,211,206,.1); }
+        .auth-input-wrap>span { color:#74D3CE;font-size:15px; }
+        .auth-input-wrap input { width:100%;min-width:0;border:0;outline:0;background:transparent;color:#F5FFFE;font-size:12px; }
+        .auth-input-wrap input::placeholder { color:#78949a; }
+        .auth-forgot { display:flex;justify-content:flex-end;margin-top:-8px;color:#74D3CE;font-size:10px; }
+        .auth-submit { min-height:43px;padding:0 17px;display:flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:30px;background:linear-gradient(90deg,#2A9D8F,#74D3CE);color:#17333d;font-size:12px;font-weight:900;letter-spacing:.4px;cursor:pointer;box-shadow:0 5px 18px rgba(42,157,143,.25);transition:transform .2s,filter .2s; }
+        .auth-submit:hover { transform:translateY(-2px);filter:brightness(1.06); }
+        .auth-submit:disabled { opacity:.65;cursor:wait;transform:none; }
+        .auth-submit span { font-size:17px; }
+        .auth-message { margin:0;padding:10px 12px;border-radius:8px;background:rgba(116,211,206,.13);color:#baf4ed;font-size:11px;line-height:1.5; }
+        .auth-switch { margin:20px 0 0;text-align:center;color:#a9c3c8;font-size:11px; }
+        .auth-switch a { color:#74D3CE;font-weight:800;text-decoration:underline;text-underline-offset:3px; }
+        .auth-bottom-note { margin:20px 0 0;text-align:center;color:#78949a;font-size:9px;line-height:1.5; }
+        .auth-mobile-brand { display:none; }
+        .auth-footer { position:absolute;bottom:13px;left:0;right:0;text-align:center;color:rgba(209,244,242,.45);font-size:10px;letter-spacing:1px; }
+        @keyframes auth-rise { from {opacity:0;transform:translateY(18px) scale(.985)} to {opacity:1;transform:translateY(0) scale(1)} }
+        @media(max-width:650px) {
+          .auth-page { min-height:100svh;padding:76px 16px 52px;align-items:center; }
+          .auth-brand { top:20px;left:20px;font-size:20px; }
+          .auth-card { max-width:420px;min-height:0;grid-template-columns:1fr;border-radius:18px; }
+          .auth-welcome { min-height:120px;padding:23px 25px; }
+          .auth-welcome:after { clip-path:polygon(0 0,100% 0,100% 74%,0 100%); }
+          .auth-signup .auth-welcome:after { clip-path:polygon(0 0,100% 0,100% 100%,0 75%); }
+          .auth-welcome-content { max-width:100%; }
+          .auth-small-label { font-size:8px; }
+          .auth-welcome h2 { margin:7px 0 0;font-size:23px; }
+          .auth-welcome p,.auth-welcome-line { display:none; }
+          .auth-form-side { padding:27px 24px 30px; }
+          .auth-form-inner { max-width:100%; }
+          .auth-mobile-brand { display:none; }
+          .auth-form-inner h1 { font-size:24px; }
+          .auth-form { gap:13px;margin-top:21px; }
+          .auth-input-wrap { height:45px; }
+          .auth-footer { bottom:13px;font-size:8px; }
+        }
+        @media(prefers-reduced-motion:reduce) { .auth-card { animation:none; } .auth-submit { transition:none; } }
+      `}</style>
+    </main>
+  );
+}

@@ -46,7 +46,7 @@ export default function HomePage() {
     <div className="ek-visual-stage" aria-label="Abstract illustration representing connection, care and hope">
       <div className="ek-orbit ek-orbit-a" /><div className="ek-orbit ek-orbit-b" />
       <div className="ek-core"><div className="ek-core-inner"><span className="ek-core-mark">e</span><span className="ek-core-name">E-Kizere</span><span className="ek-core-caption">{t("UBUFASHA · ICYIZERE","SUPPORT · HOPE","SOUTIEN · ESPOIR")}</span></div></div>
-      <div className="ek-float-card ek-card-top"><span className="ek-card-icon">♡</span><span><strong>{t("Ur escuchwa","You are heard","Vous êtes écouté")}</strong><small>{t("Umwanya wo kwisanzura","A space to feel safe","Un espace de confiance")}</small></span></div>
+      <div className="ek-float-card ek-card-top"><span className="ek-card-icon">♡</span><span><strong>{t("Urakumvwa","You are heard","Vous êtes écouté")}</strong><small>{t("Umwanya wo kwisanzura","A space to feel safe","Un espace de confiance")}</small></span></div>
       <div className="ek-float-card ek-card-bottom"><span className="ek-card-icon">✧</span><span><strong>{t("Intambwe imwe icyarimwe","One step at a time","Un pas à la fois")}</strong><small>{t("Icyizere kirakura","Hope can grow","L’espoir grandit")}</small></span></div>
     </div>
   </div>

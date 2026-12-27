@@ -34,6 +34,7 @@ export default function RwandaFacilitiesMap() {
   const [facilityKind, setFacilityKind] = useState("Byose");
   const [selected, setSelected] = useState<Facility | null>(null);
   const [loading, setLoading] = useState(true);
+  const [retryCount, setRetryCount] = useState(0);
   const [mapReady, setMapReady] = useState(false);
   const [error, setError] = useState("");
   const [coordinatesCopied, setCoordinatesCopied] = useState(false);
@@ -51,23 +52,45 @@ export default function RwandaFacilitiesMap() {
 
   useEffect(() => {
     let cancelled = false;
-    fetch("/api/health-facilities")
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 35000);
+
+    setLoading(true);
+    setError("");
+
+    fetch("/api/health-facilities", { signal: controller.signal })
       .then(async (response) => {
         const responseText = await response.text();
         let data: any;
         try {
           data = JSON.parse(responseText);
         } catch {
-          throw new Error("Seriveri ntiyagaruye amakuru asomeka. Ongera ugerageze nyuma.");
+          throw new Error("Seriveri ntiyagaruye amakuru asomeka. Ongera ugerageze.");
         }
         if (!response.ok) throw new Error(data.error || "Ntibyashobotse kubona amakuru.");
         return data;
       })
-      .then((data) => { if (!cancelled) setFacilities(data.facilities ?? []); })
-      .catch((err) => { if (!cancelled) setError(err instanceof Error ? err.message : "Habaye ikibazo."); })
-      .finally(() => { if (!cancelled) setLoading(false); });
-    return () => { cancelled = true; };
-  }, []);
+      .then((data) => {
+        if (!cancelled) setFacilities(Array.isArray(data.facilities) ? data.facilities : []);
+      })
+      .catch((err) => {
+        if (!cancelled) {
+          setError(err instanceof Error && err.name === "AbortError"
+            ? "Gushaka amakuru byarenze igihe cyateganyijwe. Ongera ugerageze."
+            : err instanceof Error ? err.message : "Habaye ikibazo.");
+        }
+      })
+      .finally(() => {
+        window.clearTimeout(timeout);
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timeout);
+      controller.abort();
+    };
+  }, [retryCount]);
 
   useEffect(() => {
     if (!mapElement.current) return;
@@ -209,8 +232,22 @@ export default function RwandaFacilitiesMap() {
         </label>
       </div>
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-sm">
-        <p className="font-bold text-[#264653]" aria-live="polite">{loading ? "Turimo gushaka ibigo..." : filtered.length + " bigo byabonetse"}</p>
-        <button type="button" onClick={resetMap} className="rounded-full border border-[#2A9D8F] px-4 py-2 font-bold text-[#264653] hover:bg-[#F5FFFE]">{t("Subiza ku ntangiriro","Reset map","Réinitialiser la carte")}</button>
+        <p className="inline-flex min-h-8 items-center gap-2 font-bold text-[#264653]" aria-live="polite" aria-atomic="true">
+          {loading ? (
+            <>
+              <span aria-hidden="true" className="h-4 w-4 animate-spin rounded-full border-2 border-[#D1F4F2] border-t-[#2A9D8F]" />
+              <span>{t("Turimo gushaka ibigo...","Searching for facilities...","Recherche des établissements...")}</span>
+            </>
+          ) : error ? (
+            t("Ntibyashobotse kubona ibigo.","Could not load facilities.","Impossible de charger les établissements.")
+          ) : (
+            t(`${filtered.length} bigo byabonetse`, `${filtered.length} facilities found`, `${filtered.length} établissements trouvés`)
+          )}
+        </p>
+        <div className="flex flex-wrap gap-2">
+          {error && !loading && <button type="button" onClick={() => setRetryCount((count) => count + 1)} className="rounded-full bg-[#2A9D8F] px-4 py-2 font-bold text-white hover:bg-[#264653]">{t("Ongera ugerageze","Try again","Réessayer")}</button>}
+          <button type="button" onClick={resetMap} className="rounded-full border border-[#2A9D8F] px-4 py-2 font-bold text-[#264653] hover:bg-[#F5FFFE]">{t("Subiza ku ntangiriro","Reset map","Réinitialiser la carte")}</button>
+        </div>
       </div>
       {error && <p role="alert" className="mt-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-950">{error}</p>}
       <div className="mt-4 overflow-hidden rounded-2xl border border-[#D1F4F2]">

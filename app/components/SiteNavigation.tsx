@@ -36,13 +36,13 @@ export default function SiteNavigation() {
         <nav aria-label="Main navigation" className="hidden items-center gap-1 xl:flex">
           {pillarLinks.map((item) => (
             <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined}
-              className={`rounded-full px-3 py-2 text-[12px] font-bold transition-colors hover:bg-[#D1F4F2] hover:text-[#176E67] ${pathname === item.href ? "bg-[#D1F4F2] text-[#176E67]" : "text-[#527078]"}`}>
+              className={`rounded-full px-3 py-2 text-[12px] font-bold transition-colors hover:bg-[#D1F4F2] hover:text-[#176E67] ${(pathname === item.href || pathname.startsWith(item.href + "/")) ? "bg-[#D1F4F2] text-[#176E67]" : "text-[#527078]"}`}>
               {item.labels[languageIndex]}
             </Link>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 sm:flex">
+        <div className="hidden items-center gap-3 xl:flex">
           <LanguageSelect />
           <Link href="/login" className="rounded-full px-4 py-2.5 text-sm font-bold text-[#264653] transition hover:bg-[#D1F4F2]">
             {lang === "en" ? "Log in" : lang === "fr" ? "Connexion" : "Injira"}
@@ -52,7 +52,7 @@ export default function SiteNavigation() {
           </Link>
         </div>
 
-        <div className="flex items-center gap-2 sm:hidden">
+        <div className="flex items-center gap-2 xl:hidden">
           <LanguageSelect />
           <button type="button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen}
             onClick={() => setMenuOpen((open) => !open)}
@@ -63,11 +63,11 @@ export default function SiteNavigation() {
       </div>
 
       {menuOpen && (
-        <div className="border-t border-[#D1F4F2] bg-white px-4 pb-5 pt-3 shadow-xl sm:hidden">
+        <div className="border-t border-[#D1F4F2] bg-white px-4 pb-5 pt-3 shadow-xl xl:hidden">
           <nav aria-label="Mobile navigation" className="mx-auto grid max-w-7xl gap-1">
             {pillarLinks.map((item) => (
               <Link key={item.href} href={item.href} onClick={() => setMenuOpen(false)}
-                className={`rounded-xl px-4 py-3 text-sm font-bold transition ${pathname === item.href ? "bg-[#D1F4F2] text-[#176E67]" : "text-[#264653] hover:bg-[#F5FFFE]"}`}>
+                className={`rounded-xl px-4 py-3 text-sm font-bold transition ${(pathname === item.href || pathname.startsWith(item.href + "/")) ? "bg-[#D1F4F2] text-[#176E67]" : "text-[#264653] hover:bg-[#F5FFFE]"}`}>
                 {item.labels[languageIndex]} <span className="float-right">→</span>
               </Link>
             ))}

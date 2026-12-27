@@ -23,3 +23,42 @@ body {
 a { color: inherit; text-decoration: none; }
 button, input, textarea, select { font: inherit; }
 ::selection { background: #74D3CE; color: #264653; }
+
+/* E-Kizere motion-led homepage hero */
+.ek-hero{isolation:isolate;background:radial-gradient(ellipse at 78% 45%,rgba(116,211,206,.25),transparent 34%),linear-gradient(135deg,#f5fffe 0%,#fff 48%,#e9faf8 100%)}
+.ek-hero-grid{position:absolute;inset:0;z-index:-2;opacity:.34;pointer-events:none;background-image:linear-gradient(rgba(42,157,143,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(42,157,143,.08) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(90deg,transparent,black 45%,black)}
+.ek-hero-glow{position:absolute;z-index:-1;width:24rem;height:24rem;border-radius:50%;filter:blur(75px);opacity:.32;pointer-events:none}
+.ek-glow-one{background:#74d3ce;right:8%;top:12%;animation:ek-drift 12s ease-in-out infinite alternate}
+.ek-eyebrow{display:inline-flex;align-items:center;gap:10px;padding:10px 15px;border:1px solid rgba(42,157,143,.2);border-radius:999px;background:rgba(255,255,255,.78);color:#246f69;font-size:10px;font-weight:900;letter-spacing:.15em;box-shadow:0 8px 30px rgba(38,70,83,.06)}
+.ek-live-dot{width:8px;height:8px;border-radius:50%;background:#2a9d8f;box-shadow:0 0 0 5px rgba(42,157,143,.12)}
+.ek-headline{color:#264653;font-size:clamp(3rem,6vw,5.65rem);font-weight:900;letter-spacing:-.065em;line-height:1.02}
+.ek-headline span{color:#2a9d8f}
+.ek-primary-btn,.ek-secondary-btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;border-radius:14px;padding:15px 21px;font-size:13px;font-weight:850;transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
+.ek-primary-btn{background:#264653;color:white;box-shadow:0 14px 28px rgba(38,70,83,.2)}
+.ek-primary-btn:hover{transform:translateY(-3px);background:#2a9d8f;box-shadow:0 18px 32px rgba(42,157,143,.25)}
+.ek-secondary-btn{border:1px solid rgba(38,70,83,.18);background:rgba(255,255,255,.72);color:#264653}
+.ek-secondary-btn:hover{transform:translateY(-3px);border-color:#2a9d8f;background:white}
+.ek-visual-stage{position:relative;display:grid;place-items:center;min-height:490px;isolation:isolate}
+.ek-core{position:relative;z-index:2;display:grid;place-items:center;width:min(62vw,310px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 28%,#dffffb 0%,#74d3ce 23%,#2a9d8f 52%,#264653 100%);box-shadow:inset -24px -28px 55px rgba(16,53,62,.34),inset 14px 15px 34px rgba(255,255,255,.68),0 35px 90px rgba(42,157,143,.28);animation:ek-float 7s ease-in-out infinite}
+.ek-core:before,.ek-core:after{content:"";position:absolute;inset:13px;border:1px solid rgba(255,255,255,.48);border-radius:50%}
+.ek-core:after{inset:31px;border-color:rgba(255,255,255,.2)}
+.ek-core-inner{display:flex;flex-direction:column;align-items:center;color:white;text-shadow:0 2px 12px rgba(15,50,58,.25)}
+.ek-core-mark{font-family:Georgia,serif;font-size:104px;font-weight:bold;line-height:.95}
+.ek-core-name{margin-top:8px;font-size:17px;font-weight:900;letter-spacing:.08em}
+.ek-core-caption{margin-top:7px;font-size:8px;font-weight:800;letter-spacing:.23em;opacity:.8}
+.ek-orbit{position:absolute;z-index:1;width:min(82vw,420px);aspect-ratio:1;border:1px solid rgba(42,157,143,.24);border-radius:50%;transform:rotate(-24deg) scaleY(.56)}
+.ek-orbit-a{animation:ek-spin 28s linear infinite}
+.ek-orbit-b{width:min(96vw,510px);border-style:dashed;border-color:rgba(38,70,83,.15);transform:rotate(55deg) scaleY(.52);animation:ek-spin 38s linear infinite reverse}
+.ek-float-card{position:absolute;z-index:3;display:flex;align-items:center;gap:12px;padding:14px 17px;border:1px solid rgba(255,255,255,.85);border-radius:17px;background:rgba(255,255,255,.88);box-shadow:0 18px 50px rgba(38,70,83,.13);backdrop-filter:blur(16px);animation:ek-float 6s ease-in-out infinite}
+.ek-float-card strong,.ek-float-card small{display:block;white-space:nowrap}
+.ek-float-card strong{color:#264653;font-size:12px;font-weight:900}
+.ek-float-card small{margin-top:4px;color:#71838a;font-size:10px;font-weight:600}
+.ek-card-icon{display:grid;place-items:center;width:37px;height:37px;border-radius:12px;background:#e4f8f5;color:#2a9d8f;font-size:22px}
+.ek-card-top{top:12%;right:-1%}
+.ek-card-bottom{bottom:12%;left:-2%;animation-delay:-2.5s}
+.ek-trust-strip{border-top:1px solid rgba(42,157,143,.12);background:rgba(255,255,255,.76);color:#49656b}
+@keyframes ek-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+@keyframes ek-drift{from{transform:translate3d(-12px,-8px,0) scale(.94)}to{transform:translate3d(18px,16px,0) scale(1.08)}}
+@keyframes ek-spin{to{rotate:360deg}}
+@media(max-width:640px){.ek-visual-stage{min-height:390px;margin-top:-10px}.ek-core{width:220px}.ek-core-mark{font-size:78px}.ek-float-card{padding:10px 12px;gap:8px}.ek-float-card strong{font-size:10px}.ek-float-card small{font-size:8px}.ek-card-top{top:7%;right:-2%}.ek-card-bottom{bottom:7%;left:-2%}}
+@media(prefers-reduced-motion:reduce){.ek-core,.ek-orbit,.ek-float-card,.ek-hero-glow{animation:none!important}*{scroll-behavior:auto!important;transition:none!important}}

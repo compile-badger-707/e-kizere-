@@ -120,11 +120,11 @@ export default function LearningPage() {
   }
 
   return (
-    <main className="min-h-screen bg-kizere-cream">
+    <main className="min-h-screen overflow-hidden bg-kizere-cream">
 
 
-      <section className="bg-gradient-to-br from-kizere-cream to-kizere-mint px-5 py-16 md:py-20">
-        <div className="mx-auto max-w-4xl text-center">
+      <section className="relative overflow-hidden bg-gradient-to-br from-kizere-cream via-kizere-mint to-white px-5 py-16 md:py-24">
+        <div className="mx-auto max-w-5xl animate-kizere-in text-center">
           <PhotoBanner
             className="mb-8"
             src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1600&q=85"
@@ -141,7 +141,7 @@ export default function LearningPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 py-14">
+      <section className="mx-auto max-w-6xl px-5 py-16">
         <div className="mb-8">
           <h2 className="text-3xl font-extrabold text-kizere-forest">{t("Hitamo icyo wifuza kwigaho","Choose a topic","Choisissez un sujet")}</h2>
           <p className="mt-3 text-gray-600">{t("Hitamo isomo, urisome ku muvuduko wawe, hanyuma urishyire mu yo warangije.","Choose a lesson, read at your own pace and mark it complete.","Choisissez une leçon, lisez à votre rythme et marquez-la comme terminée.")}</p>
@@ -161,7 +161,7 @@ export default function LearningPage() {
             const isOpen = openLesson === lesson.id;
             const isCompleted = completed.includes(lesson.id);
             return (
-              <article key={lesson.id} className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+              <article key={lesson.id} className="kizere-card overflow-hidden rounded-2xl border border-kizere-mint/80 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
                 <div className="p-6">
                   <div className="flex items-start justify-between gap-3">
                     <span className="text-4xl" aria-hidden="true">{lesson.icon}</span>

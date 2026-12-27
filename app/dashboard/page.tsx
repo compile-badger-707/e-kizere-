@@ -72,6 +72,10 @@ export default async function DashboardPage() {
 
   if (!user) redirect("/login");
 
+  const { data: profile } = await supabase.from("profiles").select("gender").eq("id", user.id).maybeSingle();
+  const showHer = profile?.gender === "female";
+  const visibleServices = services.filter((service) => service.href !== "/her" || showHer);
+
   const rawName = user.user_metadata?.full_name || user.user_metadata?.name;
   const displayName =
     typeof rawName === "string" && rawName.trim()
@@ -116,11 +120,11 @@ export default async function DashboardPage() {
               <h2 className="mt-2 text-2xl font-black text-[#264653] sm:text-3xl">Wahitamo ubufasha ukeneye</h2>
               <p className="mt-2 max-w-2xl leading-6 text-[#60777D]">Serivisi zose uzisanga hano. Hitamo aho wifuza gutangirira.</p>
             </div>
-            <span className="text-sm font-semibold text-[#527078]">Serivisi 6</span>
+            <span className="text-sm font-semibold text-[#527078]">Serivisi {visibleServices.length}</span>
           </div>
 
           <div className="mt-7 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-            {services.map((service) => (
+            {visibleServices.map((service) => (
               <article key={service.href} className="kizere-card group flex min-h-[245px] flex-col rounded-3xl border border-[#D8ECE9] bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#74D3CE] hover:shadow-xl">
                 <img src={service.image} alt={service.imageAlt} className="mb-5 h-44 w-full rounded-2xl object-cover shadow-sm transition duration-500 group-hover:scale-[1.01]" loading="lazy" />
                 <div className="flex items-start justify-between">

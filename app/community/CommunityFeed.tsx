@@ -115,7 +115,7 @@ export default function CommunityFeed() {
 
   return (
     <section className="mt-12" aria-labelledby="community-feed-title">
-      <div className="rounded-3xl border border-[#D1F4F2] bg-white p-5 shadow-sm sm:p-7">
+      <div className="kizere-card rounded-3xl border border-[#D1F4F2] bg-white p-5 shadow-lg shadow-[#264653]/5 sm:p-7">
         <p className="text-xs font-extrabold uppercase tracking-widest text-[#2A9D8F]">{t("Ibiganiro by'abanyamuryango","Community discussions","Discussions communautaires")}</p>
         <h2 id="community-feed-title" className="mt-2 text-2xl font-black">{t("Sangiza abandi ibitekerezo byawe","Share your thoughts","Partagez vos réflexions")}</h2>
         <p className="mt-2 text-sm leading-6 text-gray-600">{t("Andika icyo wifuza gusangiza abandi. Ntushyiremo amazina yawe bwite, telefone, aderesi cyangwa amakuru y'undi muntu.","Write what you want to share. Do not include names, phone numbers, addresses or anyone's personal information.","Écrivez ce que vous souhaitez partager. N’incluez pas de noms, numéros, adresses ou informations personnelles.")}</p>
@@ -123,7 +123,7 @@ export default function CommunityFeed() {
         {userId ? (
           <form onSubmit={submitPost} className="mt-5 space-y-3">
             <label className="block text-sm font-bold text-[#264653]">{t("Igitekerezo cyawe","Your post","Votre publication")}
-              <textarea value={body} onChange={(event) => setBody(event.target.value)} minLength={1} maxLength={2000} rows={5} required placeholder={t("Andika mu bwisanzure, wubaha abandi...","Write freely and respectfully...","Écrivez librement et avec respect…")} className="mt-2 w-full rounded-2xl border border-[#D1F4F2] bg-[#F5FFFE] p-4 font-normal outline-none focus:border-[#2A9D8F]" />
+              <textarea value={body} onChange={(event) => setBody(event.target.value)} minLength={1} maxLength={2000} rows={5} required placeholder={t("Andika mu bwisanzure, wubaha abandi...","Write freely and respectfully...","Écrivez librement et avec respect…")} className="mt-2 w-full rounded-2xl border border-[#D1F4F2] bg-[#F5FFFE] p-4 font-normal leading-7 text-[#264653] outline-none transition focus:border-[#2A9D8F] focus:bg-white focus:ring-4 focus:ring-[#74D3CE]/15" />
             </label>
             <div className="flex flex-wrap items-center justify-between gap-3">
               <label className="text-sm font-semibold text-[#264653]">{t("Ururimi","Language","Langue")}
@@ -132,7 +132,7 @@ export default function CommunityFeed() {
                 </select>
               </label>
               <span className="text-xs text-gray-500">{body.length}/2000</span>
-              <button disabled={sending || !body.trim()} className="rounded-xl bg-[#264653] px-5 py-3 text-sm font-bold text-white disabled:opacity-50">{sending ? t("Birimo koherezwa...","Sending...","Envoi...") : t("Ohereza igitekerezo","Submit post","Publier")}</button>
+              <button disabled={sending || !body.trim()} className="rounded-xl bg-[#264653] px-5 py-3 text-sm font-bold text-white shadow-md shadow-[#264653]/10 transition hover:-translate-y-0.5 hover:bg-[#2A9D8F] disabled:cursor-not-allowed disabled:opacity-50">{sending ? t("Birimo koherezwa...","Sending...","Envoi...") : t("Ohereza igitekerezo","Submit post","Publier")}</button>
             </div>
           </form>
         ) : (
@@ -163,7 +163,7 @@ export default function CommunityFeed() {
         approved.length === 0 ? <p className="mt-4 rounded-2xl border border-[#D1F4F2] bg-white p-6 text-sm text-gray-600">{t("Nta biganiro byemejwe birashyirwaho. Ushobora gutanga igitekerezo cya mbere.","No approved posts yet. You can submit the first one.","Aucune publication approuvée pour le moment.")}</p> :
         <div className="mt-4 grid gap-4">
           {approved.map((post) => (
-            <article key={post.id} className="rounded-2xl border border-[#D1F4F2] bg-white p-5 shadow-sm">
+            <article key={post.id} className="kizere-card rounded-2xl border border-[#D1F4F2] bg-white p-5 shadow-sm transition duration-300 hover:shadow-md">
               <div className="flex items-center justify-between gap-3"><span className="text-xs font-bold text-[#2A9D8F]">{t("Umunyamuryango","Member","Membre")} · {post.language.toUpperCase()}</span><time className="text-xs text-gray-500" dateTime={post.created_at}>{new Date(post.created_at).toLocaleDateString(lang === "rw" ? "rw-RW" : lang === "fr" ? "fr-FR" : "en-GB")}</time></div>
               <p className="mt-3 whitespace-pre-wrap leading-7 text-[#264653]">{post.body}</p>
               <div className="mt-4 border-t border-[#D1F4F2] pt-3">

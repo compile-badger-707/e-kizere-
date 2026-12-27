@@ -84,3 +84,37 @@ button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Shared page polish: consistent motion, readable surfaces and responsive media. */
+main:not(.auth-page) > section {
+  animation: kizere-fade-up .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main:not(.auth-page) > section:nth-of-type(2) { animation-delay: .06s; }
+main:not(.auth-page) > section:nth-of-type(3) { animation-delay: .1s; }
+main:not(.auth-page) > section:nth-of-type(4) { animation-delay: .14s; }
+main:not(.auth-page) article {
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+main:not(.auth-page) article:hover {
+  border-color: rgba(42,157,143,.35);
+}
+main:not(.auth-page) img {
+  max-width: 100%;
+}
+main:not(.auth-page) h1,
+main:not(.auth-page) h2,
+main:not(.auth-page) h3 {
+  text-wrap: pretty;
+}
+main:not(.auth-page) p {
+  text-wrap: pretty;
+}
+@media (max-width: 640px) {
+  main:not(.auth-page) > section {
+    animation-duration: .45s;
+  }
+  main:not(.auth-page) h1 {
+    letter-spacing: -.035em;
+  }
+}

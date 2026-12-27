@@ -3,7 +3,7 @@ import { useLanguage } from "../components/Language";
 
 import Link from "next/link";
 import PhotoBanner from "../components/PhotoBanner";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 type Resource = {
   id: string;
@@ -103,6 +103,43 @@ export default function HerPage() {
   const [query, setQuery] = useState("");
   const [openId, setOpenId] = useState<string | null>(null);
   const [showSupportPlan, setShowSupportPlan] = useState(false);
+  const [accessGranted, setAccessGranted] = useState(false);
+
+  useEffect(() => {
+    setAccessGranted(sessionStorage.getItem("ekizere-her-access") === "women-and-girls");
+  }, []);
+
+  const enterHerSpace = () => {
+    sessionStorage.setItem("ekizere-her-access", "women-and-girls");
+    setAccessGranted(true);
+  };
+
+  if (!accessGranted) {
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-gradient-to-br from-[#264653] via-[#1d3d49] to-[#172c3b] px-5 py-12 text-white">
+        <section className="w-full max-w-xl rounded-[2rem] border border-[#74D3CE]/30 bg-white p-8 text-center text-[#264653] shadow-2xl md:p-12" aria-labelledby="her-access-title">
+          <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-[#D1F4F2] text-3xl" aria-hidden="true">💜</div>
+          <p className="mt-6 text-xs font-black uppercase tracking-[.22em] text-[#2A9D8F]">E-Kizere HER · Women &amp; Girls Only</p>
+          <h1 id="her-access-title" className="mt-3 text-3xl font-black leading-tight md:text-4xl">
+            {t("Iki gice kigenewe abagore n’abakobwa gusa.", "This space is exclusively for women and girls.", "Cet espace est exclusivement réservé aux femmes et aux filles.")}
+          </h1>
+          <p className="mt-5 text-base leading-7 text-slate-600">
+            {t("Kubera ko aha ari ahantu hagenewe umutekano n'ibanga by'abagore n'abakobwa, abagabo ntibemerewe kwinjira cyangwa gukoresha iki gice. Niba uri umugore cyangwa umukobwa, ushobora gukomeza.", "To protect the privacy and safety of women and girls, men are not permitted to enter or use this section. If you are a woman or girl, you may continue.", "Pour protéger la sécurité et la confidentialité des femmes et des filles, les hommes ne sont pas autorisés à accéder à cette section. Si vous êtes une femme ou une fille, vous pouvez continuer.")}
+          </p>
+          <div className="mt-7 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-left text-sm leading-6 text-amber-950">
+            <strong>{t("Icyitonderwa cy'ibanga:", "Privacy notice:", "Avis de confidentialité :")}</strong>{" "}
+            {t("Nta zina, ifoto, indangamuntu cyangwa ikimenyetso cy'igitsina dusaba. Guhitamo kwawe kubikwa muri iyi tab gusa kandi ntitubikoresha nk'ikimenyetso cyemeza igitsina. Ntugasangize amakuru akuranga mu biganiro.", "We do not ask for your name, photo, ID or proof of gender. Your choice is kept only in this browser tab and is not treated as verified proof of gender. Do not share identifying details in conversations.", "Nous ne demandons ni nom, ni photo, ni pièce d'identité, ni preuve de genre. Votre choix reste uniquement dans cet onglet et ne constitue pas une vérification de votre genre. Ne partagez pas d'informations permettant de vous identifier dans les échanges.")}
+          </div>
+          <button type="button" onClick={enterHerSpace} className="mt-7 w-full rounded-xl bg-[#264653] px-6 py-4 text-sm font-extrabold text-white transition hover:bg-[#2A9D8F] focus:outline-none focus:ring-4 focus:ring-[#74D3CE]/50">
+            {t("Ndi umugore cyangwa umukobwa — komeza", "I am a woman or girl — continue", "Je suis une femme ou une fille — continuer")}
+          </button>
+          <a href="/" className="mt-4 inline-flex min-h-11 items-center justify-center text-sm font-bold text-[#264653] underline underline-offset-4">
+            {t("Sindi mu bagenewe iki gice — sohoka", "I am not eligible — leave this section", "Je ne suis pas concerné — quitter cette section")}
+          </a>
+        </section>
+      </main>
+    );
+  }
 
   const filteredResources = useMemo(() => {
     const normalizedQuery = query.trim().toLocaleLowerCase();

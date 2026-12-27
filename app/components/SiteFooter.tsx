@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useLanguage } from "./Language";
 
 const links = [
+  ["/about","Ibitwerekeye","About","À propos"],
   ["/community","Umuryango","Community","Communauté"],
   ["/her","E-Kizere HER","E-Kizere HER","E-Kizere HER"],
   ["/companion","Umufasha wa AI","AI Companion","Assistant IA"],

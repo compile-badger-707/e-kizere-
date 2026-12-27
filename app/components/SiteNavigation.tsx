@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { createClient } from "@/lib/supabase/client";
 import { LanguageSelect, useLanguage } from "./Language";
 
 const pillarLinks = [
@@ -19,6 +20,24 @@ export default function SiteNavigation() {
   const pathname = usePathname();
   const { lang } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [gender, setGender] = useState<"female" | "male" | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    const loadGender = async () => {
+      try {
+        const supabase = createClient();
+        const { data: { user } } = await supabase.auth.getUser();
+        if (!user) { if (active) setGender(null); return; }
+        const { data } = await supabase.from("profiles").select("gender").eq("id", user.id).maybeSingle();
+        if (active) setGender(data?.gender === "female" || data?.gender === "male" ? data.gender : null);
+      } catch { if (active) setGender(null); }
+    };
+    void loadGender();
+    return () => { active = false; };
+  }, []);
+
+  const visiblePillarLinks = pillarLinks.filter((item) => item.href !== "/her" || gender === "female");
   const languageIndex = lang === "en" ? 1 : lang === "fr" ? 2 : 0;
 
   if (pathname === "/") return null;
@@ -34,7 +53,7 @@ export default function SiteNavigation() {
         </Link>
 
         <nav aria-label="Main navigation" className="hidden items-center gap-1 xl:flex">
-          {pillarLinks.map((item) => (
+          {visiblePillarLinks.map((item) => (
             <Link key={item.href} href={item.href} aria-current={pathname === item.href || pathname.startsWith(item.href + "/") ? "page" : undefined}
               className={`rounded-full px-3 py-2 text-[12px] font-bold transition-colors hover:bg-[#D1F4F2] hover:text-[#176E67] ${(pathname === item.href || pathname.startsWith(item.href + "/")) ? "bg-[#D1F4F2] text-[#176E67]" : "text-[#527078]"}`}>
               {item.labels[languageIndex]}

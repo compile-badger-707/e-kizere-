@@ -4,6 +4,7 @@ import { useLanguage } from "../components/Language";
 import Link from "next/link";
 import PhotoBanner from "../components/PhotoBanner";
 import { useEffect, useMemo, useState } from "react";
+import { createClient } from "@/lib/supabase/client";
 
 type Resource = {
   id: string;
@@ -103,39 +104,49 @@ export default function HerPage() {
   const [query, setQuery] = useState("");
   const [openId, setOpenId] = useState<string | null>(null);
   const [showSupportPlan, setShowSupportPlan] = useState(false);
-  const [accessGranted, setAccessGranted] = useState(false);
+  const [accessStatus, setAccessStatus] = useState<"checking" | "signed-out" | "allowed" | "denied" | "error">("checking");
 
   useEffect(() => {
-    setAccessGranted(sessionStorage.getItem("ekizere-her-access") === "women-and-girls");
+    let active = true;
+    const checkHerAccess = async () => {
+      try {
+        const supabase = createClient();
+        const { data: { user }, error: authError } = await supabase.auth.getUser();
+        if (authError) throw authError;
+        if (!user) {
+          if (active) setAccessStatus("signed-out");
+          return;
+        }
+        const { data: profile, error } = await supabase.from("profiles").select("gender").eq("id", user.id).single();
+        if (error) throw error;
+        if (active) setAccessStatus(profile?.gender === "female" ? "allowed" : "denied");
+      } catch {
+        if (active) setAccessStatus("error");
+      }
+    };
+    void checkHerAccess();
+    return () => { active = false; };
   }, []);
 
-  const enterHerSpace = () => {
-    sessionStorage.setItem("ekizere-her-access", "women-and-girls");
-    setAccessGranted(true);
-  };
-
-  if (!accessGranted) {
+  if (accessStatus !== "allowed") {
     return (
       <main className="flex min-h-screen items-center justify-center bg-gradient-to-br from-[#264653] via-[#1d3d49] to-[#172c3b] px-5 py-12 text-white">
         <section className="w-full max-w-xl rounded-[2rem] border border-[#74D3CE]/30 bg-white p-8 text-center text-[#264653] shadow-2xl md:p-12" aria-labelledby="her-access-title">
           <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-[#D1F4F2] text-3xl" aria-hidden="true">💜</div>
           <p className="mt-6 text-xs font-black uppercase tracking-[.22em] text-[#2A9D8F]">E-Kizere HER · Women &amp; Girls Only</p>
           <h1 id="her-access-title" className="mt-3 text-3xl font-black leading-tight md:text-4xl">
-            {t("Iki gice kigenewe abagore n’abakobwa gusa.", "This space is exclusively for women and girls.", "Cet espace est exclusivement réservé aux femmes et aux filles.")}
+            {accessStatus === "checking" ? t("Turimo kugenzura uburenganzira bwawe...", "Checking your access...", "Vérification de votre accès...") : accessStatus === "signed-out" ? t("Banza winjire muri konti yawe.", "Please log in first.", "Veuillez d’abord vous connecter.") : accessStatus === "error" ? t("Ntitwashoboye kugenzura konti yawe.", "We could not verify your account.", "Impossible de vérifier votre compte.") : t("Nta burenganzira ufite bwo kwinjira muri HER.", "You are not eligible to access HER.", "Vous n’êtes pas autorisé à accéder à HER.")}
           </h1>
           <p className="mt-5 text-base leading-7 text-slate-600">
-            {t("Kubera ko aha ari ahantu hagenewe umutekano n'ibanga by'abagore n'abakobwa, abagabo ntibemerewe kwinjira cyangwa gukoresha iki gice. Niba uri umugore cyangwa umukobwa, ushobora gukomeza.", "To protect the privacy and safety of women and girls, men are not permitted to enter or use this section. If you are a woman or girl, you may continue.", "Pour protéger la sécurité et la confidentialité des femmes et des filles, les hommes ne sont pas autorisés à accéder à cette section. Si vous êtes une femme ou une fille, vous pouvez continuer.")}
+            {accessStatus === "checking" ? t("Tegereza gato...", "Please wait...", "Veuillez patienter...") : accessStatus === "signed-out" ? t("HER iboneka gusa ku bakoresha konti binjiye. Injira cyangwa wiyandikishe kugira ngo tugenzure amakuru ya konti yawe.", "HER is available only to signed-in members. Log in or sign up so we can check your account.", "HER est réservé aux membres connectés. Connectez-vous ou inscrivez-vous pour vérifier votre compte.") : accessStatus === "error" ? t("Ongera ugerageze nyuma.", "Please try again later.", "Veuillez réessayer plus tard.") : t("Iki gice kigenewe abagore n'abakobwa. Konti zigaragaza ko ari iz'abagabo cyangwa zidafite igitsina zanditse ntizihabwa uburenganzira.", "This section is for women and girls. Accounts marked male or with no recorded gender are denied access.", "Cette section est réservée aux femmes et aux filles. Les comptes indiqués comme masculins ou sans genre enregistré sont refusés.")}
           </p>
           <div className="mt-7 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-left text-sm leading-6 text-amber-950">
             <strong>{t("Icyitonderwa cy'ibanga:", "Privacy notice:", "Avis de confidentialité :")}</strong>{" "}
-            {t("Nta zina, ifoto, indangamuntu cyangwa ikimenyetso cy'igitsina dusaba. Guhitamo kwawe kubikwa muri iyi tab gusa kandi ntitubikoresha nk'ikimenyetso cyemeza igitsina. Ntugasangize amakuru akuranga mu biganiro.", "We do not ask for your name, photo, ID or proof of gender. Your choice is kept only in this browser tab and is not treated as verified proof of gender. Do not share identifying details in conversations.", "Nous ne demandons ni nom, ni photo, ni pièce d'identité, ni preuve de genre. Votre choix reste uniquement dans cet onglet et ne constitue pas une vérification de votre genre. Ne partagez pas d'informations permettant de vous identifier dans les échanges.")}
+            {t("Igitsina wahisemo muri signup kibikwa mu makuru ya konti yawe kandi ntikigaragazwa ku mugaragaro. Ntidusaba ifoto cyangwa indangamuntu. Igenzura rishingira ku makuru watanze; si igenzura ryigenga.", "The gender selected at signup is stored privately in your account and is not public. We do not request a photo or ID. This check relies on the information you provide; it is not independent verification.", "Le genre choisi lors de l’inscription est conservé de manière privée dans votre compte. Aucune photo ni pièce d’identité n’est demandée. Le contrôle repose sur les informations déclarées et n’est pas une vérification indépendante.")}
           </div>
-          <button type="button" onClick={enterHerSpace} className="mt-7 w-full rounded-xl bg-[#264653] px-6 py-4 text-sm font-extrabold text-white transition hover:bg-[#2A9D8F] focus:outline-none focus:ring-4 focus:ring-[#74D3CE]/50">
-            {t("Ndi umugore cyangwa umukobwa — komeza", "I am a woman or girl — continue", "Je suis une femme ou une fille — continuer")}
-          </button>
-          <a href="/" className="mt-4 inline-flex min-h-11 items-center justify-center text-sm font-bold text-[#264653] underline underline-offset-4">
-            {t("Sindi mu bagenewe iki gice — sohoka", "I am not eligible — leave this section", "Je ne suis pas concerné — quitter cette section")}
-          </a>
+          {accessStatus === "signed-out" && <Link href="/login?next=/her" className="mt-7 inline-flex w-full justify-center rounded-xl bg-[#264653] px-6 py-4 text-sm font-extrabold text-white transition hover:bg-[#2A9D8F]">{t("Injira muri konti", "Log in", "Se connecter")}</Link>}
+          {accessStatus === "error" && <button type="button" onClick={() => window.location.reload()} className="mt-7 w-full rounded-xl bg-[#264653] px-6 py-4 text-sm font-extrabold text-white">{t("Ongera ugerageze", "Try again", "Réessayer")}</button>}
+          <Link href="/" className="mt-4 inline-flex min-h-11 items-center justify-center text-sm font-bold text-[#264653] underline underline-offset-4">{t("Subira ku rubuga rw'ibanze", "Return to homepage", "Retour à l’accueil")}</Link>
         </section>
       </main>
     );

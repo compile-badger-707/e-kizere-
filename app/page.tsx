@@ -32,23 +32,26 @@ export default function HomePage() {
         </div>
       </header>
 
-      <section className="relative isolate flex min-h-[720px] items-center overflow-hidden bg-kizere-deep pb-20 pt-32 text-white md:min-h-[760px]">
-        <div className="absolute inset-0 -z-10">
-          <img src="/images/services/friendship.jpg" alt="Young people sharing friendship and support" className="h-full w-full object-cover object-center" />
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(42,157,143,0.98)_0%,rgba(42,157,143,0.92)_30%,rgba(38,70,83,0.45)_58%,rgba(15,35,42,0.25)_100%)]" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#173943]/75 via-transparent to-[#173943]/10" />
-        </div>
-        <div className="mx-auto w-full max-w-7xl px-5">
-          <div className="max-w-2xl">
-            <span className="inline-flex rounded-full border border-white/50 bg-white/75 px-4 py-2 text-[11px] font-extrabold uppercase tracking-[.13em] text-kizere-deep shadow-sm">{t("UBUFASHA N'ICYIZERE · MU RWANDA","SUPPORT AND HOPE · IN RWANDA","SOUTIEN ET ESPOIR · AU RWANDA")}</span>
-            <h1 className="mt-7 text-4xl font-black leading-[1.12] tracking-tight text-[#153B46] drop-shadow-sm sm:text-5xl md:text-6xl lg:text-7xl">{t("Nturi wenyine.","You are not alone.","Vous n’êtes pas seul.")}<br/>{t("Hari ","There is ","Il y a ")}<span className="text-white">{t("icyizere.","hope.","de l’espoir.")}</span></h1>
-            <p className="mt-6 max-w-xl text-base font-medium leading-8 text-white drop-shadow-md sm:text-lg">{t("E-Kizere ni urubuga ruguhuza n'amakuru yizewe, umuryango ugushyigikira n'inzira zagufasha kwita ku buzima bwo mu mutwe.","E-Kizere connects you with reliable information, a supportive community and ways to care for your mental health.","E-Kizere vous propose des informations fiables, une communauté de soutien et des pistes pour prendre soin de votre santé mentale.")}</p>
-            <div className="mt-8 flex flex-wrap gap-3"><a href="/community" className="rounded-xl bg-[#173943] px-6 py-4 text-sm font-extrabold text-white shadow-xl transition hover:-translate-y-0.5 hover:bg-[#102D36]">{t("Tangira kuganira","Start a conversation","Commencer à discuter")}</a><a href="/help-map" className="rounded-xl border border-white/80 bg-white/10 px-6 py-4 text-sm font-extrabold text-white shadow-lg backdrop-blur-sm transition hover:bg-white/20">{t("Shaka ubufasha hafi yawe","Find help near you","Trouver de l’aide près de vous")}</a></div>
-            <p className="mt-6 text-xs font-semibold text-white/90">{t("Kumva · Gushyigikira · Kugarura icyizere","Listen · Support · Restore hope","Écouter · Soutenir · Redonner espoir")}</p>
-          </div>
-        </div>
-        <div className="absolute bottom-0 left-0 right-0 border-t border-white/10 bg-[#15191B]/95 text-white"><div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-8 gap-y-3 px-5 py-5 text-xs font-semibold sm:text-sm"><span>♡ {tr("Umwanya wo kumvwa no gushyigikirwa")}</span><span className="hidden text-teal-300 sm:inline">•</span><span>{t("Amakuru yizewe ku buzima bwo mu mutwe","Reliable mental health information","Informations fiables sur la santé mentale")}</span><span className="hidden text-teal-300 sm:inline">•</span><span>{t("Inzira zo kubona ubufasha mu Rwanda","Ways to find help in Rwanda","Des pistes pour trouver de l’aide au Rwanda")}</span></div></div>
-      </section>
+      <section className="ek-hero relative isolate overflow-hidden text-kizere-ink">
+  <div className="ek-hero-grid" aria-hidden="true" />
+  <div className="ek-hero-glow ek-glow-one" aria-hidden="true" />
+  <div className="mx-auto grid min-h-[760px] w-full max-w-7xl items-center gap-10 px-5 pb-24 pt-36 lg:grid-cols-2">
+    <div className="relative z-10 max-w-2xl">
+      <span className="ek-eyebrow"><span className="ek-live-dot" />{t("UBUFASHA N'ICYIZERE · MU RWANDA","SUPPORT AND HOPE · IN RWANDA","SOUTIEN ET ESPOIR · AU RWANDA")}</span>
+      <h1 className="ek-headline mt-7">{t("Nturi wenyine.","You are not alone.","Vous n’êtes pas seul.")}<br/><span>{t("Hari icyizere.","There is hope.","Il y a de l’espoir.")}</span></h1>
+      <p className="mt-6 max-w-xl text-base leading-8 text-slate-600 sm:text-lg">{t("E-Kizere ni urubuga ruguhuza n'amakuru yizewe, umuryango ugushyigikira n'inzira zagufasha kwita ku buzima bwo mu mutwe.","E-Kizere connects you with reliable information, a supportive community and ways to care for your mental health.","E-Kizere vous propose des informations fiables, une communauté de soutien et des pistes pour prendre soin de votre santé mentale.")}</p>
+      <div className="mt-8 flex flex-wrap gap-3"><a href="/community" className="ek-primary-btn">{t("Tangira kuganira","Start a conversation","Commencer à discuter")} <span aria-hidden="true">↗</span></a><a href="/help-map" className="ek-secondary-btn">{t("Shaka ubufasha hafi yawe","Find help near you","Trouver de l’aide près de vous")}</a></div>
+      <div className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-xs font-bold text-slate-500"><span>✦ {t("Umutekano n'ibanga","Safety and privacy","Sécurité et confidentialité")}</span><span>✦ {t("Kuri buri wese","Here for everyone","Pour tout le monde")}</span><span>✦ Rwanda</span></div>
+    </div>
+    <div className="ek-visual-stage" aria-label="Abstract illustration representing connection, care and hope">
+      <div className="ek-orbit ek-orbit-a" /><div className="ek-orbit ek-orbit-b" />
+      <div className="ek-core"><div className="ek-core-inner"><span className="ek-core-mark">e</span><span className="ek-core-name">E-Kizere</span><span className="ek-core-caption">{t("UBUFASHA · ICYIZERE","SUPPORT · HOPE","SOUTIEN · ESPOIR")}</span></div></div>
+      <div className="ek-float-card ek-card-top"><span className="ek-card-icon">♡</span><span><strong>{t("Ur escuchwa","You are heard","Vous êtes écouté")}</strong><small>{t("Umwanya wo kwisanzura","A space to feel safe","Un espace de confiance")}</small></span></div>
+      <div className="ek-float-card ek-card-bottom"><span className="ek-card-icon">✧</span><span><strong>{t("Intambwe imwe icyarimwe","One step at a time","Un pas à la fois")}</strong><small>{t("Icyizere kirakura","Hope can grow","L’espoir grandit")}</small></span></div>
+    </div>
+  </div>
+  <div className="ek-trust-strip"><div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-10 gap-y-3 px-5 py-5 text-xs font-bold sm:text-sm"><span>♡ {tr("Umwanya wo kumvwa no gushyigikirwa")}</span><span>{t("Amakuru yizewe ku buzima bwo mu mutwe","Reliable mental health information","Informations fiables sur la santé mentale")}</span><span>{t("Inzira zo kubona ubufasha mu Rwanda","Ways to find help in Rwanda","Des pistes pour trouver de l’aide au Rwanda")}</span></div></div>
+</section>
 
       <section id="about" className="mx-auto grid max-w-7xl gap-10 px-5 py-20 md:grid-cols-2 md:items-center">
         <div>

@@ -35,11 +35,11 @@ export default function ProfessionalSupportPage() {
   const t = (rw: string, en: string, fr: string) => lang === "en" ? en : lang === "fr" ? fr : rw;
   return (
     <main className="min-h-screen bg-[#F5FFFE] text-[#264653]">
-      <section className="bg-gradient-to-br from-[#D1F4F2] to-[#F5FFFE] px-5 py-14 md:py-20">
-        <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-2 md:items-center">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#D1F4F2] via-[#F5FFFE] to-white px-5 py-16 md:py-24">
+        <div className="mx-auto grid max-w-6xl animate-kizere-in gap-10 md:grid-cols-2 md:items-center">
           <div>
             <p className="text-sm font-extrabold uppercase tracking-widest text-[#2A9D8F]">{t("Inkingi ya gatanu · E-Kizere", "Fifth pillar · E-Kizere", "Cinquième pilier · E-Kizere")}</p>
-            <h1 className="mt-4 text-4xl font-black leading-tight md:text-5xl">{t("Professional Support", "Professional Support", "Soutien professionnel")}</h1>
+            <h1 className="mt-4 text-4xl font-black leading-[1.08] tracking-tight md:text-6xl">{t("Professional Support", "Professional Support", "Soutien professionnel")}</h1>
             <p className="mt-5 text-lg leading-8">{t("Shaka inzira zo kugera ku bufasha bw'abakozi n'inzego zibifitiye ubumenyi. E-Kizere ishyira imbere ubufasha bwizewe, kubaha ibanga no kurinda umutekano w'abagana serivisi.", "Find support from qualified professionals and organizations. E-Kizere prioritizes reliable help, confidentiality and safety.", "Trouvez du soutien auprès de professionnels et d’organismes qualifiés. E-Kizere privilégie une aide fiable, la confidentialité et la sécurité.")}</p>
           </div>
           <PhotoBanner src="https://images.unsplash.com/photo-1758273241078-8eec353836be?auto=format&fit=crop&w=1600&q=85" alt="Umujyanama ateze amatwi umukobwa mu kiganiro" credit="Vitaly Gariev / Unsplash" creditHref="https://unsplash.com/photos/two-women-talking-in-a-therapy-session-rG5elqddGzo" />
@@ -52,7 +52,7 @@ export default function ProfessionalSupportPage() {
         </div>
         <div className="mt-7 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {organizations.map((item, index) => (
-            <article key={item.name} className="flex flex-col rounded-2xl border border-[#D1F4F2] bg-white p-6 shadow-sm">
+            <article key={item.name} className="kizere-card flex flex-col rounded-2xl border border-[#D1F4F2] bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
               <span className="text-xs font-extrabold uppercase tracking-wider text-[#2A9D8F]">{t("Ikigo n'umuyoboro w'ubufasha", "Support organization", "Organisme de soutien")}</span>
               <h3 className="mt-3 text-xl font-black">{item.name}</h3>
               <p className="mt-2 text-sm font-semibold text-gray-500">{index === 0 ? t(item.area, "Rulindo · Northern Province", "Rulindo · Province du Nord") : t(item.area, "Kigali · National services", "Kigali · Services nationaux")}</p>
@@ -62,7 +62,7 @@ export default function ProfessionalSupportPage() {
             </article>
           ))}
         </div>
-        <div className="mt-9 rounded-3xl bg-[#264653] p-7 text-white">
+        <div className="kizere-glass mt-10 rounded-3xl bg-[#264653] p-7 text-white shadow-xl md:p-9">
           <h2 className="text-2xl font-black">{t("Shaka ikigo cy'ubuzima kiri hafi yawe", "Find a nearby health facility", "Trouver un établissement de santé proche")}</h2>
           <p className="mt-3 leading-7 text-[#D1F4F2]">{t("Koresha Help Map urebe ibitaro, ibigo nderabuzima, amavuriro na farumasi mu turere tw'u Rwanda.", "Use Help Map to find hospitals, health centers, clinics and pharmacies across Rwanda.", "Utilisez la carte pour trouver des hôpitaux, centres de santé, cliniques et pharmacies au Rwanda.")}</p>
           <Link href="/help-map" className="mt-5 inline-flex rounded-xl bg-white px-5 py-3 font-bold text-[#264653]">{t("Fungura Help Map →", "Open Help Map →", "Ouvrir la carte d’aide →")}</Link>

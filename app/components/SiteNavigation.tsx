@@ -35,7 +35,7 @@ export default function SiteNavigation() {
 
         <nav aria-label="Main navigation" className="hidden items-center gap-1 xl:flex">
           {pillarLinks.map((item) => (
-            <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined}
+            <Link key={item.href} href={item.href} aria-current={pathname === item.href || pathname.startsWith(item.href + "/") ? "page" : undefined}
               className={`rounded-full px-3 py-2 text-[12px] font-bold transition-colors hover:bg-[#D1F4F2] hover:text-[#176E67] ${(pathname === item.href || pathname.startsWith(item.href + "/")) ? "bg-[#D1F4F2] text-[#176E67]" : "text-[#527078]"}`}>
               {item.labels[languageIndex]}
             </Link>

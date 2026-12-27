@@ -114,15 +114,15 @@ export default function HerPage() {
   }, [category, query, localized]);
 
   return (
-    <main className="min-h-screen bg-kizere-cream">
+    <main className="min-h-screen overflow-hidden bg-kizere-cream">
 
 
-      <section className="bg-gradient-to-br from-kizere-cream to-kizere-mint px-5 py-16 md:py-20">
-        <div className="mx-auto grid max-w-5xl gap-10 md:grid-cols-2 md:items-center">
+      <section className="relative overflow-hidden bg-gradient-to-br from-kizere-cream via-kizere-mint to-white px-5 py-16 md:py-24">
+        <div className="mx-auto grid max-w-6xl animate-kizere-in gap-10 md:grid-cols-2 md:items-center">
           <div>
             <span className="inline-flex rounded-full bg-white px-4 py-2 text-sm font-bold text-kizere-green">{t("E-Kizere HER · Inkingi ya kabiri","E-Kizere HER · Pillar two","E-Kizere HER · Deuxième pilier")}</span>
             <div className="mt-7 text-5xl">💜</div>
-            <h1 className="mt-5 text-4xl font-black leading-tight text-kizere-forest md:text-5xl">{t("Ahantu abagore n’abakobwa bumvwa, bagashyigikirwa.","A space where women and girls are heard and supported.","Un espace où les femmes et les filles sont écoutées et soutenues.")}</h1>
+            <h1 className="mt-5 text-4xl font-black leading-[1.08] tracking-tight text-kizere-forest md:text-6xl">{t("Ahantu abagore n’abakobwa bumvwa, bagashyigikirwa.","A space where women and girls are heard and supported.","Un espace où les femmes et les filles sont écoutées et soutenues.")}</h1>
             <p className="mt-6 text-lg leading-8 text-gray-700">{t("E-Kizere HER igamije guteza imbere umutekano, icyubahiro, ubuzima bwiza n'amahirwe y'abagore n'abakobwa.","E-Kizere HER promotes safety, dignity, well-being and opportunities for women and girls.","E-Kizere HER favorise la sécurité, la dignité, le bien-être et les opportunités des femmes et des filles.")}</p>
           </div>
           <div>
@@ -140,7 +140,7 @@ export default function HerPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-5xl px-5 py-14">
+      <section className="mx-auto max-w-6xl px-5 py-16">
         <div className="max-w-2xl">
           <p className="font-bold uppercase tracking-widest text-kizere-green">{t("Isomere kandi wifashishe","Read and use","Lire et utiliser")}</p>
           <h2 className="mt-3 text-3xl font-extrabold text-kizere-forest">{t("Amakuru n'intambwe z'ingirakamaro","Information and practical steps","Informations et étapes pratiques")}</h2>
@@ -176,7 +176,7 @@ export default function HerPage() {
           {filteredResources.map((resource) => {
             const isOpen = openId === resource.id;
             return (
-              <article key={resource.id} className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+              <article key={resource.id} className="kizere-card overflow-hidden rounded-2xl border border-kizere-mint/80 bg-white shadow-sm transition duration-300 hover:-translate-y-0.5 hover:shadow-lg">
                 <button
                   type="button"
                   onClick={() => setOpenId(isOpen ? null : resource.id)}

@@ -128,6 +128,15 @@ export default function HerPage() {
     return () => { active = false; };
   }, []);
 
+  const filteredResources = useMemo(() => {
+    const normalizedQuery = query.trim().toLocaleLowerCase();
+    return localized.filter((resource) => {
+      const matchesCategory = category === "Byose" || resource.category === category;
+      const searchableText = `${resource.title} ${resource.summary} ${resource.category} ${resource.details.join(" ")}`.toLocaleLowerCase();
+      return matchesCategory && (!normalizedQuery || searchableText.includes(normalizedQuery));
+    });
+  }, [category, query, localized]);
+
   if (accessStatus !== "allowed") {
     return (
       <main className="flex min-h-screen items-center justify-center bg-gradient-to-br from-[#264653] via-[#1d3d49] to-[#172c3b] px-5 py-12 text-white">
@@ -152,14 +161,7 @@ export default function HerPage() {
     );
   }
 
-  const filteredResources = useMemo(() => {
-    const normalizedQuery = query.trim().toLocaleLowerCase();
-    return localized.filter((resource) => {
-      const matchesCategory = category === "Byose" || resource.category === category;
-      const searchableText = `${resource.title} ${resource.summary} ${resource.category} ${resource.details.join(" ")}`.toLocaleLowerCase();
-      return matchesCategory && (!normalizedQuery || searchableText.includes(normalizedQuery));
-    });
-  }, [category, query, localized]);
+
 
   return (
     <main className="min-h-screen overflow-hidden bg-kizere-cream">

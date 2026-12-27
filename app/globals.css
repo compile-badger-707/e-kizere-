@@ -10,16 +10,77 @@
   --kizere-soft: #D1F4F2;
   --kizere-pale: #F5FFFE;
   --kizere-ink: #264653;
+  --kizere-muted: #60777D;
+  --kizere-border: rgba(42, 157, 143, .16);
+  --kizere-shadow: 0 18px 55px rgba(38, 70, 83, .10);
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
 body {
   margin: 0;
   background: var(--kizere-pale);
   color: var(--kizere-ink);
   font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 a { color: inherit; text-decoration: none; }
 button, input, textarea, select { font: inherit; }
+button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
 ::selection { background: #74D3CE; color: #264653; }
+:focus-visible { outline: 3px solid rgba(42,157,143,.55); outline-offset: 3px; }
+
+@keyframes kizere-fade-up {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes kizere-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes kizere-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(42,157,143,.22); }
+  50% { box-shadow: 0 0 0 12px rgba(42,157,143,0); }
+}
+@keyframes kizere-shimmer {
+  from { background-position: 180% 0; }
+  to { background-position: -180% 0; }
+}
+
+.animate-kizere-in { animation: kizere-fade-up .7s cubic-bezier(.2,.7,.2,1) both; }
+.animate-kizere-float { animation: kizere-float 6s ease-in-out infinite; }
+.kizere-glass {
+  background: rgba(255,255,255,.78);
+  border: 1px solid rgba(255,255,255,.72);
+  box-shadow: var(--kizere-shadow);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.kizere-card {
+  border: 1px solid var(--kizere-border);
+  border-radius: 1.5rem;
+  background: rgba(255,255,255,.92);
+  box-shadow: 0 8px 28px rgba(38,70,83,.045);
+  transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+}
+.kizere-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(42,157,143,.38);
+  box-shadow: 0 20px 45px rgba(38,70,83,.11);
+}
+.kizere-photo {
+  overflow: hidden;
+  background: var(--kizere-soft);
+}
+.kizere-photo img { transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.kizere-photo:hover img { transform: scale(1.045); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

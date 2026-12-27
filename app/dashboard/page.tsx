@@ -79,7 +79,7 @@ export default async function DashboardPage() {
       : user.email?.split("@")[0] || "Nshuti";
 
   return (
-    <main className="min-h-screen bg-[#F5FFFE]">
+    <main className="min-h-screen overflow-hidden bg-[#F5FFFE]">
       <header className="sticky top-0 z-40 border-b border-[#D1F4F2] bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
           <Link href="/dashboard" className="flex items-center gap-2.5" aria-label="E-Kizere dashboard">
@@ -94,10 +94,10 @@ export default async function DashboardPage() {
       </header>
 
       <div className="mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 sm:pt-12 lg:px-8">
-        <section className="relative overflow-hidden rounded-[2rem] bg-[#264653] px-6 py-9 text-white shadow-lg sm:px-10 sm:py-12">
+        <section className="kizere-glass relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#264653] via-[#245B60] to-[#2A9D8F] px-6 py-10 text-white shadow-2xl shadow-[#264653]/15 sm:px-10 sm:py-14">
           <div className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full border-[36px] border-white/5" />
           <div className="pointer-events-none absolute -bottom-28 right-40 h-64 w-64 rounded-full bg-[#2A9D8F]/20 blur-2xl" />
-          <div className="relative max-w-2xl">
+          <div className="relative max-w-3xl animate-kizere-in">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#A9E8DF]">Aho utangirira</p>
             <h1 className="mt-3 text-3xl font-black leading-tight sm:text-4xl">Muraho, {displayName} 👋</h1>
             <p className="mt-4 max-w-xl text-base leading-7 text-white/80 sm:text-lg">
@@ -121,8 +121,8 @@ export default async function DashboardPage() {
 
           <div className="mt-7 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {services.map((service) => (
-              <article key={service.href} className="group flex min-h-[245px] flex-col rounded-3xl border border-[#D8ECE9] bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-[#74D3CE] hover:shadow-lg">
-                <img src={service.image} alt={service.imageAlt} className="mb-5 h-40 w-full rounded-2xl object-cover" loading="lazy" />
+              <article key={service.href} className="kizere-card group flex min-h-[245px] flex-col rounded-3xl border border-[#D8ECE9] bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#74D3CE] hover:shadow-xl">
+                <img src={service.image} alt={service.imageAlt} className="mb-5 h-44 w-full rounded-2xl object-cover shadow-sm transition duration-500 group-hover:scale-[1.01]" loading="lazy" />
                 <div className="flex items-start justify-between">
                   <span className={`grid h-12 w-12 place-items-center rounded-2xl text-2xl font-bold text-[#264653] ${service.tone}`} aria-hidden="true">{service.symbol}</span>
                   <span className="text-xs font-bold tracking-widest text-[#9AB0B2]">{service.number}</span>
@@ -138,7 +138,7 @@ export default async function DashboardPage() {
         </section>
 
         <section className="mt-10 grid gap-5 lg:grid-cols-[1.4fr_1fr]">
-          <div className="rounded-3xl border border-[#D8ECE9] bg-white p-6 sm:p-7">
+          <div className="kizere-card rounded-3xl border border-[#D8ECE9] bg-white p-6 shadow-sm sm:p-7">
             <div className="flex items-center gap-3">
               <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#E7F8F5] text-xl text-[#176E67]" aria-hidden="true">♡</span>
               <div>

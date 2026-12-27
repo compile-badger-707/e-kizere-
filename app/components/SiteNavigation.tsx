@@ -1,66 +1,82 @@
 "use client";
 
 import Link from "next/link";
-import { LanguageSelect, useLanguage } from "./Language";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
+import { LanguageSelect, useLanguage } from "./Language";
 
 const pillarLinks = [
-  { label: "E-Kizere Community", href: "/community" },
-  { label: "E-Kizere HER", href: "/her" },
-  { label: "AI Companion", href: "/companion" },
-  { label: "Help Map", href: "/help-map" },
-  { label: "Professional Support", href: "/professional-support" },
-  { label: "Learning Center", href: "/learning" },
+  { href: "/community", labels: ["Umuryango", "Community", "Communauté"] },
+  { href: "/her", labels: ["E-Kizere HER", "E-Kizere HER", "E-Kizere HER"] },
+  { href: "/companion", labels: ["Umufasha wa AI", "AI Companion", "Assistant IA"] },
+  { href: "/help-map", labels: ["Ikarita y’ubufasha", "Help Map", "Carte d’aide"] },
+  { href: "/professional-support", labels: ["Ubufasha bw’inzobere", "Professional Support", "Soutien professionnel"] },
+  { href: "/learning", labels: ["Amasomo", "Learning Center", "Centre d’apprentissage"] },
 ];
 
 export default function SiteNavigation() {
   const pathname = usePathname();
   const { lang } = useLanguage();
-  const labels = lang === "en" ? ["E-Kizere Community","E-Kizere HER","AI Companion","Help Map","Professional Support","Learning Center"] : lang === "fr" ? ["Communauté E-Kizere","E-Kizere HER","Assistant IA","Carte d’aide","Soutien professionnel","Centre d’apprentissage"] : ["E-Kizere Community","E-Kizere HER","AI Companion","Ikarita y’ubufasha","Ubufasha bw’inzobere","Amasomo"];
+  const [menuOpen, setMenuOpen] = useState(false);
+  const languageIndex = lang === "en" ? 1 : lang === "fr" ? 2 : 0;
 
-  // Homepage already has its own full navigation.
   if (pathname === "/") return null;
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[#D1F4F2] bg-[#F5FFFE]/95 shadow-sm backdrop-blur">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-        <Link href="/" className="shrink-0 text-xl font-black tracking-tight text-[#264653]">
-          <img src="/images/log.png" alt="" className="mr-2 inline-block h-10 w-10 rounded-lg object-contain"/>
-          E-Kizere
+    <header className="sticky top-0 z-50 border-b border-[#D1F4F2]/80 bg-[#F5FFFE]/85 shadow-[0_8px_30px_rgba(38,70,83,.045)] backdrop-blur-xl">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+        <Link href="/" className="group flex shrink-0 items-center gap-2.5" aria-label="E-Kizere home">
+          <span className="grid h-10 w-10 place-items-center overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-[#D1F4F2]">
+            <img src="/images/log.png" alt="" className="h-9 w-9 object-contain" />
+          </span>
+          <span className="text-xl font-black tracking-tight text-[#264653]">E-Kizere<span className="text-[#2A9D8F]">.</span></span>
         </Link>
 
-        <div className="flex items-center gap-2"><LanguageSelect /></div>
-        <nav className="hidden items-center gap-3 overflow-x-auto whitespace-nowrap xl:flex">
-          {pillarLinks.map((item, i) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={pathname === item.href ? "page" : undefined}
-              className={`text-sm font-bold transition hover:text-[#2A9D8F] ${pathname === item.href ? "text-[#2A9D8F]" : "text-[#264653]"}`}
-            >
-              {labels[i]}
+        <nav aria-label="Main navigation" className="hidden items-center gap-1 xl:flex">
+          {pillarLinks.map((item) => (
+            <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined}
+              className={`rounded-full px-3 py-2 text-[12px] font-bold transition-colors hover:bg-[#D1F4F2] hover:text-[#176E67] ${pathname === item.href ? "bg-[#D1F4F2] text-[#176E67]" : "text-[#527078]"}`}>
+              {item.labels[languageIndex]}
             </Link>
           ))}
         </nav>
 
-        <details className="relative xl:hidden">
-          <summary className="cursor-pointer list-none rounded-xl border border-[#2A9D8F] px-4 py-2 text-sm font-bold text-[#264653]">
-            {lang === "fr" ? "Services" : lang === "en" ? "Services" : "Serivisi"} ▾
-          </summary>
-          <nav className="absolute right-0 mt-2 grid min-w-60 gap-1 rounded-2xl border border-[#D1F4F2] bg-white p-2 shadow-xl">
-            {pillarLinks.map((item, i) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={pathname === item.href ? "page" : undefined}
-                className={`rounded-xl px-3 py-3 text-sm font-bold hover:bg-[#D1F4F2] ${pathname === item.href ? "bg-[#D1F4F2] text-[#264653]" : "text-[#264653]"}`}
-              >
-                {labels[i]} →
+        <div className="hidden items-center gap-3 sm:flex">
+          <LanguageSelect />
+          <Link href="/login" className="rounded-full px-4 py-2.5 text-sm font-bold text-[#264653] transition hover:bg-[#D1F4F2]">
+            {lang === "en" ? "Log in" : lang === "fr" ? "Connexion" : "Injira"}
+          </Link>
+          <Link href="/signup" className="rounded-full bg-[#264653] px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-[#264653]/15 transition hover:-translate-y-0.5 hover:bg-[#2A9D8F]">
+            {lang === "en" ? "Get started" : lang === "fr" ? "Commencer" : "Tangira"}
+          </Link>
+        </div>
+
+        <div className="flex items-center gap-2 sm:hidden">
+          <LanguageSelect />
+          <button type="button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((open) => !open)}
+            className="grid h-10 w-10 place-items-center rounded-xl border border-[#D1F4F2] bg-white text-xl font-bold text-[#264653]">
+            {menuOpen ? "×" : "☰"}
+          </button>
+        </div>
+      </div>
+
+      {menuOpen && (
+        <div className="border-t border-[#D1F4F2] bg-white px-4 pb-5 pt-3 shadow-xl sm:hidden">
+          <nav aria-label="Mobile navigation" className="mx-auto grid max-w-7xl gap-1">
+            {pillarLinks.map((item) => (
+              <Link key={item.href} href={item.href} onClick={() => setMenuOpen(false)}
+                className={`rounded-xl px-4 py-3 text-sm font-bold transition ${pathname === item.href ? "bg-[#D1F4F2] text-[#176E67]" : "text-[#264653] hover:bg-[#F5FFFE]"}`}>
+                {item.labels[languageIndex]} <span className="float-right">→</span>
               </Link>
             ))}
+            <div className="mt-2 grid grid-cols-2 gap-2 border-t border-[#D1F4F2] pt-3">
+              <Link href="/login" onClick={() => setMenuOpen(false)} className="rounded-xl border border-[#D1F4F2] px-4 py-3 text-center text-sm font-bold text-[#264653]">{lang === "en" ? "Log in" : lang === "fr" ? "Connexion" : "Injira"}</Link>
+              <Link href="/signup" onClick={() => setMenuOpen(false)} className="rounded-xl bg-[#264653] px-4 py-3 text-center text-sm font-bold text-white">{lang === "en" ? "Sign up" : lang === "fr" ? "S’inscrire" : "Iyandikishe"}</Link>
+            </div>
           </nav>
-        </details>
-      </div>
+        </div>
+      )}
     </header>
   );
 }

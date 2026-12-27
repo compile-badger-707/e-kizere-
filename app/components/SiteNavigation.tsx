@@ -6,6 +6,7 @@ import { useState } from "react";
 import { LanguageSelect, useLanguage } from "./Language";
 
 const pillarLinks = [
+  { href: "/about", labels: ["Ibitwerekeye", "About", "À propos"] },
   { href: "/community", labels: ["Umuryango", "Community", "Communauté"] },
   { href: "/her", labels: ["E-Kizere HER", "E-Kizere HER", "E-Kizere HER"] },
   { href: "/companion", labels: ["Umufasha wa AI", "AI Companion", "Assistant IA"] },

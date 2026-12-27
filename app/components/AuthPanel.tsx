@@ -13,6 +13,7 @@ export default function AuthPanel({ mode }: Props) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [gender, setGender] = useState<"female" | "male">("female");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -21,7 +22,7 @@ export default function AuthPanel({ mode }: Props) {
       login: "Injira", signup: "Iyandikishe", welcome: "URAKAZA NEZA!",
       back: "ONGERA KUGARUKA!", loginTitle: "Injira muri konti yawe",
       signupTitle: "Fungura konti yawe", intro: "Ahantu hatekanye ho gutangirira urugendo rwo kongera kugira icyizere.",
-      name: "Amazina", email: "Email", password: "Ijambo ry'ibanga",
+      name: "Amazina", email: "Email", password: "Ijambo ry'ibanga", gender: "Igitsina", female: "Umugore / Umukobwa", male: "Umugabo",
       noAccount: "Nta konti ufite?", haveAccount: "Usanzwe ufite konti?",
       switchSignup: "Iyandikishe", switchLogin: "Injira hano",
       privacy: "Ibanga ryawe ni ingenzi. Amakuru yawe ararinzwe.",
@@ -33,7 +34,7 @@ export default function AuthPanel({ mode }: Props) {
       login: "Log in", signup: "Sign up", welcome: "WELCOME!",
       back: "WELCOME BACK!", loginTitle: "Log in to your account",
       signupTitle: "Create your account", intro: "A safe place to begin your journey toward hope and wellbeing.",
-      name: "Full name", email: "Email address", password: "Password",
+      name: "Full name", email: "Email address", password: "Password", gender: "Gender", female: "Female", male: "Male",
       noAccount: "Don't have an account?", haveAccount: "Already have an account?",
       switchSignup: "Sign up", switchLogin: "Log in here",
       privacy: "Your privacy matters. Your information is protected.",
@@ -45,7 +46,7 @@ export default function AuthPanel({ mode }: Props) {
       login: "Connexion", signup: "S'inscrire", welcome: "BIENVENUE !",
       back: "HEUREUX DE VOUS REVOIR !", loginTitle: "Connectez-vous à votre compte",
       signupTitle: "Créez votre compte", intro: "Un espace sûr pour commencer votre chemin vers l'espoir et le bien-être.",
-      name: "Nom complet", email: "Adresse e-mail", password: "Mot de passe",
+      name: "Nom complet", email: "Adresse e-mail", password: "Mot de passe", gender: "Genre", female: "Femme", male: "Homme",
       noAccount: "Pas encore de compte ?", haveAccount: "Vous avez déjà un compte ?",
       switchSignup: "S'inscrire", switchLogin: "Se connecter",
       privacy: "Votre confidentialité compte. Vos informations sont protégées.",
@@ -70,7 +71,7 @@ export default function AuthPanel({ mode }: Props) {
           email,
           password,
           options: {
-            data: { display_name: name, full_name: name },
+            data: { display_name: name, full_name: name, gender },
             emailRedirectTo: window.location.origin + "/auth/confirm"
           }
         });
@@ -108,6 +109,17 @@ export default function AuthPanel({ mode }: Props) {
               {!isLogin && (
                 <label>{copy.name}
                   <span className="auth-input-wrap"><span aria-hidden="true">♙</span><input required minLength={2} autoComplete="name" value={name} onChange={e => setName(e.target.value)} placeholder={copy.name} /></span>
+                </label>
+              )}
+              {!isLogin && (
+                <label>{copy.gender}
+                  <span className="auth-input-wrap">
+                    <span aria-hidden="true">⚧</span>
+                    <select required value={gender} onChange={e => setGender(e.target.value as "female" | "male")} aria-label={copy.gender}>
+                      <option value="female">{copy.female}</option>
+                      <option value="male">{copy.male}</option>
+                    </select>
+                  </span>
                 </label>
               )}
               <label>{copy.email}
@@ -158,7 +170,9 @@ export default function AuthPanel({ mode }: Props) {
         .auth-input-wrap { height:43px;display:flex;align-items:center;gap:11px;padding:0 13px;border:1px solid rgba(116,211,206,.38);border-radius:9px;background:rgba(245,255,254,.055);transition:border-color .2s,box-shadow .2s,background .2s; }
         .auth-input-wrap:focus-within { border-color:#74D3CE;background:rgba(116,211,206,.09);box-shadow:0 0 0 3px rgba(116,211,206,.1); }
         .auth-input-wrap>span { color:#74D3CE;font-size:15px; }
-        .auth-input-wrap input { width:100%;min-width:0;border:0;outline:0;background:transparent;color:#F5FFFE;font-size:12px; }
+        .auth-input-wrap input,.auth-input-wrap select { width:100%;min-width:0;border:0;outline:0;background:transparent;color:#F5FFFE;font-size:12px; }
+        .auth-input-wrap select { cursor:pointer; }
+        .auth-input-wrap select option { color:#172c3b;background:#F5FFFE; }
         .auth-input-wrap input::placeholder { color:#78949a; }
         .auth-forgot { display:flex;justify-content:flex-end;margin-top:-8px;color:#74D3CE;font-size:10px; }
         .auth-submit { min-height:43px;padding:0 17px;display:flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:30px;background:linear-gradient(90deg,#2A9D8F,#74D3CE);color:#17333d;font-size:12px;font-weight:900;letter-spacing:.4px;cursor:pointer;box-shadow:0 5px 18px rgba(42,157,143,.25);transition:transform .2s,filter .2s; }

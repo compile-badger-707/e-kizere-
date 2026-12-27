@@ -54,15 +54,15 @@ export default function CompanionPage() {
   }
 
   return (
-    <main className="min-h-screen bg-kizere-cream px-4 py-8 sm:px-6">
-      <div className="mx-auto max-w-3xl">
+    <main className="relative min-h-screen overflow-hidden bg-gradient-to-b from-kizere-mint/50 via-kizere-cream to-white px-4 py-8 sm:px-6 sm:py-12">
+      <div className="relative mx-auto max-w-3xl animate-kizere-in">
         <a href="/" className="text-sm font-bold text-kizere-green hover:underline">
           ← {t("Subira ahabanza","Back to home","Retour à l’accueil")}
         </a>
 
-        <section className="mt-6 overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm">
-          <header className="bg-kizere-forest px-6 py-8 text-white sm:px-9">
-            <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1600&q=85" alt="A young person having a supportive conversation" className="mb-5 h-44 w-full rounded-2xl object-cover sm:h-56" />
+        <section className="mt-6 overflow-hidden rounded-[2rem] border border-white/80 bg-white shadow-2xl shadow-kizere-forest/10 ring-1 ring-kizere-green/10">
+          <header className="relative bg-gradient-to-br from-kizere-forest via-[#245B60] to-kizere-green px-6 py-9 text-white sm:px-9 sm:py-10">
+            <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1600&q=85" alt="A young person having a supportive conversation" className="mb-6 h-48 w-full rounded-2xl object-cover shadow-lg ring-1 ring-white/20 sm:h-60" />
             <p className="text-sm font-semibold uppercase tracking-wider text-kizere-mint">E-Kizere</p>
             <h1 className="mt-2 text-3xl font-black sm:text-4xl">AI Companion</h1>
             <p className="mt-3 max-w-xl leading-7 text-kizere-mint">
@@ -71,7 +71,7 @@ export default function CompanionPage() {
           </header>
 
           <div className="space-y-6 px-5 py-7 sm:px-9">
-            <div className="rounded-2xl border border-kizere-mint bg-kizere-cream p-4">
+            <div className="rounded-2xl border border-kizere-mint bg-gradient-to-br from-kizere-cream to-white p-5 shadow-sm">
               <p className="font-bold text-kizere-forest">{t("Muraho, ikaze muri E-Kizere. ♡","Hello, welcome to E-Kizere. ♡","Bonjour, bienvenue sur E-Kizere. ♡")}</p>
               <p className="mt-2 leading-7 text-gray-700">
                 {t("Andika icyo wifuza kuganiraho cyangwa uhitemo ingingo iri hasi. Ntutange amazina yawe, aderesi, ijambo ry’ibanga cyangwa andi makuru akuranga.","Write about what you want to discuss or choose a topic below. Do not share names, addresses, passwords or identifying information.","Écrivez ce dont vous souhaitez parler ou choisissez un sujet ci-dessous. Ne partagez pas de noms, adresses, mots de passe ou informations personnelles.")}
@@ -88,7 +88,7 @@ export default function CompanionPage() {
                       type="button"
                       onClick={() => sendMessage(undefined, translatedStarters[index])}
                       disabled={loading}
-                      className="rounded-xl border border-gray-200 px-4 py-3 text-left text-sm font-semibold text-gray-700 transition hover:border-kizere-green hover:bg-kizere-cream disabled:opacity-50"
+                      className="kizere-card rounded-xl border border-kizere-mint/80 bg-white px-4 py-4 text-left text-sm font-semibold text-kizere-forest shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-kizere-green hover:bg-kizere-cream hover:shadow-md disabled:opacity-50"
                     >
                       {translatedStarters[index]}
                     </button>
@@ -156,7 +156,7 @@ export default function CompanionPage() {
                 maxLength={1200}
                 rows={3}
                 placeholder={t("Andika hano... (nturenze inyuguti 1,200)","Type here... (up to 1,200 characters)","Écrivez ici… (1 200 caractères maximum)")}
-                className="w-full resize-y rounded-xl border border-gray-300 p-4 text-sm text-gray-800 outline-none focus:border-kizere-green focus:ring-2 focus:ring-kizere-green/20"
+                className="w-full resize-y rounded-2xl border border-kizere-mint bg-kizere-cream/40 p-4 text-sm text-gray-800 outline-none transition focus:border-kizere-green focus:bg-white focus:ring-4 focus:ring-kizere-green/10"
               />
               <div className="flex items-center justify-between gap-3">
                 <span className="text-xs text-gray-500">{input.length}/1200</span>

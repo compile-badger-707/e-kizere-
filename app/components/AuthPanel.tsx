@@ -13,6 +13,7 @@ export default function AuthPanel({ mode }: Props) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [gender, setGender] = useState<"female" | "male">("female");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
@@ -28,7 +29,7 @@ export default function AuthPanel({ mode }: Props) {
       privacy: "Ibanga ryawe ni ingenzi. Amakuru yawe ararinzwe.",
       loadingLogin: "Turimo kukwinjiza...", loadingSignup: "Turimo gukora konti...",
       success: "Reba muri email yawe wemeze konti yawe.",
-      forgot: "Wibagiwe ijambo ry'ibanga?"
+      forgot: "Wibagiwe ijambo ry'ibanga?", showPassword: "Erekana ijambo ry'ibanga", hidePassword: "Hisha ijambo ry'ibanga"
     },
     en: {
       login: "Log in", signup: "Sign up", welcome: "WELCOME!",
@@ -40,7 +41,7 @@ export default function AuthPanel({ mode }: Props) {
       privacy: "Your privacy matters. Your information is protected.",
       loadingLogin: "Signing you in...", loadingSignup: "Creating account...",
       success: "Check your email to confirm your account.",
-      forgot: "Forgot password?"
+      forgot: "Forgot password?", showPassword: "Show password", hidePassword: "Hide password"
     },
     fr: {
       login: "Connexion", signup: "S'inscrire", welcome: "BIENVENUE !",
@@ -52,7 +53,7 @@ export default function AuthPanel({ mode }: Props) {
       privacy: "Votre confidentialité compte. Vos informations sont protégées.",
       loadingLogin: "Connexion en cours...", loadingSignup: "Création du compte...",
       success: "Consultez votre e-mail pour confirmer votre compte.",
-      forgot: "Mot de passe oublié ?"
+      forgot: "Mot de passe oublié ?", showPassword: "Afficher le mot de passe", hidePassword: "Masquer le mot de passe"
     }
   }[lang];
 
@@ -126,7 +127,17 @@ export default function AuthPanel({ mode }: Props) {
                 <span className="auth-input-wrap"><span aria-hidden="true">✉</span><input required type="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="name@example.com" /></span>
               </label>
               <label>{copy.password}
-                <span className="auth-input-wrap"><span aria-hidden="true">♙</span><input required minLength={isLogin ? 1 : 8} type="password" autoComplete={isLogin ? "current-password" : "new-password"} value={password} onChange={e => setPassword(e.target.value)} placeholder={isLogin ? "••••••••" : "At least 8 characters"} /></span>
+                <span className="auth-input-wrap">
+                  <span aria-hidden="true">♙</span>
+                  <input required minLength={isLogin ? 1 : 8} type={showPassword ? "text" : "password"} autoComplete={isLogin ? "current-password" : "new-password"} value={password} onChange={e => setPassword(e.target.value)} placeholder={isLogin ? "••••••••" : "At least 8 characters"} />
+                  <button type="button" className="auth-password-toggle" onClick={() => setShowPassword(value => !value)} aria-label={showPassword ? copy.hidePassword : copy.showPassword} aria-pressed={showPassword}>
+                    {showPassword ? (
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 002.8 2.8M9.9 5.2A10.8 10.8 0 0112 5c5.2 0 9 4.8 10 7-.4.9-1.4 2.3-3 3.6M6.2 6.2C3.9 7.7 2.5 10 2 12c1 2.2 4.8 7 10 7 1.3 0 2.5-.3 3.6-.8" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                    ) : (
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" strokeWidth="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" strokeWidth="1.8"/></svg>
+                    )}
+                  </button>
+                </span>
               </label>
               {isLogin && <div className="auth-forgot"><span /> <span>{copy.forgot}</span></div>}
               {message && <p role={isLogin ? "alert" : "status"} className="auth-message">{message}</p>}
@@ -170,6 +181,10 @@ export default function AuthPanel({ mode }: Props) {
         .auth-input-wrap { height:43px;display:flex;align-items:center;gap:11px;padding:0 13px;border:1px solid rgba(116,211,206,.38);border-radius:9px;background:rgba(245,255,254,.055);transition:border-color .2s,box-shadow .2s,background .2s; }
         .auth-input-wrap:focus-within { border-color:#74D3CE;background:rgba(116,211,206,.09);box-shadow:0 0 0 3px rgba(116,211,206,.1); }
         .auth-input-wrap>span { color:#74D3CE;font-size:15px; }
+        .auth-password-toggle { flex:0 0 28px;width:28px;height:32px;display:grid;place-items:center;padding:4px;border:0;border-radius:6px;background:transparent;color:#74D3CE;cursor:pointer; }
+        .auth-password-toggle:hover { background:rgba(116,211,206,.12); }
+        .auth-password-toggle:focus-visible { outline:2px solid #74D3CE;outline-offset:2px; }
+        .auth-password-toggle svg { width:19px;height:19px; }
         .auth-input-wrap input,.auth-input-wrap select { width:100%;min-width:0;border:0;outline:0;background:transparent;color:#F5FFFE;font-size:12px; }
         .auth-input-wrap select { cursor:pointer; }
         .auth-input-wrap select option { color:#172c3b;background:#F5FFFE; }

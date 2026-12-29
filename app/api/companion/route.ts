@@ -43,12 +43,6 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Ubutumwa ntibwemewe." }, { status: 400 });
   }
 
-  // Screen for crisis before checking Gemini configuration or consuming an AI request.
-  const lastUserMessage = messages[messages.length - 1].content;
-  if (isCrisisMessage(lastUserMessage)) {
-    return NextResponse.json({ crisis: true }, { status: 200 });
-  }
-
   const key = process.env.GEMINI_API_KEY;
   if (!key) return NextResponse.json({ error: "Gemini ntirashyirwaho." }, { status: 503 });
 

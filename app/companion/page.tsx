@@ -4,6 +4,7 @@ import { FormEvent, useState } from "react";
 import { useLanguage } from "../components/Language";
 
 type Message = { role: "user" | "assistant"; content: string };
+type CompanionMode = "vent" | "calm" | "next-step";
 
 const starters = [
   "Ndashaka kuvuga uko merewe.",
@@ -22,6 +23,7 @@ export default function CompanionPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [crisis, setCrisis] = useState(false);
+  const [mode, setMode] = useState<CompanionMode>("vent");
 
   async function sendMessage(event?: FormEvent, preset?: string) {
     event?.preventDefault();
@@ -43,7 +45,7 @@ export default function CompanionPage() {
       const response = await fetch("/api/companion", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: nextMessages.slice(-8), lang }),
+        body: JSON.stringify({ messages: nextMessages.slice(-8), lang, mode }),
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Ntibyashobotse kubona igisubizo.");
@@ -88,9 +90,35 @@ export default function CompanionPage() {
               </p>
             </div>
 
+            <section aria-label={t("Uburyo bwo kuganira","Conversation modes","Modes de conversation")} className="space-y-3">
+              <h2 className="text-sm font-extrabold text-kizere-forest">{t("Hitamo uko wifuza gufashwa","Choose how you want support","Choisissez le type de soutien souhaité")}</h2>
+              <div className="grid grid-cols-3 gap-2">
+                {([
+                  ["vent", t("Kumva gusa","Just listen","Écouter"), t("Vuga uko umeze","Share what is on your mind","Exprimez-vous")],
+                  ["calm", t("Gutuza","Calm","Se calmer"), t("Guhumeka buhoro","Breathe gently","Respirer doucement")],
+                  ["next-step", t("Intambwe ikurikira","Next step","Prochaine étape"), t("Gahunda nto","One small plan","Un petit plan")]
+                ] as const).map(([value,label,description]) => (
+                  <button key={value} type="button" onClick={() => setMode(value)} aria-pressed={mode === value}
+                    className={`rounded-xl border px-3 py-3 text-left transition ${mode === value ? "border-kizere-green bg-kizere-mint/60 text-kizere-forest ring-2 ring-kizere-green/20" : "border-kizere-mint bg-white text-gray-600"}`}>
+                    <span className="block text-sm font-extrabold">{label}</span>
+                    <span className="mt-1 block text-xs">{description}</span>
+                  </button>
+                ))}
+              </div>
+            </section>
             {messages.length === 0 && (
+
               <div>
                 <h2 className="text-lg font-extrabold text-kizere-forest">{t("Watangirira kuri iki?","Where would you like to start?","Par où souhaitez-vous commencer ?")}</h2>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {[
+                    t("Ndi stressed","I feel stressed","Je suis stressé(e)"),
+                    t("Ntegereje results","I am waiting for results","J’attends mes résultats"),
+                    t("Nta kazi mfite","I do not have a job","Je n’ai pas de travail"),
+                    t("Numva ndi wenyine","I feel lonely","Je me sens seul(e)")
+                  ].map((prompt) => <button key={prompt} type="button" onClick={() => sendMessage(undefined, prompt)} disabled={loading}
+                    className="rounded-full border border-kizere-mint bg-kizere-cream px-3 py-2 text-xs font-bold text-kizere-forest disabled:opacity-50">{prompt}</button>)}
+                </div>
                 <div className="mt-3 grid gap-2 sm:grid-cols-2">
                   {starters.map((starter, index) => (
                     <button

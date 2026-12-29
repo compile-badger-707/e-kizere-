@@ -7,9 +7,9 @@ export const maxDuration = 60;
 type Message = { role: "user" | "assistant"; content: string };
 type CompanionMode = "vent" | "calm" | "next-step";
 const CRISIS_PATTERNS = [
-  /\\b(suicid(?:e|al)|kill myself|end my life|take my own life|want to die|wish i were dead|self[- ]?harm|hurt myself)\\b/i,
-  /\\b(kwiyahura|kwiyica|kwiyambura ubuzima|ndashaka gupfa|ndifuza gupfa|sinshaka kubaho|nifuza kwipfura)\\b/i,
-  /\\b(me tuer|suicid|mettre fin à mes jours|ne plus vivre|envie de mourir|me faire du mal)\\b/i,
+  /\b(suicid(?:e|al)|kill myself|end my life|take my own life|want to die|wish i were dead|self[- ]?harm|hurt myself)\b/i,
+  /\b(kwiyahura|kwiyica|kwiyambura ubuzima|ndashaka gupfa|ndifuza gupfa|sinshaka kubaho|nifuza kwipfura)\b/i,
+  /\b(me tuer|suicid|mettre fin à mes jours|ne plus vivre|envie de mourir|me faire du mal)\b/i,
 ];
 function isCrisisMessage(value: string) {
   return CRISIS_PATTERNS.some((pattern) => pattern.test(value.normalize("NFC")));
@@ -21,15 +21,6 @@ export async function POST(request: NextRequest) {
   if (origin && origin !== new URL(request.url).origin) {
     return NextResponse.json({ error: "Ubusabe ntibwemewe." }, { status: 403 });
   }
-  const key = process.env.GEMINI_API_KEY;
-  if (!key) return NextResponse.json({ error: "Gemini ntirashyirwaho." }, { status: 503 });
-
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-  const now = Date.now();
-  const recent = (requests.get(ip) || []).filter(t => now - t < 60000);
-  if (recent.length >= 8) return NextResponse.json({ error: "Tegereza gato wongere ugerageze." }, { status: 429 });
-  requests.set(ip, [...recent, now]);
-
   let messages: Message[];
   let lang: "rw" | "en" | "fr" = "rw";
   let mode: CompanionMode = "vent";
@@ -51,6 +42,21 @@ export async function POST(request: NextRequest) {
   } catch {
     return NextResponse.json({ error: "Ubutumwa ntibwemewe." }, { status: 400 });
   }
+
+  // Screen for crisis before checking Gemini configuration or consuming an AI request.
+  const lastUserMessage = messages[messages.length - 1].content;
+  if (isCrisisMessage(lastUserMessage)) {
+    return NextResponse.json({ crisis: true }, { status: 200 });
+  }
+
+  const key = process.env.GEMINI_API_KEY;
+  if (!key) return NextResponse.json({ error: "Gemini ntirashyirwaho." }, { status: 503 });
+
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const now = Date.now();
+  const recent = (requests.get(ip) || []).filter(t => now - t < 60000);
+  if (recent.length >= 8) return NextResponse.json({ error: "Tegereza gato wongere ugerageze." }, { status: 429 });
+  requests.set(ip, [...recent, now]);
 
   try {
     const callGemini = () => fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent", {

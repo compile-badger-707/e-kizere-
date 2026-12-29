@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
-export const revalidate = 43200;
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 // National Rwanda public health-facility dataset maintained by RBC.
 // The previous bug_Health_facilities service is a Bugesera-only project.
@@ -52,7 +53,7 @@ async function fetchLayer(config: LayerConfig) {
       f: "geojson",
     }).toString();
 
-    const response = await fetch(url, { next: { revalidate: 43200 } });
+    const response = await fetch(url, { signal: AbortSignal.timeout(12000), cache: "no-store" });
     if (!response.ok) {
       throw new Error(`RBC GIS layer ${config.id} returned ${response.status}`);
     }
@@ -127,8 +128,20 @@ async function fetchLayer(config: LayerConfig) {
 
 export async function GET() {
   try {
-    const layerResults = await Promise.all(LAYERS.map(fetchLayer));
-    const facilities = layerResults.flat() as any[];
+    // RBC's public GIS can temporarily return 503 or time out. Do not let one
+    // unavailable layer break the entire map or the production build.
+    const layerResults = await Promise.allSettled(LAYERS.map(fetchLayer));
+    const facilities = layerResults.flatMap((result, index) => {
+      if (result.status === "fulfilled") return result.value;
+      console.error(`RBC GIS layer ${LAYERS[index].id} unavailable:`, result.reason);
+      return [];
+    }) as any[];
+    if (facilities.length === 0) {
+      return NextResponse.json(
+        { facilities: [], count: 0, warning: "RBC facility data is temporarily unavailable.", source: "Rwanda Biomedical Centre (RBC) — Public Health Facilities Mapping" },
+        { status: 200, headers: { "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600" } }
+      );
+    }
     const unique = Array.from(
       new Map(facilities.map((item) => [item.id, item])).values()
     );

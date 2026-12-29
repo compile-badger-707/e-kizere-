@@ -84,7 +84,7 @@ export default function SiteNavigation() {
       {menuOpen && (
         <div className="border-t border-[#D1F4F2] bg-white px-4 pb-5 pt-3 shadow-xl xl:hidden">
           <nav aria-label="Mobile navigation" className="mx-auto grid max-w-7xl gap-1">
-            {pillarLinks.map((item) => (
+            {visiblePillarLinks.map((item) => (
               <Link key={item.href} href={item.href} onClick={() => setMenuOpen(false)}
                 className={`rounded-xl px-4 py-3 text-sm font-bold transition ${(pathname === item.href || pathname.startsWith(item.href + "/")) ? "bg-[#D1F4F2] text-[#176E67]" : "text-[#264653] hover:bg-[#F5FFFE]"}`}>
                 {item.labels[languageIndex]} <span className="float-right">→</span>

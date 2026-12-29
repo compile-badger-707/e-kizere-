@@ -21,6 +21,7 @@ export default function CompanionPage() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [crisis, setCrisis] = useState(false);
 
   async function sendMessage(event?: FormEvent, preset?: string) {
     event?.preventDefault();
@@ -35,6 +36,7 @@ export default function CompanionPage() {
     setMessages(nextMessages);
     setInput("");
     setError("");
+    setCrisis(false);
     setLoading(true);
 
     try {
@@ -45,6 +47,10 @@ export default function CompanionPage() {
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Ntibyashobotse kubona igisubizo.");
+      if (data.crisis === true) {
+        setCrisis(true);
+        return;
+      }
       setMessages((current) => [...current, { role: "assistant", content: data.reply }]);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Habaye ikibazo. Ongera ugerageze.");
@@ -71,6 +77,10 @@ export default function CompanionPage() {
           </header>
 
           <div className="space-y-6 px-5 py-7 sm:px-9">
+            <div className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-950">
+              <strong>{t("Icyitonderwa:","Important:","Important :")}</strong>{" "}
+              {t("E-Kizere Companion ni AI igufasha kuganira no gutekereza; si therapist cyangwa inzobere mu buvuzi. Ntisuzuma indwara kandi ntisimbura ubufasha bw'umuntu. Mu kaga ako kanya hamagara 112 cyangwa 912.","E-Kizere Companion is an AI for conversation and reflection, not a therapist or medical professional. It does not diagnose and cannot replace human support. For immediate danger call 112 or 912.","E-Kizere Companion est une IA de conversation, pas un thérapeute ni un professionnel de santé. Elle ne pose pas de diagnostic et ne remplace pas une aide humaine. En cas de danger immédiat, appelez le 112 ou le 912.")}
+            </div>
             <div className="rounded-2xl border border-kizere-mint bg-gradient-to-br from-kizere-cream to-white p-5 shadow-sm">
               <p className="font-bold text-kizere-forest">{t("Muraho, ikaze muri E-Kizere. ♡","Hello, welcome to E-Kizere. ♡","Bonjour, bienvenue sur E-Kizere. ♡")}</p>
               <p className="mt-2 leading-7 text-gray-700">
@@ -137,6 +147,19 @@ export default function CompanionPage() {
                   {t("Tangira ikiganiro gishya","Start a new conversation","Commencer une nouvelle conversation")}
                 </button>
               </div>
+            )}
+
+            {crisis && (
+              <section role="alert" aria-live="assertive" className="rounded-2xl border-2 border-red-300 bg-red-50 p-5 text-red-950">
+                <h2 className="text-lg font-black">{t("Ukeneye ubufasha bw'umuntu nonaha","You deserve immediate human support","Vous méritez une aide humaine immédiate")}</h2>
+                <p className="mt-2 text-sm leading-6">{t("Niba ushobora kuba wakwiyambura ubuzima cyangwa ukikomeretsa, ntugume wenyine. Jya kure y'ibintu byakugirira nabi niba bishoboka, wegere umuntu wizeye umusabe kugumana nawe. Mu kaga ako kanya hamagara 112; niba ukeneye ambulance hamagara 912. Ushobora guhamagara 114 kugira ngo ubone amakuru ajyanye n'ubuzima. 116 ni Child Help Line igenewe abana n'ibibazo byo kurengerwa kw'abana.","If you may harm yourself, please do not stay alone. Move away from anything you could use to hurt yourself if safe, and ask someone you trust to stay with you. For immediate danger call 112; for an ambulance call 912. Call 114 for health information. 116 is the Child Help Line for child protection concerns.","Si vous risquez de vous faire du mal, ne restez pas seul. Éloignez-vous de tout objet dangereux si possible et demandez à une personne de confiance de rester avec vous. En cas de danger immédiat, appelez le 112 ; pour une ambulance, le 912. Le 114 fournit des informations sanitaires. Le 116 est la ligne d'aide aux enfants.")}</p>
+                <div className="mt-4 flex flex-wrap gap-3">
+                  <a href="tel:112" className="rounded-xl bg-red-800 px-4 py-3 text-sm font-black text-white">112 · {t("Ubutabazi","Emergency","Urgences")}</a>
+                  <a href="tel:912" className="rounded-xl bg-red-800 px-4 py-3 text-sm font-black text-white">912 · Ambulance</a>
+                  <a href="tel:114" className="rounded-xl border border-red-400 px-4 py-3 text-sm font-bold text-red-950">114 · {t("Amakuru y'ubuzima","Health information","Informations sanitaires")}</a>
+                </div>
+                <p className="mt-3 text-xs leading-5">{t("Niba udashobora guhamagara, saba umuntu uri hafi yawe kuguhamagirira cyangwa kuguherekeza ku bitaro. E-Kizere ntishobora kohereza ubutabazi cyangwa kugusuzuma.","If you cannot call, ask someone nearby to call or accompany you to a health facility. E-Kizere cannot dispatch emergency help or assess your condition.","Si vous ne pouvez pas appeler, demandez à quelqu'un à proximité d'appeler ou de vous accompagner dans un établissement de santé. E-Kizere ne peut pas envoyer de secours ni évaluer votre état.")}</p>
+              </section>
             )}
 
             {error && (

@@ -36,7 +36,7 @@ export default function HelpMapPage() {
             <span className="inline-flex items-center gap-2 border border-[#74D3CE]/60 px-4 py-2 text-sm font-bold text-[#74D3CE]">
               <span className="h-2 w-2 rounded-full bg-[#2A9D8F]" /> E-Kizere · Help Map
             </span>
-            <h1 className="mt-6 max-w-xl text-4xl font-black leading-[1.08] tracking-tight text-[#264653] md:text-6xl">{t("Ubufasha buri hafi yawe.", "Support close to you.", "Un soutien près de chez vous.")}</h1>
+            <h1 className="mt-6 max-w-xl text-4xl font-black leading-[1.08] tracking-tight text-[#F5FFFE] md:text-6xl">{t("Ubufasha buri hafi yawe.", "Support close to you.", "Un soutien près de chez vous.")}</h1>
             <p className="mt-4 max-w-xl text-base leading-7 text-[#D1F4F2]">{t("Shakisha ibitaro n'ahandi hatangirwa ubufasha mu Rwanda. Reba aho biherereye ku ikarita, umenye amakuru y'ibanze, maze uhitemo aho wahera.", "Find hospitals and support services across Rwanda. See their locations on the map, review basic information and choose where to start.", "Trouvez des hôpitaux et des services de soutien au Rwanda. Consultez leur emplacement sur la carte, découvrez les informations essentielles et choisissez par où commencer.")}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#ikarita" className="inline-flex items-center bg-[#74D3CE] px-5 py-3.5 font-bold text-[#173943] transition hover:bg-white">{t("Shakisha ku ikarita", "Explore the map", "Explorer la carte")} <span className="ml-2">↓</span></a>
@@ -68,7 +68,7 @@ export default function HelpMapPage() {
         <section id="ikarita" className="scroll-mt-24 overflow-hidden border border-[#D1F4F2] bg-white">
           <div className="border-b border-[#D1F4F2] bg-white p-5 sm:p-7">
             <p className="text-xs font-extrabold uppercase tracking-widest text-[#2A9D8F]">{t("Ikarita y'u Rwanda", "Rwanda map", "Carte du Rwanda")}</p>
-            <h2 className="mt-2 text-2xl font-black md:text-3xl">{t("Shaka ubufasha bwa mental health mu Rwanda", "Find mental health support in Rwanda", "Trouver un soutien en santé mentale au Rwanda")}</h2>
+            <h2 className="mt-2 text-2xl font-black md:text-3xl">{t("Shaka ubufasha ku buzima bwo mu mutwe mu Rwanda", "Find mental health support in Rwanda", "Trouver un soutien en santé mentale au Rwanda")}</h2>
             <p className="mt-2 max-w-3xl text-sm leading-6 text-gray-600">{t("Ikarita ihuza ibitaro by'Akarere, ibigo by'icyitegererezo, ibigo byihariye bya mental health n'ibigo nderabuzima. Shakisha izina, hitamo Akarere cyangwa ubwoko bw'ikigo, hanyuma ukande ku kadomo urebe aho giherereye n'icyerekezo.", "The map brings together district hospitals, referral facilities, specialist mental health facilities and health centres. Search by name, choose a district or facility type, then select a marker to view its location and directions.", "La carte rassemble les hôpitaux de district, les établissements de référence, les structures spécialisées en santé mentale et les centres de santé. Recherchez un nom, choisissez un district ou un type d’établissement, puis sélectionnez un repère pour voir son emplacement et l’itinéraire.")}</p>
           </div>
           <div className="p-4 sm:p-6"><RwandaFacilitiesMap /></div>

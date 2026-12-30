@@ -226,7 +226,7 @@ export default function CompanionPage() {
               <p className="mt-2 text-sm leading-6 text-amber-950">
                 {t("Iyi serivisi itanga amakuru rusange gusa; ntabwo isuzuma indwara, itanga ubuvuzi cyangwa ngo isimbure inzobere. Niba uri mu kaga ako kanya, jya ahantu hatekanye, wegere umuntu wizeye cyangwa inzego z’ubutabazi zo mu gace urimo.","This service provides general information, not diagnosis or treatment, and does not replace a professional. If you are in immediate danger, move somewhere safe and contact someone you trust or local emergency services.","Ce service fournit des informations générales, sans diagnostic ni traitement, et ne remplace pas un professionnel. En cas de danger immédiat, mettez-vous en sécurité et contactez une personne de confiance ou les secours locaux.")}
               </p>
-              <a href="/her" className="mt-3 inline-block text-sm font-bold text-kizere-forest underline">
+              <a href="/professional-support" className="mt-3 inline-block text-sm font-bold text-kizere-forest underline">
                 {t("Reba ibigo n&apos;imirongo y&apos;ubufasha →","View support organizations and helplines →","Voir les organismes et lignes d’aide →")}
               </a>
             </section>

@@ -44,7 +44,7 @@ export default function SiteNavigation() {
   if (pathname === "/" || pathname === "/dashboard" || pathname.startsWith("/dashboard/")) return null;
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[#D1F4F2]/80 bg-[#F5FFFE]/85 shadow-[0_8px_30px_rgba(38,70,83,.045)] backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-[#D1F4F2] bg-[#F5FFFE]">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         <Link href="/" className="group flex shrink-0 items-center gap-2.5" aria-label="E-Kizere home">
           <span className="grid h-10 w-10 place-items-center overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-[#D1F4F2]">
@@ -56,7 +56,7 @@ export default function SiteNavigation() {
         <nav aria-label="Main navigation" className="hidden items-center gap-1 xl:flex">
           {visiblePillarLinks.map((item) => (
             <Link key={item.href} href={item.href} aria-current={pathname === item.href || pathname.startsWith(item.href + "/") ? "page" : undefined}
-              className={`rounded-full px-3 py-2 text-[12px] font-bold transition-colors hover:bg-[#D1F4F2] hover:text-[#176E67] ${(pathname === item.href || pathname.startsWith(item.href + "/")) ? "bg-[#D1F4F2] text-[#176E67]" : "text-[#527078]"}`}>
+              className={`rounded-md px-3 py-2 text-[12px] font-bold transition-colors hover:bg-[#D1F4F2] hover:text-[#176E67] ${(pathname === item.href || pathname.startsWith(item.href + "/")) ? "bg-[#D1F4F2] text-[#176E67]" : "text-[#527078]"}`}>
               {item.labels[languageIndex]}
             </Link>
           ))}
@@ -64,10 +64,10 @@ export default function SiteNavigation() {
 
         <div className="hidden items-center gap-3 xl:flex">
           <LanguageSelect />
-          <Link href="/login" className="rounded-full px-4 py-2.5 text-sm font-bold text-[#264653] transition hover:bg-[#D1F4F2]">
+          <Link href="/login" className="rounded-md px-4 py-2.5 text-sm font-bold text-[#264653] transition hover:bg-[#D1F4F2]">
             {lang === "en" ? "Log in" : lang === "fr" ? "Connexion" : "Injira"}
           </Link>
-          <Link href="/signup" className="rounded-full bg-[#264653] px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-[#264653]/15 transition hover:-translate-y-0.5 hover:bg-[#2A9D8F]">
+          <Link href="/signup" className="rounded-md bg-[#264653] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#2A9D8F]">
             {lang === "en" ? "Get started" : lang === "fr" ? "Commencer" : "Tangira"}
           </Link>
         </div>

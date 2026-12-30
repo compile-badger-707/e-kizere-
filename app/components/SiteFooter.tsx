@@ -35,6 +35,7 @@ export default function SiteFooter() {
             <a href="tel:912" className="text-[#D1F4F2]/90 hover:text-white"><strong className="text-[#74D3CE]">912</strong><span className="block text-xs leading-5">{t("Imbangukiragutabara","Ambulance","Ambulance")}</span></a>
             <a href="tel:3512" className="text-[#D1F4F2]/90 hover:text-white"><strong className="text-[#74D3CE]">3512</strong><span className="block text-xs leading-5">{t("Ihohoterwa rishingiye ku gitsina","Gender-based violence","Violences basées sur le genre")}</span></a>
             <a href="tel:3029" className="text-[#D1F4F2]/90 hover:text-white"><strong className="text-[#74D3CE]">3029</strong><span className="block text-xs leading-5">{t("Isange One Stop Centre","Isange One Stop Centre","Isange One Stop Centre")}</span></a>
+            <a href="tel:116" className="text-[#D1F4F2]/90 hover:text-white"><strong className="text-[#74D3CE]">116</strong><span className="block text-xs leading-5">{t("Umurongo w'abana","Child helpline","Ligne d’aide aux enfants")}</span></a>
           </div>
         </div>
       </div>

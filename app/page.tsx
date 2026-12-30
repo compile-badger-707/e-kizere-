@@ -29,16 +29,25 @@ export default function HomePage() {
   const { lang } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
   const c = copy[lang];
-  const nav = [["/community","Community"],["/her","HER"],["/help-map","Help Map"],["/learning","Learning"]];
+  const nav = [
+    ["/community", lang === "rw" ? "Umuryango" : lang === "fr" ? "Communauté" : "Community"],
+    ["/her", "HER"],
+    ["/help-map", lang === "rw" ? "Ikarita y'ubufasha" : lang === "fr" ? "Carte d’aide" : "Help Map"],
+    ["/learning", lang === "rw" ? "Amasomo" : lang === "fr" ? "Apprendre" : "Learning"],
+  ];
+  const supportLabel = lang === "rw" ? "Ubufasha" : lang === "fr" ? "Soutien" : "Support";
+  const companionLabel = lang === "rw" ? "Umufasha wa AI" : lang === "fr" ? "Assistant IA" : "AI Companion";
+  const loginLabel = lang === "rw" ? "Injira" : lang === "fr" ? "Connexion" : "Log in";
+  const signupLabel = lang === "rw" ? "Iyandikishe" : lang === "fr" ? "S’inscrire" : "Sign up";
   return (
     <main className="overflow-hidden bg-[#F5FFFE] text-[#264653]">
       <header className="absolute inset-x-0 top-4 z-40 px-3 sm:px-5">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 rounded-2xl border border-white/70 bg-white/90 px-4 py-3 shadow-[0_12px_40px_rgba(12,45,53,.13)] backdrop-blur-xl sm:rounded-full sm:px-6">
           <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="E-Kizere home"><span className="grid h-10 w-10 place-items-center overflow-hidden rounded-xl bg-white"><img src="/images/log.png" alt="" className="h-10 w-10 object-contain"/></span><span className="text-xl font-black tracking-tight">E-Kizere<span className="text-[#2A9D8F]">.</span></span></Link>
-          <nav className="hidden items-center gap-5 lg:flex">{nav.map(([href,label])=><Link key={href} href={href} className="text-xs font-bold text-[#45656B] transition hover:text-[#2A9D8F]">{label}</Link>)}<Link href="/professional-support" className="text-xs font-bold text-[#45656B] hover:text-[#2A9D8F]">Support</Link></nav>
-          <div className="flex items-center gap-2"><LanguageSelect/><Link href="/login" className="hidden rounded-full px-4 py-2 text-xs font-bold sm:inline-flex">{lang==="rw"?"Injira":lang==="fr"?"Connexion":"Log in"}</Link><Link href="/signup" className="hidden rounded-full bg-[#264653] px-5 py-2.5 text-xs font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-[#2A9D8F] sm:inline-flex">{lang==="rw"?"Tangira":lang==="fr"?"S’inscrire":"Get started"}</Link><button type="button" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={()=>setMenuOpen(!menuOpen)} className="grid h-10 w-10 place-items-center rounded-xl border border-[#D1F4F2] text-lg sm:hidden">{menuOpen?"×":"☰"}</button></div>
+          <nav aria-label="Main navigation" className="hidden items-center gap-5 lg:flex">{nav.map(([href,label])=><Link key={href} href={href} className="text-xs font-bold text-[#45656B] transition hover:text-[#2A9D8F]">{label}</Link>)}<Link href="/professional-support" className="text-xs font-bold text-[#45656B] hover:text-[#2A9D8F]">{supportLabel}</Link><Link href="/companion" className="text-xs font-bold text-[#45656B] hover:text-[#2A9D8F]">{companionLabel}</Link></nav>
+          <div className="flex items-center gap-2"><LanguageSelect/><Link href="/login" className="hidden rounded-full px-4 py-2 text-xs font-bold sm:inline-flex">{loginLabel}</Link><Link href="/signup" className="hidden rounded-full bg-[#264653] px-5 py-2.5 text-xs font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-[#2A9D8F] sm:inline-flex">{lang==="rw"?"Tangira":lang==="fr"?"Commencer":"Get started"}</Link><button type="button" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={()=>setMenuOpen(!menuOpen)} className="grid h-10 w-10 place-items-center rounded-xl border border-[#D1F4F2] text-lg sm:hidden">{menuOpen?"×":"☰"}</button></div>
         </div>
-        {menuOpen && <nav className="mx-auto mt-2 grid max-w-7xl gap-1 rounded-2xl border border-[#D1F4F2] bg-white p-3 shadow-xl sm:hidden">{[...nav,["/professional-support","Support"],["/companion","AI Companion"],["/login","Log in"],["/signup","Sign up"]].map(([href,label])=><Link key={href} href={href} onClick={()=>setMenuOpen(false)} className="rounded-xl px-4 py-3 text-sm font-bold hover:bg-[#F5FFFE]">{label} →</Link>)}</nav>}
+        {menuOpen && <nav className="mx-auto mt-2 grid max-w-7xl gap-1 rounded-2xl border border-[#D1F4F2] bg-white p-3 shadow-xl sm:hidden">{[...nav,["/professional-support",supportLabel],["/companion",companionLabel],["/login",loginLabel],["/signup",signupLabel]].map(([href,label])=><Link key={href} href={href} onClick={()=>setMenuOpen(false)} className="rounded-xl px-4 py-3 text-sm font-bold hover:bg-[#F5FFFE]">{label} →</Link>)}</nav>}
       </header>
 
       <section className="bg-[#264653] px-5 pb-16 pt-32 text-[#F5FFFE] sm:px-8 lg:pb-20 lg:pt-40">

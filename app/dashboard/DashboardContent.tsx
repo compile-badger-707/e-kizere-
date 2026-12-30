@@ -40,7 +40,7 @@ export default function DashboardContent({ displayName, showHer }: DashboardCont
         <section className="relative overflow-hidden border-l-4 border-[#74D3CE] bg-[#264653] px-6 py-10 text-white sm:px-10 sm:py-14">
           <div className="max-w-3xl">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#A9E8DF]">{t("Aho utangirira", "Your starting point", "Votre point de départ")}</p>
-            <h1 className="mt-3 text-3xl font-black leading-tight sm:text-4xl">{t("Muraho", "Hello", "Bonjour")}, {displayName}</h1>
+            <h1 className="mt-3 text-3xl font-black leading-tight sm:text-4xl">{t("Muraho", "Hello", "Bonjour")}, {displayName || t("Nshuti", "friend", "ami")}</h1>
             <p className="mt-4 max-w-xl text-base leading-7 text-white/80 sm:text-lg">
               {t("E-Kizere ni urubuga rugamije guteza imbere imyumvire myiza ku buzima bwo mu mutwe, guha abantu icyizere no kubafasha kubona inkunga n'ubufasha igihe babikeneye. Ni ahantu umuntu ashobora kwisanzura, kumva ko atari wenyine no kubona inzira imufasha gukomeza ubuzima afite icyizere.", "E-Kizere promotes mental health awareness, hope and support. It helps people find information, encouragement and pathways to support when they need them. It is a place to feel heard, know you are not alone and find a way forward.", "E-Kizere promeut la sensibilisation à la santé mentale, l’espoir et le soutien. La plateforme aide chacun à trouver des informations, des encouragements et des voies d’accès à l’aide nécessaire. C’est un espace où l’on peut être écouté, se sentir moins seul et trouver une voie pour avancer.")}
             </p>

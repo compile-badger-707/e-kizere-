@@ -167,22 +167,22 @@ export default function HerPage() {
     <main className="min-h-screen overflow-hidden bg-kizere-cream">
 
 
-      <section className="relative overflow-hidden bg-gradient-to-br from-kizere-cream via-kizere-mint to-white px-5 py-16 md:py-24">
-        <div className="mx-auto grid max-w-6xl animate-kizere-in gap-10 md:grid-cols-2 md:items-center">
+      <section className="bg-[#264653] px-5 py-16 text-white md:py-20">
+        <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-2 md:items-center">
           <div>
-            <span className="inline-flex rounded-full bg-white px-4 py-2 text-sm font-bold text-kizere-green">{t("E-Kizere HER · Inkingi ya kabiri","E-Kizere HER · Pillar two","E-Kizere HER · Deuxième pilier")}</span>
-            <div className="mt-7 text-5xl">💜</div>
-            <h1 className="mt-5 text-4xl font-black leading-[1.08] tracking-tight text-kizere-forest md:text-6xl">{t("Ahantu abagore n’abakobwa bumvwa, bagashyigikirwa.","A space where women and girls are heard and supported.","Un espace où les femmes et les filles sont écoutées et soutenues.")}</h1>
-            <p className="mt-6 text-lg leading-8 text-gray-700">{t("E-Kizere HER igamije guteza imbere umutekano, icyubahiro, ubuzima bwiza n'amahirwe y'abagore n'abakobwa.","E-Kizere HER promotes safety, dignity, well-being and opportunities for women and girls.","E-Kizere HER favorise la sécurité, la dignité, le bien-être et les opportunités des femmes et des filles.")}</p>
+            <span className="inline-flex border border-[#74D3CE]/60 px-4 py-2 text-sm font-bold text-[#74D3CE]">{t("E-Kizere HER · Inkingi ya kabiri","E-Kizere HER · Pillar two","E-Kizere HER · Deuxième pilier")}</span>
+            
+            <h1 className="mt-5 text-4xl font-black leading-[1.08] tracking-tight text-white md:text-6xl">{t("Ahantu abagore n’abakobwa bumvwa, bagashyigikirwa.","A space where women and girls are heard and supported.","Un espace où les femmes et les filles sont écoutées et soutenues.")}</h1>
+            <p className="mt-6 text-lg leading-8 text-[#D1F4F2]">{t("E-Kizere HER igamije guteza imbere umutekano, icyubahiro, ubuzima bwiza n'amahirwe y'abagore n'abakobwa.","E-Kizere HER promotes safety, dignity, well-being and opportunities for women and girls.","E-Kizere HER favorise la sécurité, la dignité, le bien-être et les opportunités des femmes et des filles.")}</p>
           </div>
           <div>
             <PhotoBanner
-              src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=1600&q=85"
+              src="/images/services/her.jpg"
               alt="Abagore babiri b'Abanyafurika bamwenyura bari kumwe"
               credit="Unsplash"
               creditHref="https://unsplash.com/license"
             />
-            <div className="mt-4 rounded-2xl bg-kizere-forest p-6 text-white">
+            <div className="mt-4 border-l-4 border-[#74D3CE] bg-[#173943] p-6 text-white">
               <p className="text-sm font-bold uppercase tracking-widest text-kizere-mint">{t("Ubutumwa bwacu","Our message","Notre message")}</p>
               <p className="mt-3 text-xl font-bold leading-relaxed">{t("“Ijwi ryawe rifite agaciro. Ukwiriye kubahwa, kumvwa no kugira amahitamo atekanye.”","Your voice matters. You deserve respect, to be heard and to make safe choices.","Votre voix compte. Vous méritez le respect, d’être écoutée et de faire des choix sûrs.")}</p>
             </div>
@@ -226,7 +226,7 @@ export default function HerPage() {
           {filteredResources.map((resource) => {
             const isOpen = openId === resource.id;
             return (
-              <article key={resource.id} className="kizere-card overflow-hidden rounded-2xl border border-kizere-mint/80 bg-white shadow-sm transition duration-300 hover:-translate-y-0.5 hover:shadow-lg">
+              <article key={resource.id} className="overflow-hidden border border-[#D1F4F2] bg-white transition-colors hover:bg-[#F5FFFE]">
                 <button
                   type="button"
                   onClick={() => setOpenId(isOpen ? null : resource.id)}
@@ -243,7 +243,7 @@ export default function HerPage() {
                   <span className="pt-1 text-xl font-bold text-kizere-green" aria-hidden="true">{isOpen ? "−" : "+"}</span>
                 </button>
                 {isOpen && (
-                  <div id={`details-${resource.id}`} className="border-t border-gray-100 bg-kizere-cream px-6 py-5">
+                  <div id={`details-${resource.id}`} className="border-t border-[#D1F4F2] bg-[#F5FFFE] px-6 py-5">
                     <ul className="list-disc space-y-3 pl-5 leading-7 text-gray-700">
                       {resource.details.map((detail) => <li key={detail}>{detail}</li>)}
                     </ul>
@@ -308,7 +308,7 @@ export default function HerPage() {
           <p className="mt-4 max-w-3xl leading-7 text-gray-600">{t("Aya ni amakuru y'ibanze twakuye ku mbuga z'inzego za Leta n'ibigo ubwabyo. Hamagara cyangwa ubanze ugenzure serivisi n'igihe ikorera mbere yo kujyayo. E-Kizere ntihagarariye ibi bigo kandi ntigenzura uko buri dosiye yihariye ikurikiranwa.","These basic details come from official and organizational websites. Check services and hours before visiting. E-Kizere does not represent these organizations or oversee individual cases.","Ces renseignements proviennent de sites officiels. Vérifiez les services et horaires avant de vous déplacer. E-Kizere ne représente pas ces organismes et ne supervise pas les dossiers individuels.")}</p>
 
           <div className="mt-7 grid gap-4 md:grid-cols-2">
-            <article className="rounded-2xl border border-kizere-mint bg-kizere-cream p-6">
+            <article className="border-t-2 border-[#74D3CE] bg-white p-6">
               <span className="text-2xl" aria-hidden="true">🏥</span>
               <h3 className="mt-3 text-xl font-extrabold text-kizere-forest">Isange One Stop Centre</h3>
               <p className="mt-2 text-sm font-bold text-kizere-green">Ubuvuzi · Ubufasha bwo mu mutwe · Ubutabera · Kurindwa</p>

@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import RwandaFacilitiesMap from "./RwandaFacilitiesMap";
 import { useLanguage } from "../components/Language";
 

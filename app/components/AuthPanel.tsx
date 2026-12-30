@@ -90,7 +90,7 @@ export default function AuthPanel({ mode }: Props) {
     <main className={`auth-page ${isLogin ? "auth-login" : "auth-signup"}`}>
       <div className="auth-orb auth-orb-one" />
       <div className="auth-orb auth-orb-two" />
-      <Link href="/" className="auth-brand"><span className="auth-brand-mark">♡</span> E-Kizere</Link>
+      <Link href="/" className="auth-brand"><span className="auth-brand-mark"><img src="/images/log.png" alt="" className="h-9 w-9 object-contain" /></span> E-Kizere</Link>
       <section className="auth-card" aria-label={isLogin ? "Login" : "Sign up"}>
         <div className="auth-welcome">
           <div className="auth-welcome-content">
@@ -102,7 +102,7 @@ export default function AuthPanel({ mode }: Props) {
         </div>
         <div className="auth-form-side">
           <div className="auth-form-inner">
-            <div className="auth-mobile-brand">♡ E-Kizere</div>
+            <div className="auth-mobile-brand"><img src="/images/log.png" alt="" className="h-8 w-8 object-contain" /> E-Kizere</div>
             <span className="auth-eyebrow">{isLogin ? "YOUR SAFE SPACE" : "START YOUR JOURNEY"}</span>
             <h1>{isLogin ? copy.loginTitle : copy.signupTitle}</h1>
             <p className="auth-subtitle">{copy.privacy}</p>

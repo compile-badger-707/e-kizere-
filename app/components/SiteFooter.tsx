@@ -30,13 +30,7 @@ export default function SiteFooter() {
           <h2 className="text-sm font-black uppercase tracking-widest text-[#74D3CE]">{t("Ubufasha bwihutirwa","Emergency help · Free calls","Aide urgente · Appels gratuits")}</h2>
           <p className="mt-3 text-sm leading-6 text-[#D1F4F2]/80">{t("Ukeneye ubufasha bwihutirwa ku buzima? Hamagara umurongo utishyurwa wa serivisi z'ubuzima.","Need urgent health support? Call Rwanda’s toll-free health services line.","Besoin d’une aide médicale urgente ? Appelez la ligne gratuite des services de santé du Rwanda.")}</p>
           <a href="tel:114" className="mt-4 flex items-center justify-between gap-3 border border-[#74D3CE]/60 bg-[#264653] px-4 py-3 transition hover:bg-[#2A9D8F]" aria-label={t("Hamagara 114, umurongo utishyurwa w'ubuzima","Call 114, toll-free health support line","Appeler le 114, ligne gratuite d’aide médicale")}><span><span className="block text-xs font-bold text-[#D1F4F2]">{t("Serivisi z'ubuzima · Ubuntu","Health services · Toll-free","Services de santé · Gratuit")}</span><strong className="mt-1 block text-2xl font-black tracking-wider">114</strong></span><span aria-hidden="true" className="text-2xl text-[#74D3CE]">↗</span></a>
-          <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
-            <a href="tel:112" className="text-[#D1F4F2]/90 hover:text-white"><strong className="text-[#74D3CE]">112</strong><span className="block text-xs leading-5">{t("Ubutabazi rusange","Emergency","Urgences")}</span></a>
-            <a href="tel:912" className="text-[#D1F4F2]/90 hover:text-white"><strong className="text-[#74D3CE]">912</strong><span className="block text-xs leading-5">{t("Imbangukiragutabara","Ambulance","Ambulance")}</span></a>
-            <a href="tel:3512" className="text-[#D1F4F2]/90 hover:text-white"><strong className="text-[#74D3CE]">3512</strong><span className="block text-xs leading-5">{t("Ihohoterwa rishingiye ku gitsina","Gender-based violence","Violences basées sur le genre")}</span></a>
-            <a href="tel:3029" className="text-[#D1F4F2]/90 hover:text-white"><strong className="text-[#74D3CE]">3029</strong><span className="block text-xs leading-5">{t("Isange One Stop Centre","Isange One Stop Centre","Isange One Stop Centre")}</span></a>
-            <a href="tel:116" className="text-[#D1F4F2]/90 hover:text-white"><strong className="text-[#74D3CE]">116</strong><span className="block text-xs leading-5">{t("Umurongo w'abana","Child helpline","Ligne d’aide aux enfants")}</span></a>
-          </div>
+
         </div>
       </div>
       <div className="border-t border-white/10"><div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-3 px-5 py-5 text-xs text-[#D1F4F2]/65 sm:px-8"><span>© {new Date().getFullYear()} E-Kizere. {t("Uburenganzira bwose burabitswe.","All rights reserved.","Tous droits réservés.")}</span><span>Rwanda · UBUFASHA N’ICYIZERE</span></div></div>

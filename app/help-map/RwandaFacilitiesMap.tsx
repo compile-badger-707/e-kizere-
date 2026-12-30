@@ -204,7 +204,7 @@ export default function RwandaFacilitiesMap() {
         </label>
         <label className="text-sm font-bold text-[#264653]">Ubwoko bw’ikigo
           <select value={facilityKind} onChange={(e) => { setFacilityKind(e.target.value); setSelected(null); }} className="mt-2 w-full rounded-xl border border-[#D1F4F2] bg-white px-4 py-3">
-            <option value={"Byose"}>{t("Byose","All","Tout")}</option><option value={"Ibitaro by'Akarere"}>{t("Ibitaro by'Akarere","District hospitals","Hôpitaux de district")}</option><option value={"Ibigo bifite serivisi za mental health"}>{t("Ibigo bifite serivisi za mental health","Mental health services","Services de santé mentale")}</option><option value={"Ibigo nderabuzima"}>{t("Ibigo nderabuzima","Health centres","Centres de santé")}</option>
+            <option value={"Byose"}>{t("Byose","All","Tout")}</option><option value={"Ibitaro by'Akarere"}>{t("Ibitaro by'Akarere","District hospitals","Hôpitaux de district")}</option><option value={"{t("Ibigo bifite serivisi z'ubuzima bwo mu mutwe", "Facilities with mental health services", "Établissements offrant des services de santé mentale")}"}>{t("Ibigo bifite serivisi za mental health","Mental health services","Services de santé mentale")}</option><option value={"Ibigo nderabuzima"}>{t("Ibigo nderabuzima","Health centres","Centres de santé")}</option>
           </select>
         </label>
       </div>
@@ -213,7 +213,7 @@ export default function RwandaFacilitiesMap() {
         <button type="button" onClick={resetMap} className="rounded-full border border-[#2A9D8F] px-4 py-2 font-bold text-[#264653] hover:bg-[#F5FFFE]">{t("Subiza ku ntangiriro","Reset map","Réinitialiser la carte")}</button>
       </div>
       {error && <p role="alert" className="mt-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-950">{error}</p>}
-      <div className="kizere-photo mt-4 overflow-hidden rounded-2xl border border-[#D1F4F2] bg-white shadow-xl shadow-[#264653]/10">
+      <div className="mt-4 overflow-hidden border border-[#D1F4F2] bg-white">
         <div className="flex flex-wrap items-center justify-between gap-2 bg-[#264653] px-4 py-3 text-sm font-bold text-white">
           <span>{t("Ikarita y'ibigo bitanga ubufasha mu Rwanda","Support facilities in Rwanda","Établissements de soutien au Rwanda")}</span><span className="text-xs font-medium text-[#D1F4F2]">{t("Koresha + / − cyangwa zoom ukoresheje intoki","Use + / − or pinch to zoom","Utilisez + / − ou pincez pour zoomer")}</span>
         </div>
@@ -243,7 +243,7 @@ export default function RwandaFacilitiesMap() {
             <dl className="mt-4 grid gap-3 border-t border-[#D1F4F2] pt-4 text-sm sm:grid-cols-2">
               <div><dt className="font-bold text-[#2A9D8F]">{t("Umurenge","Sector","Secteur")}</dt><dd className="mt-1 text-[#264653]">{selected.sector || "—"}</dd></div>
               <div><dt className="font-bold text-[#2A9D8F]">{t("Akagari","Cell","Cellule")}</dt><dd className="mt-1 text-[#264653]">{selected.cell || "—"}</dd></div>
-              <div><dt className="font-bold text-[#2A9D8F]">Coordinates</dt><dd className="mt-1 text-[#264653]">{selected.latitude.toFixed(5)}, {selected.longitude.toFixed(5)}</dd></div>
+              <div><dt className="font-bold text-[#2A9D8F]">{t("Aho giherereye", "Coordinates", "Coordonnées")}</dt><dd className="mt-1 text-[#264653]">{selected.latitude.toFixed(5)}, {selected.longitude.toFixed(5)}</dd></div>
               <div><dt className="font-bold text-[#2A9D8F]">{t("Serivisi","Services","Services")}</dt><dd className="mt-1 leading-6 text-gray-600">{selected.mentalHealthStatus || t("Baza ikigo wemeze serivisi zihari.","Contact the facility to confirm services.","Contactez l'établissement pour confirmer les services.")}</dd></div>
               <p className="sm:col-span-2 text-xs leading-5 text-gray-500">{t("Ifoto y'iki kigo ntiri mu makuru yemejwe dufite. Ntabwo dushyiraho ifoto itizewe.","A verified facility photo is not available in our source data. We do not display unverified images.","Aucune photo vérifiée n'est disponible dans nos données.")}</p>
             </dl>

@@ -129,7 +129,7 @@ export default function RwandaFacilitiesMap() {
       const category = normalizeText(item.category || item.type || "");
       const matchesKind = facilityKind === "Byose" ||
         (facilityKind === "Ibitaro by'Akarere" && category.includes("ibitaro by akarere")) ||
-        (facilityKind === "Ibigo bifite serivisi za mental health" && category.includes("mental health")) ||
+        (facilityKind === "{t("Ibigo bifite serivisi z'ubuzima bwo mu mutwe", "Facilities with mental health services", "Établissements offrant des services de santé mentale")}" && category.includes("mental health")) ||
         (facilityKind === "Ibigo nderabuzima" && (category.includes("ikigo nderabuzima") || category.includes("health centre") || category.includes("health center")));
       const searchable = normalizeText([item.name, item.type, item.category, item.district, item.province, item.sector, item.cell].join(" "));
       return matchesDistrict && matchesKind && (!term || searchable.includes(term));
@@ -221,8 +221,8 @@ export default function RwandaFacilitiesMap() {
       </div>
       <div className="mt-3 flex flex-wrap gap-3 text-xs font-semibold text-gray-600">
         <span className="inline-flex items-center gap-2"><i className="h-3 w-3 rounded-full bg-[#E07A5F]" /> Ibigo bifite serivisi za mental health</span>
-        <span className="inline-flex items-center gap-2"><i className="h-3 w-3 rounded-full bg-[#2A9D8F]" /> Ibitaro by’Akarere</span>
-        <span className="inline-flex items-center gap-2"><i className="h-3 w-3 rounded-full bg-[#74D3CE]" /> Ibigo nderabuzima n'ibindi</span>
+        <span className="inline-flex items-center gap-2"><i className="h-3 w-3 rounded-full bg-[#2A9D8F]" /> {t("Ibitaro by’Akarere", "District hospitals", "Hôpitaux de district")}</span>
+        <span className="inline-flex items-center gap-2"><i className="h-3 w-3 rounded-full bg-[#74D3CE]" /> {t("Ibigo nderabuzima n'ibindi", "Health centres and other facilities", "Centres de santé et autres établissements")}</span>
       </div>
 
       {selected && (
@@ -266,7 +266,7 @@ export default function RwandaFacilitiesMap() {
       {!loading && !error && !filtered.length && (query.trim() || district !== "Akarere kose" || facilityKind !== "Byose") && (
         <p className="mt-4 rounded-xl bg-[#F5FFFE] p-4 text-center text-sm text-gray-600">{t("Nta kigo gihuye n'ibyo wahisemo. Gerageza izina cyangwa uhitemo akarere kose.","No matching facility. Try another name or select all districts.","Aucun établissement correspondant. Essayez un autre nom ou sélectionnez tous les districts.")}</p>
       )}
-      <p className="mt-4 text-xs leading-5 text-gray-500">Amakuru y'ibigo akomoka kuri Rwanda Health Facilities GIS / Ministry of Health. Registry itanga ahantu n'ibyiciro by'ibigo, ariko ntitanga buri gihe amafoto, nimero za telefoni cyangwa serivisi zose. Hamagara ikigo cyangwa ubuyobozi bw'ubuzima mbere yo kugisura.</p>
+      <p className="mt-4 text-xs leading-5 text-gray-500">{t("Amakuru y'ibigo akomoka kuri Rwanda Health Facilities GIS / Ministry of Health. Registry itanga ahantu n'ibyiciro by'ibigo, ariko ntitanga buri gihe amafoto, nimero za telefoni cyangwa serivisi zose. Hamagara ikigo cyangwa ubuyobozi bw'ubuzima mbere yo kugisura.", "Facility information comes from Rwanda Health Facilities GIS / Ministry of Health. The registry provides locations and facility categories, but may not include photos, phone numbers or every service. Contact the facility or local health authority before visiting.", "Les informations proviennent de Rwanda Health Facilities GIS / Ministry of Health. Le registre fournit les emplacements et les catégories des établissements, mais pas toujours les photos, numéros de téléphone ou tous les services. Contactez l’établissement ou les autorités sanitaires locales avant votre visite.")}</p>
     </div>
   );
 }

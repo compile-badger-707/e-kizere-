@@ -128,9 +128,9 @@ export default function RwandaFacilitiesMap() {
         itemDistrict.includes(selectedDistrict) || (itemDistrict.length > 2 && selectedDistrict.includes(itemDistrict));
       const category = normalizeText(item.category || item.type || "");
       const matchesKind = facilityKind === "Byose" ||
-        (facilityKind === "Ibitaro by'Akarere" && category.includes("ibitaro by akarere")) ||
-        (facilityKind === "{t("Ibigo bifite serivisi z'ubuzima bwo mu mutwe", "Facilities with mental health services", "Établissements offrant des services de santé mentale")}" && category.includes("mental health")) ||
-        (facilityKind === "Ibigo nderabuzima" && (category.includes("ikigo nderabuzima") || category.includes("health centre") || category.includes("health center")));
+        (facilityKind === "district-hospitals" && category.includes("ibitaro by akarere")) ||
+        (facilityKind === "mental-health" && category.includes("mental health")) ||
+        (facilityKind === "health-centres" && (category.includes("ikigo nderabuzima") || category.includes("health centre") || category.includes("health center")));
       const searchable = normalizeText([item.name, item.type, item.category, item.district, item.province, item.sector, item.cell].join(" "));
       return matchesDistrict && matchesKind && (!term || searchable.includes(term));
     });
@@ -185,7 +185,7 @@ export default function RwandaFacilitiesMap() {
           <label htmlFor="facility-search">{t("Shakisha ikigo","Search facilities","Rechercher un établissement")}</label>
           <input id="facility-search" value={query} onChange={(e) => { setQuery(e.target.value); setSelected(null); }}
             onKeyDown={(e) => { if (e.key === "Enter" && suggestions[0]) focusFacility(suggestions[0]); }}
-            placeholder="Andika izina ry'ibitaro cyangwa ikigo..." autoComplete="off"
+            placeholder={t("Andika izina ry'ibitaro cyangwa ikigo...", "Enter a hospital or facility name...", "Saisissez le nom d’un hôpital ou d’un établissement...")} autoComplete="off"
             className="mt-2 w-full rounded-xl border border-[#D1F4F2] bg-white px-4 py-3 font-normal text-[#264653] shadow-sm outline-none transition placeholder:text-[#91A8AA] focus:border-[#2A9D8F] focus:ring-4 focus:ring-[#74D3CE]/15" />
           {suggestions.length > 0 && (
             <div className="absolute left-0 right-0 z-[1000] mt-1 max-h-64 overflow-y-auto rounded-xl border border-[#D1F4F2] bg-white p-1 shadow-xl">
@@ -197,14 +197,14 @@ export default function RwandaFacilitiesMap() {
             </div>
           )}
         </div>
-        <label className="text-sm font-bold text-[#264653]">Akarere
+        <label className="text-sm font-bold text-[#264653]">{t("Akarere", "District", "District")}
           <select value={district} onChange={(e) => { setDistrict(e.target.value); setSelected(null); }} className="mt-2 w-full rounded-xl border border-[#D1F4F2] bg-white px-4 py-3 text-[#264653] shadow-sm outline-none transition focus:border-[#2A9D8F] focus:ring-4 focus:ring-[#74D3CE]/15">
             <option value={"Akarere kose"}>{t("Akarere kose","All districts","Tous les districts")}</option>{districts.map((name) => <option key={name}>{name}</option>)}
           </select>
         </label>
-        <label className="text-sm font-bold text-[#264653]">Ubwoko bw’ikigo
+        <label className="text-sm font-bold text-[#264653]">{t("Ubwoko bw’ikigo", "Facility type", "Type d’établissement")}
           <select value={facilityKind} onChange={(e) => { setFacilityKind(e.target.value); setSelected(null); }} className="mt-2 w-full rounded-xl border border-[#D1F4F2] bg-white px-4 py-3">
-            <option value={"Byose"}>{t("Byose","All","Tout")}</option><option value={"Ibitaro by'Akarere"}>{t("Ibitaro by'Akarere","District hospitals","Hôpitaux de district")}</option><option value={"{t("Ibigo bifite serivisi z'ubuzima bwo mu mutwe", "Facilities with mental health services", "Établissements offrant des services de santé mentale")}"}>{t("Ibigo bifite serivisi za mental health","Mental health services","Services de santé mentale")}</option><option value={"Ibigo nderabuzima"}>{t("Ibigo nderabuzima","Health centres","Centres de santé")}</option>
+            <option value={"Byose"}>{t("Byose","All","Tout")}</option><option value="district-hospitals">{t("Ibitaro by'Akarere","District hospitals","Hôpitaux de district")}</option><option value="mental-health">{t("Ibigo bifite serivisi z'ubuzima bwo mu mutwe","Mental health services","Services de santé mentale")}</option><option value="health-centres">{t("Ibigo nderabuzima","Health centres","Centres de santé")}</option>
           </select>
         </label>
       </div>
@@ -217,10 +217,10 @@ export default function RwandaFacilitiesMap() {
         <div className="flex flex-wrap items-center justify-between gap-2 bg-[#264653] px-4 py-3 text-sm font-bold text-white">
           <span>{t("Ikarita y'ibigo bitanga ubufasha mu Rwanda","Support facilities in Rwanda","Établissements de soutien au Rwanda")}</span><span className="text-xs font-medium text-[#D1F4F2]">{t("Koresha + / − cyangwa zoom ukoresheje intoki","Use + / − or pinch to zoom","Utilisez + / − ou pincez pour zoomer")}</span>
         </div>
-        <div ref={mapElement} className="h-[380px] w-full bg-[#EAF6F5] sm:h-[480px]" aria-label="Ikarita y'u Rwanda igaragaza ibigo by'ubufasha" />
+        <div ref={mapElement} className="h-[380px] w-full bg-[#EAF6F5] sm:h-[480px]" aria-label={t("Ikarita y'u Rwanda igaragaza ibigo by'ubufasha", "Map of support facilities in Rwanda", "Carte des établissements de soutien au Rwanda")} />
       </div>
       <div className="mt-3 flex flex-wrap gap-3 text-xs font-semibold text-gray-600">
-        <span className="inline-flex items-center gap-2"><i className="h-3 w-3 rounded-full bg-[#E07A5F]" /> Ibigo bifite serivisi za mental health</span>
+        <span className="inline-flex items-center gap-2"><i className="h-3 w-3 rounded-full bg-[#E07A5F]" /> {t("Ibigo bifite serivisi z'ubuzima bwo mu mutwe", "Facilities with mental health services", "Établissements offrant des services de santé mentale")}</span>
         <span className="inline-flex items-center gap-2"><i className="h-3 w-3 rounded-full bg-[#2A9D8F]" /> {t("Ibitaro by’Akarere", "District hospitals", "Hôpitaux de district")}</span>
         <span className="inline-flex items-center gap-2"><i className="h-3 w-3 rounded-full bg-[#74D3CE]" /> {t("Ibigo nderabuzima n'ibindi", "Health centres and other facilities", "Centres de santé et autres établissements")}</span>
       </div>

@@ -213,7 +213,6 @@ export default function LearningPage() {
           <h2 className="text-2xl font-extrabold text-kizere-forest">{t("Ukeneye ubufasha burenze aya masomo?","Need more support?","Besoin de plus de soutien ?")}</h2>
           <p className="mt-4 leading-7 text-gray-700">{t("Izi nyigisho zitanga amakuru rusange gusa. Ntizisuzuma indwara, ntizivura kandi ntizisimbura ubufasha bw'inzobere. Ushobora kureba amakuru y'ubufasha kuri E-Kizere HER, Help Map cyangwa Professional Support. Ku makuru y'ibigo, aho biherereye n'uburyo bwo kubigeraho, reba amakuru yemewe kuri buri gice.","These lessons provide general information, not diagnosis or treatment, and do not replace professional support. Explore HER, Help Map or Professional Support for further resources.","Ces leçons donnent des informations générales, sans diagnostic ni traitement, et ne remplacent pas un professionnel. Consultez HER, la carte ou le soutien professionnel.")}</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <a href="/her" className="rounded-xl bg-kizere-forest px-5 py-3 font-bold text-white">E-Kizere HER</a>
             <a href="/help-map" className="rounded-xl border border-kizere-forest bg-white px-5 py-3 font-bold text-kizere-forest">Help Map</a>
             <a href="/professional-support" className="rounded-xl border border-kizere-forest bg-white px-5 py-3 font-bold text-kizere-forest">Professional Support</a>
           </div>

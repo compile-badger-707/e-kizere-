@@ -26,10 +26,10 @@ export default function AuthPanel({ mode }: Props) {
       name: "Amazina", email: "Email", password: "Ijambo ry'ibanga", gender: "Igitsina", female: "Umugore / Umukobwa", male: "Umugabo",
       noAccount: "Nta konti ufite?", haveAccount: "Usanzwe ufite konti?",
       switchSignup: "Iyandikishe", switchLogin: "Injira hano",
-      privacy: "Ibanga ryawe ni ingenzi. Amakuru yawe ararinzwe.",
+      privacy: "Ibanga ryawe ni ingenzi. Menya uko amakuru akoreshwa.",
       loadingLogin: "Turimo kukwinjiza...", loadingSignup: "Turimo gukora konti...",
       success: "Reba muri email yawe wemeze konti yawe.",
-      forgot: "Wibagiwe ijambo ry'ibanga?", showPassword: "Erekana ijambo ry'ibanga", hidePassword: "Hisha ijambo ry'ibanga"
+      showPassword: "Erekana ijambo ry'ibanga", hidePassword: "Hisha ijambo ry'ibanga"
     },
     en: {
       login: "Log in", signup: "Sign up", welcome: "WELCOME!",
@@ -38,10 +38,10 @@ export default function AuthPanel({ mode }: Props) {
       name: "Full name", email: "Email address", password: "Password", gender: "Gender", female: "Female", male: "Male",
       noAccount: "Don't have an account?", haveAccount: "Already have an account?",
       switchSignup: "Sign up", switchLogin: "Log in here",
-      privacy: "Your privacy matters. Your information is protected.",
+      privacy: "Your privacy matters. Learn how your information is used.",
       loadingLogin: "Signing you in...", loadingSignup: "Creating account...",
       success: "Check your email to confirm your account.",
-      forgot: "Forgot password?", showPassword: "Show password", hidePassword: "Hide password"
+      showPassword: "Show password", hidePassword: "Hide password"
     },
     fr: {
       login: "Connexion", signup: "S'inscrire", welcome: "BIENVENUE !",
@@ -50,10 +50,10 @@ export default function AuthPanel({ mode }: Props) {
       name: "Nom complet", email: "Adresse e-mail", password: "Mot de passe", gender: "Genre", female: "Femme", male: "Homme",
       noAccount: "Pas encore de compte ?", haveAccount: "Vous avez déjà un compte ?",
       switchSignup: "S'inscrire", switchLogin: "Se connecter",
-      privacy: "Votre confidentialité compte. Vos informations sont protégées.",
+      privacy: "Votre confidentialité compte. Découvrez comment vos informations sont utilisées.",
       loadingLogin: "Connexion en cours...", loadingSignup: "Création du compte...",
       success: "Consultez votre e-mail pour confirmer votre compte.",
-      forgot: "Mot de passe oublié ?", showPassword: "Afficher le mot de passe", hidePassword: "Masquer le mot de passe"
+      showPassword: "Afficher le mot de passe", hidePassword: "Masquer le mot de passe"
     }
   }[lang];
 
@@ -91,7 +91,7 @@ export default function AuthPanel({ mode }: Props) {
       <div className="auth-orb auth-orb-one" />
       <div className="auth-orb auth-orb-two" />
       <Link href="/" className="auth-brand"><span className="auth-brand-mark"><img src="/images/log.png" alt="" className="h-9 w-9 object-contain" /></span> E-Kizere</Link>
-      <section className="auth-card" aria-label={isLogin ? "Login" : "Sign up"}>
+      <section className="auth-card" aria-label={isLogin ? copy.login : copy.signup}>
         <div className="auth-welcome">
           <div className="auth-welcome-content">
             <span className="auth-small-label">UBUFASHA N'IKIZERE</span>
@@ -103,9 +103,9 @@ export default function AuthPanel({ mode }: Props) {
         <div className="auth-form-side">
           <div className="auth-form-inner">
             <div className="auth-mobile-brand"><img src="/images/log.png" alt="" className="h-8 w-8 object-contain" /> E-Kizere</div>
-            <span className="auth-eyebrow">{isLogin ? "YOUR SAFE SPACE" : "START YOUR JOURNEY"}</span>
+            <span className="auth-eyebrow">{isLogin ? (lang === "rw" ? "AHO UTANGIRIRA" : lang === "fr" ? "VOTRE ESPACE SÛR" : "YOUR SAFE SPACE") : (lang === "rw" ? "TANGIRA URUGENDO" : lang === "fr" ? "COMMENCEZ VOTRE PARCOURS" : "START YOUR JOURNEY")}</span>
             <h1>{isLogin ? copy.loginTitle : copy.signupTitle}</h1>
-            <p className="auth-subtitle">{copy.privacy}</p>
+            <p className="auth-subtitle">{copy.privacy} <Link href="/privacy" className="font-bold underline">{lang === "rw" ? "Soma politiki y'ibanga" : lang === "fr" ? "Lire la politique de confidentialité" : "Read the privacy policy"}</Link></p>
             <form onSubmit={handleSubmit} className="auth-form">
               {!isLogin && (
                 <label>{copy.name}
@@ -129,7 +129,7 @@ export default function AuthPanel({ mode }: Props) {
               <label>{copy.password}
                 <span className="auth-input-wrap">
                   <span aria-hidden="true">♙</span>
-                  <input required minLength={isLogin ? 1 : 8} type={showPassword ? "text" : "password"} autoComplete={isLogin ? "current-password" : "new-password"} value={password} onChange={e => setPassword(e.target.value)} placeholder={isLogin ? "••••••••" : "At least 8 characters"} />
+                  <input required minLength={isLogin ? 1 : 8} type={showPassword ? "text" : "password"} autoComplete={isLogin ? "current-password" : "new-password"} value={password} onChange={e => setPassword(e.target.value)} placeholder={isLogin ? "••••••••" : lang === "rw" ? "Nibura inyuguti 8" : lang === "fr" ? "Au moins 8 caractères" : "At least 8 characters"} />
                   <button type="button" className="auth-password-toggle" onClick={() => setShowPassword(value => !value)} aria-label={showPassword ? copy.hidePassword : copy.showPassword} aria-pressed={showPassword}>
                     {showPassword ? (
                       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 002.8 2.8M9.9 5.2A10.8 10.8 0 0112 5c5.2 0 9 4.8 10 7-.4.9-1.4 2.3-3 3.6M6.2 6.2C3.9 7.7 2.5 10 2 12c1 2.2 4.8 7 10 7 1.3 0 2.5-.3 3.6-.8" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
@@ -139,7 +139,6 @@ export default function AuthPanel({ mode }: Props) {
                   </button>
                 </span>
               </label>
-              {isLogin && <div className="auth-forgot"><span /> <span>{copy.forgot}</span></div>}
               {message && <p role={isLogin ? "alert" : "status"} className="auth-message">{message}</p>}
               <button className="auth-submit" disabled={loading}>{loading ? (isLogin ? copy.loadingLogin : copy.loadingSignup) : (isLogin ? copy.login : copy.signup)} <span>→</span></button>
             </form>

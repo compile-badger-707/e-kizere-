@@ -92,7 +92,6 @@ export default function HelpMapPage() {
         </div>
         <div className="mt-8"><Link href="/her" className="font-bold text-[#2A9D8F] underline">Reba E-Kizere HER n'andi makuru y'ubufasha →</Link></div>
       </section>
-      <footer className="bg-[#264653] px-5 py-7 text-center text-xs text-white">E-Kizere Help Map · Rwanda</footer>
     </main>
   );
 }

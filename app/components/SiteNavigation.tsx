@@ -33,7 +33,7 @@ export default function SiteNavigation() {
         if (active) setIsAuthenticated(true);
         const { data } = await supabase.from("profiles").select("gender").eq("id", user.id).maybeSingle();
         if (active) setGender(data?.gender === "female" || data?.gender === "male" ? data.gender : null);
-      } catch { if (active) { setGender(null); setIsAuthenticated(false); } }
+      } catch { if (active) setGender(null); }
     };
     void loadGender();
     return () => { active = false; };

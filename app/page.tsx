@@ -30,6 +30,7 @@ export default function HomePage() {
   const { lang } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
   const [accountGender, setAccountGender] = useState<"female" | "male" | "anonymous" | "unknown">("unknown");
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const c = copy[lang];
 
   useEffect(() => {
@@ -38,7 +39,8 @@ export default function HomePage() {
       try {
         const supabase = createClient();
         const { data: { user } } = await supabase.auth.getUser();
-        if (!user) { if (active) setAccountGender("anonymous"); return; }
+        if (!user) { if (active) { setIsAuthenticated(false); setAccountGender("anonymous"); } return; }
+        if (active) setIsAuthenticated(true);
         const { data } = await supabase.from("profiles").select("gender").eq("id", user.id).maybeSingle();
         if (active) setAccountGender(data?.gender === "female" || data?.gender === "male" ? data.gender : "unknown");
       } catch {
@@ -58,15 +60,16 @@ export default function HomePage() {
   const companionLabel = lang === "rw" ? "Umufasha wa AI" : lang === "fr" ? "Assistant IA" : "AI Companion";
   const loginLabel = lang === "rw" ? "Injira" : lang === "fr" ? "Connexion" : "Log in";
   const signupLabel = lang === "rw" ? "Iyandikishe" : lang === "fr" ? "S’inscrire" : "Sign up";
+  const dashboardLabel = lang === "rw" ? "Dashboard" : lang === "fr" ? "Tableau de bord" : "Dashboard";
   return (
     <main className="overflow-hidden bg-[#F5FFFE] text-[#264653]">
       <header className="absolute inset-x-0 top-4 z-40 px-3 sm:px-5">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 border-b border-[#D1F4F2] bg-[#F5FFFE] px-4 py-3 sm:px-6">
           <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="E-Kizere home"><span className="grid h-10 w-10 place-items-center overflow-hidden rounded-xl bg-white"><img src="/images/log.png" alt="" className="h-10 w-10 object-contain"/></span><span className="text-xl font-black tracking-tight">E-Kizere<span className="text-[#2A9D8F]">.</span></span></Link>
           <nav aria-label="Main navigation" className="hidden items-center gap-5 xl:flex">{nav.map(([href,label])=><Link key={href} href={href} className="text-xs font-bold text-[#45656B] transition hover:text-[#2A9D8F]">{label}</Link>)}<Link href="/professional-support" className="text-xs font-bold text-[#45656B] hover:text-[#2A9D8F]">{supportLabel}</Link><Link href="/companion" className="text-xs font-bold text-[#45656B] hover:text-[#2A9D8F]">{companionLabel}</Link></nav>
-          <div className="flex items-center gap-2"><LanguageSelect/><Link href="/login" className="hidden rounded-md px-4 py-2 text-xs font-bold xl:inline-flex">{loginLabel}</Link><Link href="/signup" className="hidden rounded-md bg-[#264653] px-5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#2A9D8F] xl:inline-flex">{lang==="rw"?"Tangira":lang==="fr"?"Commencer":"Get started"}</Link><button type="button" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={()=>setMenuOpen(!menuOpen)} className="grid h-10 w-10 place-items-center rounded-xl border border-[#D1F4F2] text-lg xl:hidden">{menuOpen?"×":"☰"}</button></div>
+          <div className="flex items-center gap-2"><LanguageSelect/>{isAuthenticated ? <Link href="/dashboard" className="hidden rounded-md bg-[#264653] px-4 py-2.5 text-xs font-bold text-white xl:inline-flex">{dashboardLabel}</Link> : <><Link href="/login" className="hidden rounded-md px-4 py-2 text-xs font-bold xl:inline-flex">{loginLabel}</Link><Link href="/signup" className="hidden rounded-md bg-[#264653] px-5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#2A9D8F] xl:inline-flex">{lang==="rw"?"Tangira":lang==="fr"?"Commencer":"Get started"}</Link></>}<button type="button" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={()=>setMenuOpen(!menuOpen)} className="grid h-10 w-10 place-items-center rounded-xl border border-[#D1F4F2] text-lg xl:hidden">{menuOpen?"×":"☰"}</button></div>
         </div>
-        {menuOpen && <nav className="mx-auto mt-2 grid max-w-7xl gap-1 rounded-2xl border border-[#D1F4F2] bg-white p-3 shadow-xl xl:hidden">{[...nav,["/professional-support",supportLabel],["/companion",companionLabel],["/login",loginLabel],["/signup",signupLabel]].map(([href,label])=><Link key={href} href={href} onClick={()=>setMenuOpen(false)} className="rounded-xl px-4 py-3 text-sm font-bold hover:bg-[#F5FFFE]">{label} →</Link>)}</nav>}
+        {menuOpen && <nav className="mx-auto mt-2 grid max-w-7xl gap-1 rounded-xl border border-[#D1F4F2] bg-white p-3 shadow-lg xl:hidden">{[...nav,["/professional-support",supportLabel],["/companion",companionLabel],...(isAuthenticated ? [["/dashboard",dashboardLabel]] : [["/login",loginLabel],["/signup",signupLabel]])].map(([href,label])=><Link key={href} href={href} onClick={()=>setMenuOpen(false)} className="rounded-lg px-4 py-3 text-sm font-bold hover:bg-[#F5FFFE]">{label} →</Link>)}</nav>}
       </header>
 
       <section className="bg-[#264653] px-5 pb-16 pt-32 text-[#F5FFFE] sm:px-8 lg:pb-20 lg:pt-40">

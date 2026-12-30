@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import SignOutButton from "@/components/sign-out-button";
-import { useLanguage } from "@/app/components/Language";
+import { useLanguage } from "../components/Language";
 
 type DashboardContentProps = { displayName: string; showHer: boolean };
 

@@ -75,9 +75,39 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="services" className="relative z-10 mx-auto -mt-5 max-w-7xl px-5 pb-20 sm:px-8">
-        <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end"><div><p className="text-xs font-black uppercase tracking-[.22em] text-[#2A9D8F]">{c.pillars}</p><h2 className="mt-3 max-w-2xl text-3xl font-black leading-tight tracking-tight sm:text-4xl">{c.servicesTitle}</h2><p className="mt-3 max-w-2xl leading-7 text-[#60777D]">{c.servicesIntro}</p></div><span className="w-fit rounded-full border border-[#D1F4F2] bg-white px-4 py-2 text-xs font-bold text-[#527078]">06 · E-Kizere</span></div>
-        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">{pillars.map((item)=> <Link key={item.href} href={item.href} className="kizere-card group overflow-hidden"><div className="kizere-photo relative h-52"><img src={item.image} alt={item.title[lang==="rw"?0:lang==="en"?1:2]} className="h-full w-full object-cover" loading="lazy"/><span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1.5 text-[10px] font-black tracking-widest text-[#264653] backdrop-blur">{item.number}</span></div><div className="p-6"><div className="flex items-center justify-between"><span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#D1F4F2] text-2xl text-[#2A9D8F]">{item.icon}</span><span className="text-xl text-[#2A9D8F] transition group-hover:translate-x-1">↗</span></div><h3 className="mt-5 text-xl font-black">{item.title[lang==="rw"?0:lang==="en"?1:2]}</h3><p className="mt-2 min-h-[72px] text-sm leading-7 text-[#60777D]">{item.description[lang==="rw"?0:lang==="en"?1:2]}</p></div></Link>)}</div>
+      <section id="services" className="bg-[#F5FFFE] px-5 py-20 sm:px-8">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-10 grid gap-5 border-b border-[#D1F4F2] pb-8 md:grid-cols-[1fr_auto] md:items-end">
+            <div>
+              <p className="text-xs font-black uppercase tracking-[.22em] text-[#2A9D8F]">{c.pillars}</p>
+              <h2 className="mt-3 max-w-2xl text-3xl font-black leading-tight tracking-tight sm:text-4xl">{c.servicesTitle}</h2>
+              <p className="mt-3 max-w-2xl leading-7 text-[#60777D]">{c.servicesIntro}</p>
+            </div>
+            <span className="text-sm font-bold text-[#527078]">06 / E-Kizere</span>
+          </div>
+          <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
+            {pillars.map((item) => (
+              <Link key={item.href} href={item.href} className="group block">
+                <div className="relative overflow-hidden bg-[#D1F4F2]">
+                  <img
+                    src={item.image}
+                    alt={item.title[lang === "rw" ? 0 : lang === "en" ? 1 : 2]}
+                    className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]"
+                    loading="lazy"
+                  />
+                  <span className="absolute left-4 top-4 bg-[#F5FFFE] px-3 py-2 text-[11px] font-black tracking-widest text-[#264653]">{item.number}</span>
+                </div>
+                <div className="flex items-start justify-between gap-4 border-b border-[#D1F4F2] py-5 transition-colors group-hover:border-[#2A9D8F]">
+                  <div>
+                    <h3 className="text-xl font-black text-[#264653]">{item.title[lang === "rw" ? 0 : lang === "en" ? 1 : 2]}</h3>
+                    <p className="mt-2 max-w-sm text-sm leading-7 text-[#60777D]">{item.description[lang === "rw" ? 0 : lang === "en" ? 1 : 2]}</p>
+                  </div>
+                  <span aria-hidden="true" className="mt-1 shrink-0 text-xl font-bold text-[#2A9D8F] transition-transform group-hover:translate-x-1">→</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
       </section>
 
       <section className="bg-white px-5 py-20 sm:px-8"><div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[.9fr_1.1fr] lg:items-center"><div><p className="text-xs font-black uppercase tracking-[.2em] text-[#2A9D8F]">{c.aboutEyebrow}</p><h2 className="mt-4 text-3xl font-black leading-tight tracking-tight sm:text-4xl">{c.aboutTitle}</h2><p className="mt-5 leading-8 text-[#60777D]">{c.aboutText}</p><Link href="/privacy" className="mt-7 inline-flex items-center gap-2 text-sm font-extrabold text-[#2A9D8F] hover:gap-3 transition-all">{lang==="rw"?"Soma ibijyanye n'ibanga":lang==="fr"?"Lire notre politique de confidentialité":"Read our privacy approach"} →</Link></div><div className="grid gap-4 sm:grid-cols-3">{c.values.map(([n,title,body])=><article key={n} className="rounded-3xl border border-[#D1F4F2] bg-[#F5FFFE] p-6 transition hover:-translate-y-1 hover:shadow-lg"><span className="text-xs font-black tracking-widest text-[#2A9D8F]">{n}</span><h3 className="mt-5 text-lg font-black">{title}</h3><p className="mt-3 text-sm leading-7 text-[#60777D]">{body}</p></article>)}</div></div></section>

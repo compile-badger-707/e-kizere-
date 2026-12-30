@@ -1,7 +1,6 @@
 "use client";
 import Link from "next/link";
 import { useLanguage } from "../components/Language";
-import PhotoBanner from "../components/PhotoBanner";
 
 const organizations = [
   {
@@ -35,24 +34,24 @@ export default function ProfessionalSupportPage() {
   const t = (rw: string, en: string, fr: string) => lang === "en" ? en : lang === "fr" ? fr : rw;
   return (
     <main className="min-h-screen bg-[#F5FFFE] text-[#264653]">
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#D1F4F2] via-[#F5FFFE] to-white px-5 py-16 md:py-24">
-        <div className="mx-auto grid max-w-6xl animate-kizere-in gap-10 md:grid-cols-2 md:items-center">
+      <section className="bg-[#264653] px-5 py-16 text-[#F5FFFE] md:py-20">
+        <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[1.05fr_.95fr] md:items-center">
           <div>
-            <p className="text-sm font-extrabold uppercase tracking-widest text-[#2A9D8F]">{t("Inkingi ya gatanu · E-Kizere", "Fifth pillar · E-Kizere", "Cinquième pilier · E-Kizere")}</p>
+            <p className="text-sm font-extrabold uppercase tracking-widest text-[#74D3CE]">{t("Inkingi ya gatanu · E-Kizere", "Fifth pillar · E-Kizere", "Cinquième pilier · E-Kizere")}</p>
             <h1 className="mt-4 text-4xl font-black leading-[1.08] tracking-tight md:text-6xl">{t("Professional Support", "Professional Support", "Soutien professionnel")}</h1>
-            <p className="mt-5 text-lg leading-8">{t("Shaka inzira zo kugera ku bufasha bw'abakozi n'inzego zibifitiye ubumenyi. E-Kizere ishyira imbere ubufasha bwizewe, kubaha ibanga no kurinda umutekano w'abagana serivisi.", "Find support from qualified professionals and organizations. E-Kizere prioritizes reliable help, confidentiality and safety.", "Trouvez du soutien auprès de professionnels et d’organismes qualifiés. E-Kizere privilégie une aide fiable, la confidentialité et la sécurité.")}</p>
+            <p className="mt-5 max-w-xl text-lg leading-8 text-[#D1F4F2]">{t("Shaka inzira zo kugera ku bufasha bw'abakozi n'inzego zibifitiye ubumenyi. E-Kizere ishyira imbere ubufasha bwizewe, kubaha ibanga no kurinda umutekano w'abagana serivisi.", "Find support from qualified professionals and organizations. E-Kizere prioritizes reliable help, confidentiality and safety.", "Trouvez du soutien auprès de professionnels et d’organismes qualifiés. E-Kizere privilégie une aide fiable, la confidentialité et la sécurité.")}</p>
           </div>
-          <PhotoBanner src="https://images.unsplash.com/photo-1758273241078-8eec353836be?auto=format&fit=crop&w=1600&q=85" alt="Umujyanama ateze amatwi umukobwa mu kiganiro" credit="Vitaly Gariev / Unsplash" creditHref="https://unsplash.com/photos/two-women-talking-in-a-therapy-session-rG5elqddGzo" />
+          <div className="overflow-hidden border border-white/15"><img src="/images/services/support.jpg" alt="Umujyanama ateze amatwi umuntu ushaka ubufasha" className="h-[260px] w-full object-cover md:h-[340px]" /></div>
         </div>
       </section>
       <section className="mx-auto max-w-6xl px-5 py-12">
-        <div className="rounded-2xl border border-[#D1F4F2] bg-white p-5">
+        <div className="border-l-4 border-[#2A9D8F] bg-white px-5 py-5">
           <h2 className="text-lg font-extrabold">{t("Ubufasha bwihariye n'ubw'umwuga", "Specialized and professional support", "Soutien spécialisé et professionnel")}</h2>
           <p className="mt-2 text-sm leading-7 text-gray-600">{t("Hitamo ikigo gihuye n'icyo ukeneye, urebe amakuru yacyo ku rubuga rwemewe cyangwa ugihamagare. E-Kizere ntishyira umuntu ku rutonde rw'inzobere itabanje kugenzura imyirondoro n'ubushobozi bwe.", "Choose an organization and check its official website or call. E-Kizere verifies credentials before listing individual specialists.", "Choisissez un organisme et consultez son site officiel ou appelez-le. E-Kizere vérifie les qualifications avant de répertorier des spécialistes.")}</p>
         </div>
         <div className="mt-7 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {organizations.map((item, index) => (
-            <article key={item.name} className="kizere-card flex flex-col rounded-2xl border border-[#D1F4F2] bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+            <article key={item.name} className="flex flex-col border-t-2 border-[#74D3CE] bg-white p-6 transition-colors hover:bg-[#F5FFFE]">
               <span className="text-xs font-extrabold uppercase tracking-wider text-[#2A9D8F]">{t("Ikigo n'umuyoboro w'ubufasha", "Support organization", "Organisme de soutien")}</span>
               <h3 className="mt-3 text-xl font-black">{item.name}</h3>
               <p className="mt-2 text-sm font-semibold text-gray-500">{index === 0 ? t(item.area, "Rulindo · Northern Province", "Rulindo · Province du Nord") : t(item.area, "Kigali · National services", "Kigali · Services nationaux")}</p>
@@ -62,9 +61,9 @@ export default function ProfessionalSupportPage() {
             </article>
           ))}
         </div>
-        <div className="kizere-glass mt-10 rounded-3xl bg-[#264653] p-7 text-white shadow-xl md:p-9">
+        <div className="mt-10 bg-[#D1F4F2] p-7 text-[#264653] md:p-9">
           <h2 className="text-2xl font-black">{t("Shaka ikigo cy'ubuzima kiri hafi yawe", "Find a nearby health facility", "Trouver un établissement de santé proche")}</h2>
-          <p className="mt-3 leading-7 text-[#D1F4F2]">{t("Koresha Help Map urebe ibitaro, ibigo nderabuzima, amavuriro na farumasi mu turere tw'u Rwanda.", "Use Help Map to find hospitals, health centers, clinics and pharmacies across Rwanda.", "Utilisez la carte pour trouver des hôpitaux, centres de santé, cliniques et pharmacies au Rwanda.")}</p>
+          <p className="mt-3 leading-7 text-[#45656B]">{t("Koresha Help Map urebe ibitaro, ibigo nderabuzima, amavuriro na farumasi mu turere tw'u Rwanda.", "Use Help Map to find hospitals, health centers, clinics and pharmacies across Rwanda.", "Utilisez la carte pour trouver des hôpitaux, centres de santé, cliniques et pharmacies au Rwanda.")}</p>
           <Link href="/help-map" className="mt-5 inline-flex rounded-xl bg-white px-5 py-3 font-bold text-[#264653]">{t("Fungura Help Map →", "Open Help Map →", "Ouvrir la carte d’aide →")}</Link>
         </div>
         <p className="mt-7 text-sm leading-6 text-gray-500">{t("Niba uri mu kaga ako kanya, ntutegereze igisubizo kuri uru rubuga. Jya ahantu hatekanye niba bishoboka, wegere umuntu wizeye cyangwa uhamagare inzego z'ubutabazi. Banza wemeze amakuru n'amasaha y'ikigo mbere yo kujyayo.", "If you are in immediate danger, do not wait for a reply here. Move somewhere safe if possible, contact someone you trust or call emergency services. Confirm details and hours before visiting.", "En cas de danger immédiat, n’attendez pas de réponse ici. Mettez-vous en sécurité si possible, contactez une personne de confiance ou les secours. Vérifiez les coordonnées et horaires avant de vous déplacer.")}</p>

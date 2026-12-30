@@ -110,7 +110,32 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-white px-5 py-20 sm:px-8"><div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[.9fr_1.1fr] lg:items-center"><div><p className="text-xs font-black uppercase tracking-[.2em] text-[#2A9D8F]">{c.aboutEyebrow}</p><h2 className="mt-4 text-3xl font-black leading-tight tracking-tight sm:text-4xl">{c.aboutTitle}</h2><p className="mt-5 leading-8 text-[#60777D]">{c.aboutText}</p><Link href="/privacy" className="mt-7 inline-flex items-center gap-2 text-sm font-extrabold text-[#2A9D8F] hover:gap-3 transition-all">{lang==="rw"?"Soma ibijyanye n'ibanga":lang==="fr"?"Lire notre politique de confidentialité":"Read our privacy approach"} →</Link></div><div className="grid gap-4 sm:grid-cols-3">{c.values.map(([n,title,body])=><article key={n} className="rounded-3xl border border-[#D1F4F2] bg-[#F5FFFE] p-6 transition hover:-translate-y-1 hover:shadow-lg"><span className="text-xs font-black tracking-widest text-[#2A9D8F]">{n}</span><h3 className="mt-5 text-lg font-black">{title}</h3><p className="mt-3 text-sm leading-7 text-[#60777D]">{body}</p></article>)}</div></div></section>
+      <section className="bg-white px-5 py-20 sm:px-8 lg:py-24">
+        <div className="mx-auto max-w-7xl">
+          <div className="grid gap-10 lg:grid-cols-[.95fr_1.05fr] lg:items-center lg:gap-16">
+            <div className="relative">
+              <img src="/images/services/community.jpg" alt="Young people sharing a supportive conversation" className="aspect-[5/4] w-full object-cover" loading="lazy" />
+              <div className="absolute bottom-0 left-0 max-w-[85%] border-l-4 border-[#74D3CE] bg-[#264653] px-5 py-4 text-[#F5FFFE] sm:px-7">
+                <p className="text-xs font-extrabold uppercase tracking-[.16em] text-[#74D3CE]">{c.aboutEyebrow}</p>
+                <p className="mt-2 text-lg font-bold leading-snug">{c.photoLabel}</p>
+              </div>
+            </div>
+            <div>
+              <p className="text-xs font-black uppercase tracking-[.2em] text-[#2A9D8F]">{c.aboutEyebrow}</p>
+              <h2 className="mt-4 max-w-xl text-3xl font-black leading-tight tracking-tight sm:text-4xl">{c.aboutTitle}</h2>
+              <p className="mt-5 max-w-2xl leading-8 text-[#60777D]">{c.aboutText}</p>
+              <Link href="/privacy" className="mt-7 inline-flex items-center gap-2 border-b-2 border-[#2A9D8F] pb-2 text-sm font-extrabold text-[#2A9D8F] transition-colors hover:text-[#264653]">{lang==="rw"?"Soma ibijyanye n'ibanga":lang==="fr"?"Lire notre politique de confidentialité":"Read our privacy approach"} →</Link>
+            </div>
+          </div>
+          <div className="mt-14 grid border-y border-[#D1F4F2] sm:grid-cols-3">
+            {c.values.map(([n,title,body])=><article key={n} className="border-b border-[#D1F4F2] px-5 py-7 last:border-b-0 sm:border-b-0 sm:border-r sm:px-7 sm:last:border-r-0">
+              <span className="text-xs font-black tracking-widest text-[#2A9D8F]">{n}</span>
+              <h3 className="mt-3 text-lg font-black text-[#264653]">{title}</h3>
+              <p className="mt-2 text-sm leading-7 text-[#60777D]">{body}</p>
+            </article>)}
+          </div>
+        </div>
+      </section>
 
       <section className="relative overflow-hidden bg-[#264653] px-5 py-20 text-white sm:px-8"><div className="pointer-events-none absolute -right-20 -top-28 h-96 w-96 rounded-full border-[50px] border-white/[.04]"/><div className="relative mx-auto max-w-7xl"><p className="text-xs font-black uppercase tracking-[.2em] text-[#74D3CE]">{c.stepsEyebrow}</p><h2 className="mt-4 max-w-2xl text-3xl font-black leading-tight sm:text-4xl">{c.stepsTitle}</h2><div className="mt-10 grid gap-4 md:grid-cols-3">{c.steps.map(([title,body],i)=><article key={title} className="rounded-3xl border border-white/15 bg-white/[.07] p-7 backdrop-blur transition hover:-translate-y-1 hover:bg-white/[.11]"><span className="text-3xl font-black text-[#74D3CE]">0{i+1}</span><h3 className="mt-6 text-xl font-black">{title}</h3><p className="mt-3 text-sm leading-7 text-white/70">{body}</p></article>)}</div></div></section>
 

@@ -21,6 +21,7 @@ export default function SiteNavigation() {
   const { lang } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
   const [gender, setGender] = useState<"female" | "male" | null>(null);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -28,10 +29,11 @@ export default function SiteNavigation() {
       try {
         const supabase = createClient();
         const { data: { user } } = await supabase.auth.getUser();
-        if (!user) { if (active) setGender(null); return; }
+        if (!user) { if (active) { setGender(null); setIsAuthenticated(false); } return; }
+        if (active) setIsAuthenticated(true);
         const { data } = await supabase.from("profiles").select("gender").eq("id", user.id).maybeSingle();
         if (active) setGender(data?.gender === "female" || data?.gender === "male" ? data.gender : null);
-      } catch { if (active) setGender(null); }
+      } catch { if (active) { setGender(null); setIsAuthenticated(false); } }
     };
     void loadGender();
     return () => { active = false; };
@@ -64,12 +66,20 @@ export default function SiteNavigation() {
 
         <div className="hidden items-center gap-3 xl:flex">
           <LanguageSelect />
-          <Link href="/login" className="rounded-md px-4 py-2.5 text-sm font-bold text-[#264653] transition hover:bg-[#D1F4F2]">
-            {lang === "en" ? "Log in" : lang === "fr" ? "Connexion" : "Injira"}
-          </Link>
-          <Link href="/signup" className="rounded-md bg-[#264653] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#2A9D8F]">
-            {lang === "en" ? "Get started" : lang === "fr" ? "Commencer" : "Tangira"}
-          </Link>
+          {isAuthenticated ? (
+            <Link href="/dashboard" className="rounded-md bg-[#264653] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#2A9D8F]">
+              {lang === "en" ? "Dashboard" : lang === "fr" ? "Tableau de bord" : "Dashboard"}
+            </Link>
+          ) : (
+            <>
+              <Link href="/login" className="rounded-md px-4 py-2.5 text-sm font-bold text-[#264653] transition hover:bg-[#D1F4F2]">
+                {lang === "en" ? "Log in" : lang === "fr" ? "Connexion" : "Injira"}
+              </Link>
+              <Link href="/signup" className="rounded-md bg-[#264653] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#2A9D8F]">
+                {lang === "en" ? "Get started" : lang === "fr" ? "Commencer" : "Tangira"}
+              </Link>
+            </>
+          )}
         </div>
 
         <div className="flex items-center gap-2 xl:hidden">
@@ -92,8 +102,14 @@ export default function SiteNavigation() {
               </Link>
             ))}
             <div className="mt-2 grid grid-cols-2 gap-2 border-t border-[#D1F4F2] pt-3">
-              <Link href="/login" onClick={() => setMenuOpen(false)} className="rounded-xl border border-[#D1F4F2] px-4 py-3 text-center text-sm font-bold text-[#264653]">{lang === "en" ? "Log in" : lang === "fr" ? "Connexion" : "Injira"}</Link>
-              <Link href="/signup" onClick={() => setMenuOpen(false)} className="rounded-xl bg-[#264653] px-4 py-3 text-center text-sm font-bold text-white">{lang === "en" ? "Sign up" : lang === "fr" ? "S’inscrire" : "Iyandikishe"}</Link>
+              {isAuthenticated ? (
+                <Link href="/dashboard" onClick={() => setMenuOpen(false)} className="col-span-2 rounded-md bg-[#264653] px-4 py-3 text-center text-sm font-bold text-white">{lang === "en" ? "Dashboard" : lang === "fr" ? "Tableau de bord" : "Dashboard"}</Link>
+              ) : (
+                <>
+                  <Link href="/login" onClick={() => setMenuOpen(false)} className="rounded-xl border border-[#D1F4F2] px-4 py-3 text-center text-sm font-bold text-[#264653]">{lang === "en" ? "Log in" : lang === "fr" ? "Connexion" : "Injira"}</Link>
+                  <Link href="/signup" onClick={() => setMenuOpen(false)} className="rounded-xl bg-[#264653] px-4 py-3 text-center text-sm font-bold text-white">{lang === "en" ? "Sign up" : lang === "fr" ? "S’inscrire" : "Iyandikishe"}</Link>
+                </>
+              )}
             </div>
           </nav>
         </div>

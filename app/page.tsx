@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { LanguageSelect, useLanguage } from "./components/Language";
+import { createClient } from "@/lib/supabase/client";
 
 const pillars = [
   { icon: "♡", title: ["E-Kizere Community","E-Kizere Community","Communauté E-Kizere"], description: ["Umwanya wo kumvwa, kubahana no gufashanya mu buryo bwubaka.","A space for listening, respect and supportive conversations.","Un espace d’écoute, de respect et d’entraide."], image: "/images/services/community.jpg", href: "/community", number: "01" },
@@ -28,10 +29,28 @@ const copy = {
 export default function HomePage() {
   const { lang } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [accountGender, setAccountGender] = useState<"female" | "male" | null>(null);
   const c = copy[lang];
+
+  useEffect(() => {
+    let active = true;
+    const loadAccountGender = async () => {
+      try {
+        const supabase = createClient();
+        const { data: { user } } = await supabase.auth.getUser();
+        if (!user) return;
+        const { data } = await supabase.from("profiles").select("gender").eq("id", user.id).maybeSingle();
+        if (active && (data?.gender === "female" || data?.gender === "male")) setAccountGender(data.gender);
+      } catch {
+        // Keep public information visible if the profile cannot be checked.
+      }
+    };
+    void loadAccountGender();
+    return () => { active = false; };
+  }, []);
   const nav = [
     ["/community", lang === "rw" ? "Umuryango" : lang === "fr" ? "Communauté" : "Community"],
-    ["/her", "HER"],
+    ...(accountGender === "male" ? [] : [["/her", "HER"]]),
     ["/help-map", lang === "rw" ? "Ikarita y'ubufasha" : lang === "fr" ? "Carte d’aide" : "Help Map"],
     ["/learning", lang === "rw" ? "Amasomo" : lang === "fr" ? "Apprendre" : "Learning"],
   ];
@@ -95,7 +114,7 @@ export default function HomePage() {
             <span className="text-sm font-bold text-[#527078]">06 / E-Kizere</span>
           </div>
           <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
-            {pillars.map((item) => (
+            {pillars.filter((item) => item.href !== "/her" || accountGender !== "male").map((item) => (
               <Link key={item.href} href={item.href} className="group block">
                 <div className="relative overflow-hidden bg-[#D1F4F2]">
                   <img

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import SignOutButton from "@/components/sign-out-button";
-import { useLanguage } from "../components/Language";
+import { LanguageSelect, useLanguage } from "../components/Language";
 
 type DashboardContentProps = { displayName: string; showHer: boolean };
 
@@ -31,6 +31,7 @@ export default function DashboardContent({ displayName, showHer }: DashboardCont
           </Link>
           <div className="flex items-center gap-3">
             <span className="hidden text-sm font-medium text-[#527078] sm:block">{t("Konti yanjye", "My account", "Mon compte")}</span>
+            <LanguageSelect />
             <SignOutButton />
           </div>
         </div>

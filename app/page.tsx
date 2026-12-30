@@ -61,7 +61,7 @@ export default function HomePage() {
   return (
     <main className="overflow-hidden bg-[#F5FFFE] text-[#264653]">
       <header className="absolute inset-x-0 top-4 z-40 px-3 sm:px-5">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 rounded-2xl border border-white/70 bg-white/90 px-4 py-3 shadow-[0_12px_40px_rgba(12,45,53,.13)] backdrop-blur-xl sm:rounded-full sm:px-6">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 border-b border-[#D1F4F2] bg-[#F5FFFE] px-4 py-3 sm:px-6">
           <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="E-Kizere home"><span className="grid h-10 w-10 place-items-center overflow-hidden rounded-xl bg-white"><img src="/images/log.png" alt="" className="h-10 w-10 object-contain"/></span><span className="text-xl font-black tracking-tight">E-Kizere<span className="text-[#2A9D8F]">.</span></span></Link>
           <nav aria-label="Main navigation" className="hidden items-center gap-5 xl:flex">{nav.map(([href,label])=><Link key={href} href={href} className="text-xs font-bold text-[#45656B] transition hover:text-[#2A9D8F]">{label}</Link>)}<Link href="/professional-support" className="text-xs font-bold text-[#45656B] hover:text-[#2A9D8F]">{supportLabel}</Link><Link href="/companion" className="text-xs font-bold text-[#45656B] hover:text-[#2A9D8F]">{companionLabel}</Link></nav>
           <div className="flex items-center gap-2"><LanguageSelect/><Link href="/login" className="hidden rounded-full px-4 py-2 text-xs font-bold xl:inline-flex">{loginLabel}</Link><Link href="/signup" className="hidden rounded-full bg-[#264653] px-5 py-2.5 text-xs font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-[#2A9D8F] xl:inline-flex">{lang==="rw"?"Tangira":lang==="fr"?"Commencer":"Get started"}</Link><button type="button" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={()=>setMenuOpen(!menuOpen)} className="grid h-10 w-10 place-items-center rounded-xl border border-[#D1F4F2] text-lg xl:hidden">{menuOpen?"×":"☰"}</button></div>
@@ -114,7 +114,7 @@ export default function HomePage() {
             <span className="text-sm font-bold text-[#527078]">06 / E-Kizere</span>
           </div>
           <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
-            {pillars.filter((item) => item.href !== "/her" || accountGender !== "male").map((item) => (
+            {pillars.filter((item) => item.href !== "/her" || accountGender === "female" || accountGender === "anonymous").map((item) => (
               <Link key={item.href} href={item.href} className="group block">
                 <div className="relative overflow-hidden bg-[#D1F4F2]">
                   <img

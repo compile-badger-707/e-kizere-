@@ -62,15 +62,15 @@ export default function CompanionPage() {
   }
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-gradient-to-b from-kizere-mint/50 via-kizere-cream to-white px-4 py-8 sm:px-6 sm:py-12">
+    <main className="min-h-screen bg-[#F5FFFE] px-4 py-8 text-[#264653] sm:px-6 sm:py-12">
       <div className="relative mx-auto max-w-3xl animate-kizere-in">
         <a href="/" className="text-sm font-bold text-kizere-green hover:underline">
           ← {t("Subira ahabanza","Back to home","Retour à l’accueil")}
         </a>
 
-        <section className="mt-6 overflow-hidden rounded-[2rem] border border-white/80 bg-white shadow-2xl shadow-kizere-forest/10 ring-1 ring-kizere-green/10">
-          <header className="relative bg-gradient-to-br from-kizere-forest via-[#245B60] to-kizere-green px-6 py-9 text-white sm:px-9 sm:py-10">
-            <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1600&q=85" alt="A young person having a supportive conversation" className="mb-6 h-48 w-full rounded-2xl object-cover shadow-lg ring-1 ring-white/20 sm:h-60" />
+        <section className="mt-6 overflow-hidden border border-[#D1F4F2] bg-white">
+          <header className="bg-[#264653] px-6 py-9 text-white sm:px-9 sm:py-10">
+            <img src="/images/services/ai-companion.jpg" alt="A young person having a supportive conversation" className="mb-6 h-48 w-full object-cover sm:h-60" />
             <p className="text-sm font-semibold uppercase tracking-wider text-kizere-mint">E-Kizere</p>
             <h1 className="mt-2 text-3xl font-black sm:text-4xl">AI Companion</h1>
             <p className="mt-3 max-w-xl leading-7 text-kizere-mint">
@@ -79,11 +79,11 @@ export default function CompanionPage() {
           </header>
 
           <div className="space-y-6 px-5 py-7 sm:px-9">
-            <div className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-950">
+            <div className="border-l-4 border-amber-500 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-950">
               <strong>{t("Icyitonderwa:","Important:","Important :")}</strong>{" "}
               {t("E-Kizere Companion ni AI igufasha kuganira no gutekereza; si therapist cyangwa inzobere mu buvuzi. Ntisuzuma indwara kandi ntisimbura ubufasha bw'umuntu. Mu kaga ako kanya hamagara 112 cyangwa 912.","E-Kizere Companion is an AI for conversation and reflection, not a therapist or medical professional. It does not diagnose and cannot replace human support. For immediate danger call 112 or 912.","E-Kizere Companion est une IA de conversation, pas un thérapeute ni un professionnel de santé. Elle ne pose pas de diagnostic et ne remplace pas une aide humaine. En cas de danger immédiat, appelez le 112 ou le 912.")}
             </div>
-            <div className="rounded-2xl border border-kizere-mint bg-gradient-to-br from-kizere-cream to-white p-5 shadow-sm">
+            <div className="border-l-4 border-[#2A9D8F] bg-[#F5FFFE] p-5">
               <p className="font-bold text-kizere-forest">{t("Muraho, ikaze muri E-Kizere. ♡","Hello, welcome to E-Kizere. ♡","Bonjour, bienvenue sur E-Kizere. ♡")}</p>
               <p className="mt-2 leading-7 text-gray-700">
                 {t("Andika icyo wifuza kuganiraho cyangwa uhitemo ingingo iri hasi. Ntutange amazina yawe, aderesi, ijambo ry’ibanga cyangwa andi makuru akuranga.","Write about what you want to discuss or choose a topic below. Do not share names, addresses, passwords or identifying information.","Écrivez ce dont vous souhaitez parler ou choisissez un sujet ci-dessous. Ne partagez pas de noms, adresses, mots de passe ou informations personnelles.")}

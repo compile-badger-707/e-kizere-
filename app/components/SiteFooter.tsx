@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { useLanguage } from "./Language";
@@ -17,6 +18,7 @@ const links = [
 
 export default function SiteFooter() {
   const { lang } = useLanguage();
+  const pathname = usePathname();
   const [gender, setGender] = useState<"female" | "male" | null>(null);
   useEffect(() => {
     let active = true;
@@ -31,7 +33,7 @@ export default function SiteFooter() {
     };
     void loadGender();
     return () => { active = false; };
-  }, []);
+  }, [pathname]);
   const visibleLinks = links.filter(([href]) => href !== "/her" || gender === "female");
   const t = (rw:string,en:string,fr:string) => lang === "rw" ? rw : lang === "en" ? en : fr;
   return (

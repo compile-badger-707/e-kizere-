@@ -40,7 +40,8 @@ export default function SiteNavigation() {
   const visiblePillarLinks = pillarLinks.filter((item) => item.href !== "/her" || gender === "female");
   const languageIndex = lang === "en" ? 1 : lang === "fr" ? 2 : 0;
 
-  if (pathname === "/") return null;
+  // The dashboard has its own account header; avoid rendering a second global navbar after login.
+  if (pathname === "/" || pathname === "/dashboard" || pathname.startsWith("/dashboard/")) return null;
 
   return (
     <header className="sticky top-0 z-50 border-b border-[#D1F4F2]/80 bg-[#F5FFFE]/85 shadow-[0_8px_30px_rgba(38,70,83,.045)] backdrop-blur-xl">

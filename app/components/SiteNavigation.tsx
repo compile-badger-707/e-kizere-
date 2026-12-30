@@ -35,7 +35,7 @@ export default function SiteNavigation() {
     };
     void loadGender();
     return () => { active = false; };
-  }, []);
+  }, [pathname]);
 
   const visiblePillarLinks = pillarLinks.filter((item) => item.href !== "/her" || gender === "female");
   const languageIndex = lang === "en" ? 1 : lang === "fr" ? 2 : 0;

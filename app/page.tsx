@@ -111,7 +111,7 @@ export default function HomePage() {
               <h2 className="mt-3 max-w-2xl text-3xl font-black leading-tight tracking-tight sm:text-4xl">{c.servicesTitle}</h2>
               <p className="mt-3 max-w-2xl leading-7 text-[#60777D]">{c.servicesIntro}</p>
             </div>
-            <span className="text-sm font-bold text-[#527078]">06 / E-Kizere</span>
+            <span className="text-sm font-bold text-[#527078]">{String(pillars.filter((item) => item.href !== "/her" || accountGender === "female" || accountGender === "anonymous").length).padStart(2, "0")} / E-Kizere</span>
           </div>
           <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
             {pillars.filter((item) => item.href !== "/her" || accountGender === "female" || accountGender === "anonymous").map((item) => (

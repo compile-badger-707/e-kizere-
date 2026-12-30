@@ -29,7 +29,7 @@ const copy = {
 export default function HomePage() {
   const { lang } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [accountGender, setAccountGender] = useState<"female" | "male" | null>(null);
+  const [accountGender, setAccountGender] = useState<"female" | "male" | "anonymous" | "unknown">("unknown");
   const c = copy[lang];
 
   useEffect(() => {
@@ -38,11 +38,11 @@ export default function HomePage() {
       try {
         const supabase = createClient();
         const { data: { user } } = await supabase.auth.getUser();
-        if (!user) return;
+        if (!user) { if (active) setAccountGender("anonymous"); return; }
         const { data } = await supabase.from("profiles").select("gender").eq("id", user.id).maybeSingle();
-        if (active && (data?.gender === "female" || data?.gender === "male")) setAccountGender(data.gender);
+        if (active) setAccountGender(data?.gender === "female" || data?.gender === "male" ? data.gender : "unknown");
       } catch {
-        // Keep public information visible if the profile cannot be checked.
+        if (active) setAccountGender("unknown");
       }
     };
     void loadAccountGender();
@@ -50,7 +50,7 @@ export default function HomePage() {
   }, []);
   const nav = [
     ["/community", lang === "rw" ? "Umuryango" : lang === "fr" ? "Communauté" : "Community"],
-    ...(accountGender === "male" ? [] : [["/her", "HER"]]),
+    ...(accountGender === "female" || accountGender === "anonymous" ? [["/her", "HER"]] : []),
     ["/help-map", lang === "rw" ? "Ikarita y'ubufasha" : lang === "fr" ? "Carte d’aide" : "Help Map"],
     ["/learning", lang === "rw" ? "Amasomo" : lang === "fr" ? "Apprendre" : "Learning"],
   ];

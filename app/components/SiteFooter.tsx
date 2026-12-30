@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
+import { createClient } from "@/lib/supabase/client";
 import { useLanguage } from "./Language";
 
 const links = [
@@ -15,6 +17,22 @@ const links = [
 
 export default function SiteFooter() {
   const { lang } = useLanguage();
+  const [gender, setGender] = useState<"female" | "male" | null>(null);
+  useEffect(() => {
+    let active = true;
+    const loadGender = async () => {
+      try {
+        const supabase = createClient();
+        const { data: { user } } = await supabase.auth.getUser();
+        if (!user) { if (active) setGender(null); return; }
+        const { data } = await supabase.from("profiles").select("gender").eq("id", user.id).maybeSingle();
+        if (active) setGender(data?.gender === "female" || data?.gender === "male" ? data.gender : null);
+      } catch { if (active) setGender(null); }
+    };
+    void loadGender();
+    return () => { active = false; };
+  }, []);
+  const visibleLinks = links.filter(([href]) => href !== "/her" || gender !== "male");
   const t = (rw:string,en:string,fr:string) => lang === "rw" ? rw : lang === "en" ? en : fr;
   return (
     <footer className="mt-0 bg-[#173943] text-[#F5FFFE]">
@@ -24,7 +42,7 @@ export default function SiteFooter() {
           <p className="mt-5 max-w-sm text-sm leading-7 text-[#D1F4F2]/80">{t("Ahantu ho kubona amakuru n’inzira z’ubufasha ku buzima bwo mu mutwe mu Rwanda.","A place to find mental health information and pathways to support in Rwanda.","Un espace pour trouver des informations et des pistes de soutien en santé mentale au Rwanda.")}</p>
           <p className="mt-5 text-xs font-bold uppercase tracking-[.18em] text-[#74D3CE]">UBUFASHA N’ICYIZERE · RWANDA</p>
         </div>
-        <div><h2 className="text-sm font-black uppercase tracking-widest text-[#74D3CE]">{t("Serivisi","Explore","Découvrir")}</h2><nav aria-label="Footer services" className="mt-5 grid gap-3 text-sm text-[#D1F4F2]/85">{links.map(([href,rw,en,fr])=><Link key={href} href={href} className="transition hover:translate-x-1 hover:text-white">{t(rw,en,fr)} →</Link>)}</nav></div>
+        <div><h2 className="text-sm font-black uppercase tracking-widest text-[#74D3CE]">{t("Serivisi","Explore","Découvrir")}</h2><nav aria-label="Footer services" className="mt-5 grid gap-3 text-sm text-[#D1F4F2]/85">{visibleLinks.map(([href,rw,en,fr])=><Link key={href} href={href} className="transition hover:translate-x-1 hover:text-white">{t(rw,en,fr)} →</Link>)}</nav></div>
         <div><h2 className="text-sm font-black uppercase tracking-widest text-[#74D3CE]">{t("Umutekano n’ibanga","Safety and privacy","Sécurité et confidentialité")}</h2><p className="mt-5 text-sm leading-7 text-[#D1F4F2]/80">{t("Irinde gusangiza amakuru akuranga mu ruhame. E-Kizere ntisimbura inzobere cyangwa ubutabazi bwihutirwa.","Avoid sharing identifying information publicly. E-Kizere does not replace professionals or emergency services.","Évitez de partager publiquement des informations permettant de vous identifier. E-Kizere ne remplace pas les professionnels ni les services d’urgence.")}</p><Link href="/privacy" className="mt-4 inline-flex rounded-full border border-[#74D3CE]/50 px-4 py-2 text-xs font-bold text-white transition hover:bg-white/10">{t("Politiki y’ibanga","Privacy policy","Confidentialité")} →</Link></div>
         <div className="border-t border-[#74D3CE]/30 pt-7 md:border-t-0 md:pt-0">
           <h2 className="text-sm font-black uppercase tracking-widest text-[#74D3CE]">{t("Ubufasha bwihutirwa","Emergency help · Free calls","Aide urgente · Appels gratuits")}</h2>

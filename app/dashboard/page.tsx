@@ -150,10 +150,6 @@ export default async function DashboardPage() {
           </div>
         </section>
 
-        <footer className="mt-12 border-t border-[#D8ECE9] pt-6 text-center text-xs leading-6 text-[#789096]">
-          E-Kizere · UBUFASHA N'IKIZERE
-          <p>Urubuga rugamije kukwereka inzira zo kubona amakuru n'ubufasha. AI Companion ntisimbura inzobere mu buzima bwo mu mutwe.</p>
-        </footer>
       </div>
     </main>
   );

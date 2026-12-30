@@ -137,7 +137,21 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-[#264653] px-5 py-20 text-white sm:px-8"><div className="pointer-events-none absolute -right-20 -top-28 h-96 w-96 rounded-full border-[50px] border-white/[.04]"/><div className="relative mx-auto max-w-7xl"><p className="text-xs font-black uppercase tracking-[.2em] text-[#74D3CE]">{c.stepsEyebrow}</p><h2 className="mt-4 max-w-2xl text-3xl font-black leading-tight sm:text-4xl">{c.stepsTitle}</h2><div className="mt-10 grid gap-4 md:grid-cols-3">{c.steps.map(([title,body],i)=><article key={title} className="rounded-3xl border border-white/15 bg-white/[.07] p-7 backdrop-blur transition hover:-translate-y-1 hover:bg-white/[.11]"><span className="text-3xl font-black text-[#74D3CE]">0{i+1}</span><h3 className="mt-6 text-xl font-black">{title}</h3><p className="mt-3 text-sm leading-7 text-white/70">{body}</p></article>)}</div></div></section>
+      <section className="bg-[#264653] px-5 py-20 text-[#F5FFFE] sm:px-8 lg:py-24">
+        <div className="mx-auto max-w-7xl">
+          <div className="grid gap-6 border-b border-white/20 pb-9 lg:grid-cols-[.8fr_1.2fr] lg:items-end">
+            <p className="text-xs font-black uppercase tracking-[.2em] text-[#74D3CE]">{c.stepsEyebrow}</p>
+            <h2 className="max-w-3xl text-3xl font-black leading-tight tracking-tight sm:text-4xl">{c.stepsTitle}</h2>
+          </div>
+          <div className="grid gap-0 md:grid-cols-3">
+            {c.steps.map(([title,body],i)=><article key={title} className="border-b border-white/20 py-8 last:border-b-0 md:border-b-0 md:border-r md:px-7 md:first:pl-0 md:last:border-r-0 md:last:pr-0">
+              <span className="text-sm font-black tracking-[.18em] text-[#74D3CE]">0{i+1}</span>
+              <h3 className="mt-5 text-xl font-black">{title}</h3>
+              <p className="mt-3 max-w-sm text-sm leading-7 text-[#D1F4F2]">{body}</p>
+            </article>)}
+          </div>
+        </div>
+      </section>
 
       <section className="mx-auto max-w-4xl px-5 py-20 sm:px-8"><div className="mb-9 text-center"><p className="text-xs font-black uppercase tracking-[.2em] text-[#2A9D8F]">{c.faq}</p><h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">{c.faqTitle}</h2></div><div className="space-y-3">{c.questions.map(([q,a])=><details key={q} className="group rounded-2xl border border-[#D1F4F2] bg-white p-5 open:bg-[#F5FFFE]"><summary className="cursor-pointer list-none pr-7 font-extrabold">{q}<span className="float-right text-[#2A9D8F] group-open:rotate-45 transition">＋</span></summary><p className="mt-3 text-sm leading-7 text-[#60777D]">{a}</p></details>)}</div></section>
 

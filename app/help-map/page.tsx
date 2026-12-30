@@ -38,14 +38,14 @@ export default function HelpMapPage() {
             <h1 className="mt-6 max-w-xl text-4xl font-black leading-[1.08] tracking-tight text-[#F5FFFE] md:text-6xl">{t("Ubufasha buri hafi yawe.", "Support close to you.", "Un soutien près de chez vous.")}</h1>
             <p className="mt-4 max-w-xl text-base leading-7 text-[#D1F4F2]">{t("Shakisha ibitaro n'ahandi hatangirwa ubufasha mu Rwanda. Reba aho biherereye ku ikarita, umenye amakuru y'ibanze, maze uhitemo aho wahera.", "Find hospitals and support services across Rwanda. See their locations on the map, review basic information and choose where to start.", "Trouvez des hôpitaux et des services de soutien au Rwanda. Consultez leur emplacement sur la carte, découvrez les informations essentielles et choisissez par où commencer.")}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#ikarita" className="inline-flex items-center bg-[#74D3CE] px-5 py-3.5 font-bold text-[#173943] transition hover:bg-white">{t("Shakisha ku ikarita", "Explore the map", "Explorer la carte")} <span className="ml-2">↓</span></a>
+              <a href="#ikarita" className="inline-flex items-center bg-[#74D3CE] px-5 py-3.5 font-bold text-[#264653] transition hover:bg-white">{t("Shakisha ku ikarita", "Explore the map", "Explorer la carte")} <span className="ml-2">↓</span></a>
               <a href="https://www.moh.gov.rw/affiliates-teaching-hospitals/hospitals" target="_blank" rel="noopener noreferrer" className="inline-flex items-center border border-white/40 px-5 py-3.5 font-bold text-white transition hover:bg-white/10">{t("Ibitaro byemewe ↗", "Official hospitals ↗", "Hôpitaux officiels ↗")}</a>
             </div>
             <p className="mt-5 text-xs font-medium leading-5 text-[#D1F4F2]/80">{t("Ikarita ikoresha amakuru y'ibigo by'ubuzima n'amasoko ya Leta; hamagara ikigo mbere yo kugisura wemeze serivisi zihari.", "The map uses health-facility and government data. Contact a facility before visiting to confirm available services.", "La carte utilise les données des établissements de santé et des sources gouvernementales. Contactez l’établissement avant votre visite pour confirmer les services disponibles.")}</p>
           </div>
           <div className="overflow-hidden border border-white/20">
               <img src="/images/services/help-map.jpg" alt={t("Umujyi wa Kigali mu Rwanda", "Kigali city in Rwanda", "La ville de Kigali au Rwanda")} className="h-[220px] w-full object-cover sm:h-[260px] lg:h-[300px]" />
-              <div className="flex items-center justify-between gap-4 bg-[#173943] px-5 py-4 text-white">
+              <div className="flex items-center justify-between gap-4 bg-[#264653] px-5 py-4 text-white">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#D1F4F2]">Rwanda</p>
                   <p className="mt-1 text-2xl font-black">{t("Kigali n'igihugu cyose", "Kigali and across Rwanda", "Kigali et tout le Rwanda")}</p>

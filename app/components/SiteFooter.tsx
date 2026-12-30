@@ -32,7 +32,7 @@ export default function SiteFooter() {
     void loadGender();
     return () => { active = false; };
   }, []);
-  const visibleLinks = links.filter(([href]) => href !== "/her" || gender !== "male");
+  const visibleLinks = links.filter(([href]) => href !== "/her" || gender === "female");
   const t = (rw:string,en:string,fr:string) => lang === "rw" ? rw : lang === "en" ? en : fr;
   return (
     <footer className="mt-0 bg-[#173943] text-[#F5FFFE]">

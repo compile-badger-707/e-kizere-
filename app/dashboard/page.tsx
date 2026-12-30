@@ -75,7 +75,7 @@ export default async function DashboardPage() {
       <header className="sticky top-0 z-40 border-b border-[#D1F4F2] bg-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
           <Link href="/dashboard" className="flex items-center gap-2.5" aria-label="E-Kizere dashboard">
-            <span className="grid h-10 w-10 place-items-center border-2 border-[#2A9D8F] text-sm font-black tracking-tight text-[#264653]">EK</span>
+            <span className="grid h-10 w-10 place-items-center overflow-hidden bg-white"><img src="/images/log.png" alt="" className="h-10 w-10 object-contain" /></span>
             <span className="text-xl font-black tracking-tight text-[#264653]">E-Kizere</span>
           </Link>
           <div className="flex items-center gap-3">

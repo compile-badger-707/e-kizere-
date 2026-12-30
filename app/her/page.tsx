@@ -360,7 +360,6 @@ export default function HerPage() {
         </div>
       </section>
 
-      <footer className="bg-kizere-forest px-5 py-8 text-center text-sm text-white">© {new Date().getFullYear()} E-Kizere. {t("Icyizere gitangirira hano.","Hope starts here.","L’espoir commence ici.")}</footer>
     </main>
   );
 }

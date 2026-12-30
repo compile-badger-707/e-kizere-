@@ -95,7 +95,6 @@ export default function HelpMapPage() {
         <div className="mt-9 border-l-4 border-[#2A9D8F] bg-white p-5 text-sm leading-6 text-gray-600">
           <strong className="text-[#264653]">{t("Icyitonderwa:", "Important:", "Remarque :")}</strong> {t("Amakuru y'ibigo ashobora guhinduka. Hamagara ikigo mbere yo kujyayo kugira ngo wemeze aho giherereye, amasaha n'ubwoko bwa serivisi gitanga. Kugaragara ku ikarita ntibivuze ko ikigo gifitanye ubufatanye na E-Kizere.", "Facility information may change. Contact each facility before visiting to confirm its location, hours and services. Appearing on the map does not mean the facility partners with E-Kizere.", "Les informations sur les établissements peuvent changer. Contactez chaque établissement avant votre visite pour confirmer son emplacement, ses horaires et ses services. Sa présence sur la carte ne signifie pas qu’il est partenaire d’E-Kizere.")}
         </div>
-        <div className="mt-8"><Link href="/her" className="font-bold text-[#2A9D8F] underline">{t("Reba E-Kizere HER n'andi makuru y'ubufasha →", "Explore E-Kizere HER and more support information →", "Découvrir E-Kizere HER et d’autres informations de soutien →")}</Link></div>
       </section>
     </main>
   );

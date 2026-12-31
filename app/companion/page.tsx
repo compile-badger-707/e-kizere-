@@ -84,7 +84,7 @@ export default function CompanionPage() {
               <strong>{t("Icyitonderwa:","Important:","Important :")}</strong>{" "}
               {t("E-Kizere Companion ni AI igufasha kuganira no gutekereza; si therapist cyangwa inzobere mu buvuzi. Ntisuzuma indwara kandi ntisimbura ubufasha bw'umuntu. Mu kaga ako kanya hamagara 112 cyangwa 912.","E-Kizere Companion is an AI for conversation and reflection, not a therapist or medical professional. It does not diagnose and cannot replace human support. For immediate danger call 112 or 912.","E-Kizere Companion est une IA de conversation, pas un thérapeute ni un professionnel de santé. Elle ne pose pas de diagnostic et ne remplace pas une aide humaine. En cas de danger immédiat, appelez le 112 ou le 912.")}
             </div>
-            <div className="rounded-2xl border border-kizere-mint bg-gradient-to-br from-kizere-cream to-white p-5 shadow-sm">
+            <div className="rounded-2xl border border-kizere-mint bg-white p-5 shadow-sm">
               <p className="font-bold text-kizere-forest">{t("Muraho, ikaze muri E-Kizere. ♡","Hello, welcome to E-Kizere. ♡","Bonjour, bienvenue sur E-Kizere. ♡")}</p>
               <p className="mt-2 leading-7 text-gray-700">
                 {t("Andika icyo wifuza kuganiraho cyangwa uhitemo ingingo iri hasi. Ntutange amazina yawe, aderesi, ijambo ry’ibanga cyangwa andi makuru akuranga.","Write about what you want to discuss or choose a topic below. Do not share names, addresses, passwords or identifying information.","Écrivez ce dont vous souhaitez parler ou choisissez un sujet ci-dessous. Ne partagez pas de noms, adresses, mots de passe ou informations personnelles.")}
@@ -127,7 +127,7 @@ export default function CompanionPage() {
                       type="button"
                       onClick={() => sendMessage(undefined, translatedStarters[index])}
                       disabled={loading}
-                      className="kizere-card rounded-xl border border-kizere-mint/80 bg-white px-4 py-4 text-left text-sm font-semibold text-kizere-forest shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-kizere-green hover:bg-kizere-cream hover:shadow-md disabled:opacity-50"
+                      className="kizere-card rounded-xl border border-kizere-mint/80 bg-white px-4 py-4 text-left text-sm font-semibold text-kizere-forest shadow-sm transition duration-300 hover:border-kizere-green hover:bg-kizere-cream disabled:opacity-50"
                     >
                       {translatedStarters[index]}
                     </button>

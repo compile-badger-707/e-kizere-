@@ -4,8 +4,29 @@ import { useLanguage } from "../components/Language";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 type Facility = {
-  id: string; name: string; type: string; district: string; province: string; sector?: string; cell?: string;
-  latitude: number; longitude: number; category: string; mentalHealthStatus?: string; source: string;
+  id: string;
+  name: string;
+  type: string;
+  district: string;
+  province: string;
+  sector?: string;
+  cell?: string;
+  address?: string;
+  phone?: string;
+  website?: string;
+  services?: string[];
+  description?: string;
+  description_rw?: string;
+  description_en?: string;
+  description_fr?: string;
+  latitude: number;
+  longitude: number;
+  category: string;
+  mentalHealthStatus?: string;
+  source: string;
+  sourceUrl?: string;
+  sourceVerifiedAt?: string | null;
+  curated?: boolean;
 };
 
 declare global { interface Window { L?: any; } }
@@ -36,6 +57,7 @@ export default function RwandaFacilitiesMap() {
   const [loading, setLoading] = useState(true);
   const [mapReady, setMapReady] = useState(false);
   const [error, setError] = useState("");
+  const [warning, setWarning] = useState("");
   const [coordinatesCopied, setCoordinatesCopied] = useState(false);
   const [showDetails, setShowDetails] = useState(false);
 
@@ -53,18 +75,23 @@ export default function RwandaFacilitiesMap() {
     let cancelled = false;
     fetch("/api/health-facilities")
       .then(async (response) => {
-        const responseText = await response.text();
         let data: any;
         try {
-          data = JSON.parse(responseText);
+          data = await response.json();
         } catch {
           throw new Error("Seriveri ntiyagaruye amakuru asomeka. Ongera ugerageze nyuma.");
         }
         if (!response.ok) throw new Error(data.error || "Ntibyashobotse kubona amakuru.");
         return data;
       })
-      .then((data) => { if (!cancelled) setFacilities(data.facilities ?? []); })
-      .catch((err) => { if (!cancelled) setError(err instanceof Error ? err.message : "Habaye ikibazo."); })
+      .then((data) => {
+        if (cancelled) return;
+        setFacilities(Array.isArray(data.facilities) ? data.facilities : []);
+        setWarning(typeof data.warning === "string" ? data.warning : "");
+      })
+      .catch((err) => {
+        if (!cancelled) setError(err instanceof Error ? err.message : "Habaye ikibazo.");
+      })
       .finally(() => { if (!cancelled) setLoading(false); });
     return () => { cancelled = true; };
   }, []);
@@ -213,6 +240,7 @@ export default function RwandaFacilitiesMap() {
         <button type="button" onClick={resetMap} className="rounded-full border border-[#2A9D8F] px-4 py-2 font-bold text-[#264653] hover:bg-[#F5FFFE]">{t("Subiza ku ntangiriro","Reset map","Réinitialiser la carte")}</button>
       </div>
       {error && <p role="alert" className="mt-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-950">{error}</p>}
+      {warning && !error && <p role="status" className="mt-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950">{warning} {t("Amakuru aboneka aracyagaragara ku ikarita.","Available facility data is still shown on the map.","Les données disponibles restent visibles sur la carte.")}</p>}
       <div className="kizere-photo mt-4 overflow-hidden rounded-2xl border border-[#D1F4F2] bg-white shadow-xl shadow-[#264653]/10">
         <div className="flex flex-wrap items-center justify-between gap-2 bg-[#264653] px-4 py-3 text-sm font-bold text-white">
           <span>{t("Ikarita y'ibigo bitanga ubufasha mu Rwanda","Support facilities in Rwanda","Établissements de soutien au Rwanda")}</span><span className="text-xs font-medium text-[#D1F4F2]">{t("Koresha + / − cyangwa zoom ukoresheje intoki","Use + / − or pinch to zoom","Utilisez + / − ou pincez pour zoomer")}</span>
@@ -241,11 +269,19 @@ export default function RwandaFacilitiesMap() {
           </div>
           {showDetails && (
             <dl className="mt-4 grid gap-3 border-t border-[#D1F4F2] pt-4 text-sm sm:grid-cols-2">
+              <div><dt className="font-bold text-[#2A9D8F]">{t("Intara","Province","Province")}</dt><dd className="mt-1 text-[#264653]">{selected.province || "—"}</dd></div>
               <div><dt className="font-bold text-[#2A9D8F]">{t("Umurenge","Sector","Secteur")}</dt><dd className="mt-1 text-[#264653]">{selected.sector || "—"}</dd></div>
               <div><dt className="font-bold text-[#2A9D8F]">{t("Akagari","Cell","Cellule")}</dt><dd className="mt-1 text-[#264653]">{selected.cell || "—"}</dd></div>
+              <div><dt className="font-bold text-[#2A9D8F]">{t("Aderesi","Address","Adresse")}</dt><dd className="mt-1 text-[#264653]">{selected.address || "—"}</dd></div>
               <div><dt className="font-bold text-[#2A9D8F]">Coordinates</dt><dd className="mt-1 text-[#264653]">{selected.latitude.toFixed(5)}, {selected.longitude.toFixed(5)}</dd></div>
-              <div><dt className="font-bold text-[#2A9D8F]">{t("Serivisi","Services","Services")}</dt><dd className="mt-1 leading-6 text-gray-600">{selected.mentalHealthStatus || t("Baza ikigo wemeze serivisi zihari.","Contact the facility to confirm services.","Contactez l'établissement pour confirmer les services.")}</dd></div>
-              <p className="sm:col-span-2 text-xs leading-5 text-gray-500">{t("Ifoto y'iki kigo ntiri mu makuru yemejwe dufite. Ntabwo dushyiraho ifoto itizewe.","A verified facility photo is not available in our source data. We do not display unverified images.","Aucune photo vérifiée n'est disponible dans nos données.")}</p>
+              <div><dt className="font-bold text-[#2A9D8F]">{t("Serivisi","Services","Services")}</dt><dd className="mt-1 leading-6 text-gray-600">{selected.services?.length ? selected.services.join(" · ") : selected.mentalHealthStatus || t("Baza ikigo wemeze serivisi zihari.","Contact the facility to confirm services.","Contactez l'établissement pour confirmer les services.")}</dd></div>
+              {selected.description_rw || selected.description_en || selected.description_fr || selected.description ? (
+                <div className="sm:col-span-2"><dt className="font-bold text-[#2A9D8F]">{t("Ibisobanuro","About this facility","À propos de cet établissement")}</dt><dd className="mt-1 leading-6 text-gray-600">{lang === "en" ? selected.description_en || selected.description : lang === "fr" ? selected.description_fr || selected.description : selected.description_rw || selected.description}</dd></div>
+              ) : null}
+              <div><dt className="font-bold text-[#2A9D8F]">{t("Telefoni","Phone","Téléphone")}</dt><dd className="mt-1 text-[#264653]">{selected.phone ? <a className="font-semibold underline" href={`tel:${selected.phone}`}>{selected.phone}</a> : "—"}</dd></div>
+              <div><dt className="font-bold text-[#2A9D8F]">{t("Urubuga","Website","Site web")}</dt><dd className="mt-1 text-[#264653]">{selected.website ? <a className="font-semibold underline" href={selected.website} target="_blank" rel="noopener noreferrer">{t("Sura urubuga","Visit website","Visiter le site")} ↗</a> : "—"}</dd></div>
+              <div className="sm:col-span-2"><dt className="font-bold text-[#2A9D8F]">{t("Inkomoko y'amakuru","Information source","Source des informations")}</dt><dd className="mt-1 text-gray-600">{selected.sourceUrl ? <a className="underline" href={selected.sourceUrl} target="_blank" rel="noopener noreferrer">{selected.source} ↗</a> : selected.source}</dd></div>
+              <p className="sm:col-span-2 text-xs leading-5 text-gray-500">{t("Amakuru y'ikigo ashobora guhinduka. Hamagara mbere yo kujyayo wemeze serivisi zihari. Kugaragara ku ikarita ntibihamya ko E-Kizere gifitanye ubufatanye n'ikigo.","Facility information may change. Contact the facility before visiting to confirm available services. Being listed does not imply a partnership with E-Kizere.","Les informations peuvent changer. Contactez l'établissement avant votre visite pour confirmer les services. Sa présence sur la carte ne signifie pas un partenariat avec E-Kizere.")}</p>
             </dl>
           )}
         </section>

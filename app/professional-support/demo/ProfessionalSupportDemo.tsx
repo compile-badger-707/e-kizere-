@@ -281,7 +281,7 @@ export default function ProfessionalSupportDemo() {
               {booking.status === "completed" && <p className="text-sm leading-7">{t.completed}</p>}
               <p className="mt-4 text-sm text-[#60777D]">{booking.support_specialists?.display_name} · {dateLabel(booking.scheduled_start)} · {booking.call_type === "voice" ? t.voice : t.video}</p>
               {booking.status === "accepted" && !callActive && <button type="button" onClick={joinCall} disabled={busy} className="mt-6 w-full bg-[#2A9D8F] px-5 py-3.5 font-bold text-white disabled:opacity-40">{busy ? "…" : t.join}</button>}
-              {booking.status === "pending" && <button type="button" onClick={cancelBooking} disabled={busy} className="mt-6 w-full border border-[#2A9D8F] px-5 py-3 font-bold disabled:opacity-40">{t.cancel}</button>}
+              {(booking.status === "pending" || booking.status === "accepted") && !callActive && <button type="button" onClick={cancelBooking} disabled={busy} className="mt-6 w-full border border-[#2A9D8F] px-5 py-3 font-bold disabled:opacity-40">{t.cancel}</button>}
               {callError && <p className="mt-3 text-sm text-red-700">{t.callError}</p>}
             </div>
           )}

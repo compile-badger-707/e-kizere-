@@ -74,3 +74,15 @@ export async function createDailyMeetingToken(args: {
   }
   return data.token as string;
 }
+
+export async function deleteDailyRoom(roomName: string) {
+  const response = await fetch(`${DAILY_API_BASE}/rooms/${encodeURIComponent(roomName)}`, {
+    method: "DELETE",
+    headers: dailyHeaders(),
+    cache: "no-store",
+  });
+  if (!response.ok && response.status !== 404) {
+    const details = await response.text().catch(() => "");
+    console.error("Daily room deletion failed:", response.status, details);
+  }
+}

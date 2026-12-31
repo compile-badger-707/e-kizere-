@@ -15,7 +15,7 @@ export async function POST(_request: Request, context: { params: Promise<{ booki
 
   const { data: booking, error } = await supabase
     .from("support_bookings")
-    .select("id,member_id,specialist_id,status,scheduled_start,scheduled_end,support_specialists(profile_id,display_name)")
+    .select("id,member_id,specialist_id,status,scheduled_start,scheduled_end,call_type,support_specialists(profile_id,display_name)")
     .eq("id", bookingId)
     .maybeSingle();
   if (error || !booking || booking.status !== "accepted") {

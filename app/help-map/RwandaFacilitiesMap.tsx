@@ -307,7 +307,6 @@ export default function RwandaFacilitiesMap() {
             <div className="grid max-h-[720px] gap-4 overflow-y-auto pr-1 sm:grid-cols-2 xl:grid-cols-3">
               {filtered.map((item) => (
                 <article key={item.id} className="overflow-hidden border border-[#D1F4F2] bg-white">
-                  {item.photoUrl ? <img src={item.photoUrl} alt={item.name} className="h-44 w-full object-cover" /> : null}
                   <div className="p-4">
                     <p className="text-xs font-bold uppercase tracking-wide text-[#2A9D8F]">{item.category}</p>
                     <h4 className="mt-1 text-lg font-black text-[#264653]">{item.name}</h4>

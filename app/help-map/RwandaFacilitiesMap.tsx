@@ -149,6 +149,20 @@ export default function RwandaFacilitiesMap() {
     });
   }, [facilities, query, district, facilityKind]);
 
+  useEffect(() => {
+    if (!mapReady || !district || filtered.length === 0 || !mapInstance.current || !window.L) return;
+    const bounds = window.L.latLngBounds(
+      filtered.map((item) => [item.latitude, item.longitude])
+    );
+    if (bounds.isValid()) {
+      mapInstance.current.flyToBounds(bounds, {
+        padding: [36, 36],
+        duration: 1,
+        maxZoom: 12,
+      });
+    }
+  }, [district, filtered, mapReady]);
+
   const suggestions = useMemo(() => query.trim() ? filtered.slice(0, 7) : [], [filtered, query]);
 
   function focusFacility(item: Facility) {
@@ -157,7 +171,7 @@ export default function RwandaFacilitiesMap() {
     setQuery(item.name);
     mapInstance.current?.flyTo([item.latitude, item.longitude], 16, { duration: 1.1 });
     const marker = markerRefs.current.get(item.id);
-    window.setTimeout(() => marker?.openPopup(), 900);
+    window.setTimeout(() => marker?.openTooltip(), 900);
   }
 
   useEffect(() => {
@@ -177,7 +191,12 @@ export default function RwandaFacilitiesMap() {
         fillOpacity: 0.96,
       });
       marker.on("click", () => setSelected(item));
-      marker.bindTooltip(item.name, { direction: "top", offset: [0, -8] });
+      marker.bindTooltip(item.name, {
+        direction: "top",
+        offset: [0, -8],
+        permanent: Boolean(district),
+        opacity: 0.95,
+      });
       marker.addTo(layer);
       markerRefs.current.set(item.id, marker);
     });
@@ -221,9 +240,8 @@ export default function RwandaFacilitiesMap() {
           </select>
         </label>
       </div>
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#D1F4F2]/55 px-4 py-3 text-sm">
-        <p className="font-bold text-[#264653]" aria-live="polite">{loading ? t("Turimo gushaka ibigo...", "Loading facilities...", "Chargement des établissements...") : `${filtered.length} ${t("ibigo byabonetse", "facilities found", "établissements trouvés")}`}</p>
-        <button type="button" onClick={resetMap} className="rounded-full border border-[#2A9D8F] px-4 py-2 font-bold text-[#264653] hover:bg-[#F5FFFE]">{t("Subiza ku ntangiriro","Reset map","Réinitialiser la carte")}</button>
+      <div className="mt-5 flex justify-end">
+        <button type="button" onClick={resetMap} className="rounded-full border border-[#2A9D8F] px-4 py-2 text-sm font-bold text-[#264653] hover:bg-[#F5FFFE]">{t("Subiza ku ntangiriro","Reset map","Réinitialiser la carte")}</button>
       </div>
       {error && <p role="alert" className="mt-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-950">{error === "map-load-failed" ? t("Ikarita ntishoboye gufunguka. Reba internet wongere ugerageze.", "The map could not load. Check your internet connection and try again.", "La carte n’a pas pu se charger. Vérifiez votre connexion internet et réessayez.") : t("Amakuru y'ibigo ntabonetse muri aka kanya. Ongera ugerageze nyuma.", "Facility data is temporarily unavailable. Please try again later.", "Les données des établissements sont temporairement indisponibles. Veuillez réessayer plus tard.")}</p>}
       <div className="mt-4 overflow-hidden border border-[#D1F4F2] bg-white">
@@ -257,8 +275,7 @@ export default function RwandaFacilitiesMap() {
               <div><dt className="font-bold text-[#2A9D8F]">{t("Umurenge","Sector","Secteur")}</dt><dd className="mt-1 text-[#264653]">{selected.sector || "—"}</dd></div>
               <div><dt className="font-bold text-[#2A9D8F]">{t("Akagari","Cell","Cellule")}</dt><dd className="mt-1 text-[#264653]">{selected.cell || "—"}</dd></div>
               <div><dt className="font-bold text-[#2A9D8F]">{t("Aho giherereye", "Coordinates", "Coordonnées")}</dt><dd className="mt-1 text-[#264653]">{selected.latitude.toFixed(5)}, {selected.longitude.toFixed(5)}</dd></div>
-              <div><dt className="font-bold text-[#2A9D8F]">{t("Serivisi","Services","Services")}</dt><dd className="mt-1 leading-6 text-gray-600">{t("Iyi registry yerekana aho ikigo giherereye n'icyiciro cyacyo gusa. Ntihamya ko serivisi za mental health zihari. Baza ikigo cyangwa ubuyobozi bw'ubuzima wemeze serivisi zitangwa mbere yo kugisura.", "This registry only shows a facility's location and category. It does not confirm that mental health services are available. Contact the facility or health authority before visiting.", "Ce registre indique uniquement l’emplacement et la catégorie de l’établissement. Il ne confirme pas la disponibilité de services de santé mentale. Contactez l’établissement ou les autorités sanitaires avant votre visite.")}</dd></div>
-              <p className="sm:col-span-2 text-xs leading-5 text-gray-500">{t("Ifoto y'iki kigo ntiri mu makuru yemejwe dufite. Ntabwo dushyiraho ifoto itizewe.","A verified facility photo is not available in our source data. We do not display unverified images.","Aucune photo vérifiée n'est disponible dans nos données.")}</p>
+
             </dl>
           )}
         </section>

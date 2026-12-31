@@ -49,6 +49,13 @@ export default function ProfessionalSupportPage() {
           <h2 className="text-lg font-extrabold">{t("Ubufasha bwihariye n'ubw'umwuga", "Specialized and professional support", "Soutien spécialisé et professionnel")}</h2>
           <p className="mt-2 text-sm leading-7 text-gray-600">{t("Hitamo ikigo gihuye n'icyo ukeneye, urebe amakuru yacyo ku rubuga rwemewe cyangwa ugihamagare. E-Kizere ntishyira umuntu ku rutonde rw'inzobere itabanje kugenzura imyirondoro n'ubushobozi bwe.", "Choose an organization and check its official website or call. E-Kizere verifies credentials before listing individual specialists.", "Choisissez un organisme et consultez son site officiel ou appelez-le. E-Kizere vérifie les qualifications avant de répertorier des spécialistes.")}</p>
         </div>
+        <div className="mt-7 border border-[#74D3CE] bg-[#D1F4F2] p-6 md:flex md:items-center md:justify-between md:gap-6">
+          <div>
+            <h2 className="text-xl font-black text-[#264653]">{t("Vugana n'inzobere", "Talk to a specialist", "Parler à un spécialiste")}</h2>
+            <p className="mt-2 text-sm leading-6 text-[#45656B]">{t("Hitamo inzobere yemejwe, ufate igihe kiboneka, hanyuma muganire mu ijwi cyangwa kuri video nyuma yo kwemeza gahunda.", "Choose a verified specialist, book an available time, then talk by voice or video after the specialist accepts.", "Choisissez un spécialiste vérifié, réservez un créneau disponible, puis échangez par audio ou vidéo après son acceptation.")}</p>
+          </div>
+          <Link href="/professional-support/appointments" className="mt-4 inline-flex shrink-0 bg-[#264653] px-5 py-3 font-bold text-white hover:bg-[#2A9D8F] md:mt-0">{t("Fata gahunda →", "Book an appointment →", "Prendre rendez-vous →")}</Link>
+        </div>
         <div className="mt-7 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {organizations.map((item, index) => (
             <article key={item.name} className="flex flex-col border-t-2 border-[#74D3CE] bg-white p-6 transition-colors hover:bg-[#F5FFFE]">

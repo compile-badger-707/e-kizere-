@@ -45,6 +45,7 @@ export async function createDailyMeetingToken(args: {
   roomName: string;
   userName: string;
   expiresAt: number;
+  callType: "voice" | "video";
   isOwner?: boolean;
 }) {
   const response = await fetch(`${DAILY_API_BASE}/meeting-tokens`, {
@@ -61,6 +62,9 @@ export async function createDailyMeetingToken(args: {
         enable_recording: false,
         enable_recording_ui: false,
         enable_screenshare: false,
+        permissions: {
+          canSend: args.callType === "voice" ? ["audio"] : ["audio", "video"],
+        },
       },
     }),
     cache: "no-store",

@@ -18,23 +18,34 @@ type LayerConfig = {
 const LAYERS: LayerConfig[] = [
   {
     id: 0,
-    fields: "OBJECTID,Hospital_Name,Province,District,Latitude,Longitude,Type,Sector",
+    fields: "*",
     nameField: "Hospital_Name",
     layerType: "hospital",
   },
   {
     id: 2,
-    fields: "OBJECTID,Health_Center,Province,District,Latitude,Longitude,Sector",
+    fields: "*",
     nameField: "Health_Center",
     layerType: "health-post",
   },
   {
     id: 4,
-    fields: "OBJECTID,Health_Center_Name,Province,District,Latitude,Longitude,Sector",
+    fields: "*",
     nameField: "Health_Center_Name",
     layerType: "health-centre",
   },
 ];
+
+function readAttribute(properties: Record<string, unknown>, candidates: string[]) {
+  const entries = Object.entries(properties ?? {});
+  for (const candidate of candidates) {
+    const match = entries.find(([key]) => key.toLowerCase() === candidate.toLowerCase());
+    if (match?.[1] !== undefined && match[1] !== null && String(match[1]).trim() !== "") {
+      return match[1];
+    }
+  }
+  return "";
+}
 
 async function fetchLayer(config: LayerConfig) {
   const allFeatures: any[] = [];
@@ -76,10 +87,10 @@ async function fetchLayer(config: LayerConfig) {
 
   return allFeatures.map((feature: any) => {
     const p = feature.properties ?? {};
-    const name = String(p[config.nameField] ?? "").trim();
+    const name = String(readAttribute(p, [config.nameField, "Name", "Facility_Name", "FacilityName"]) ?? "").trim();
     const coords = feature.geometry?.coordinates ?? [];
-    const latitude = Number(p.Latitude ?? coords[1]);
-    const longitude = Number(p.Longitude ?? coords[0]);
+    const latitude = Number(readAttribute(p, ["Latitude", "Lat"]) || coords[1]);
+    const longitude = Number(readAttribute(p, ["Longitude", "Long", "Lon"]) || coords[0]);
     if (
       !name ||
       !Number.isFinite(latitude) ||
@@ -92,7 +103,7 @@ async function fetchLayer(config: LayerConfig) {
       return null;
     }
 
-    const rawType = String(p.Type ?? "").trim();
+    const rawType = String(readAttribute(p, ["Type", "Facility_Type", "Hospital_Type"]) ?? "").trim();
     const searchable = `${name} ${rawType}`.toLocaleLowerCase();
     const isMentalHealth = /mental|neuropsychi|psychotherapeut|caraes|isange|icyizere/i.test(searchable);
     const isDistrictHospital = config.layerType === "hospital" && /district/i.test(rawType);
@@ -112,9 +123,9 @@ async function fetchLayer(config: LayerConfig) {
       id: `${config.id}-${String(p.OBJECTID ?? name)}`,
       name,
       type: rawType || category,
-      district: String(p.District ?? ""),
-      province: String(p.Province ?? ""),
-      sector: String(p.Sector ?? ""),
+      district: String(readAttribute(p, ["District", "District_Name", "DistrictName", "ADM2_EN", "ADM2"]) ?? "").trim(),
+      province: String(readAttribute(p, ["Province", "Province_Name", "ProvinceName", "ProvinceRegion"]) ?? "").trim(),
+      sector: String(readAttribute(p, ["Sector", "Sector_Name", "SectorName"]) ?? "").trim(),
       cell: "",
       latitude,
       longitude,

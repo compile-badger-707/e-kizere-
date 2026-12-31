@@ -8,9 +8,9 @@ type Booking = { id: string; status: string; scheduled_start: string; scheduled_
 type DailyFrame = { join: (args: Record<string, unknown>) => Promise<void>; leave: () => Promise<void>; destroy: () => void; on: (event: string, callback: () => void) => void };
 declare global { interface Window { Daily?: any; DailyIframe?: any; } }
 const copy = {
-  rw: { title:"Dashboard y'inzobere", intro:"Reba gahunda wasabwe, uyemere cyangwa uyange, wongere amasaha ushobora kwakiriraho abantu.", noAccess:"Iyi dashboard igenewe inzobere E-Kizere yemeje gusa.", noBookings:"Nta gahunda urasabwa.", pending:"Itegereje igisubizo", accepted:"Yemejwe", declined:"Yanzwe", cancelled:"Yahagaritswe", completed:"Yarangiye", accept:"Emera", decline:"Anga", availability:"Ongeraho igihe uzabonekaho", start:"Itangira", end:"Irangira", save:"Bika igihe", call:"Uburyo", voice:"Ijwi", video:"Video", error:"Habaye ikibazo. Ongera ugerageze.", back:"Subira kuri Professional Support" },
-  en: { title:"Specialist dashboard", intro:"Review appointment requests, accept or decline them, and add times when you are available.", noAccess:"This dashboard is only for specialists verified by E-Kizere.", noBookings:"You have no appointment requests.", pending:"Awaiting response", accepted:"Accepted", declined:"Declined", cancelled:"Cancelled", completed:"Completed", accept:"Accept", decline:"Decline", availability:"Add your availability", start:"Starts", end:"Ends", save:"Save time", call:"Call type", voice:"Voice", video:"Video", error:"Something went wrong. Please try again.", back:"Back to Professional Support" },
-  fr: { title:"Tableau de bord du spécialiste", intro:"Consultez les demandes, acceptez-les ou refusez-les et ajoutez vos disponibilités.", noAccess:"Ce tableau est réservé aux spécialistes vérifiés par E-Kizere.", noBookings:"Aucune demande de rendez-vous.", pending:"En attente", accepted:"Accepté", declined:"Refusé", cancelled:"Annulé", completed:"Terminé", accept:"Accepter", decline:"Refuser", availability:"Ajouter vos disponibilités", start:"Début", end:"Fin", save:"Enregistrer", call:"Type d'appel", voice:"Audio", video:"Vidéo", error:"Une erreur s'est produite. Réessayez.", back:"Retour au soutien professionnel" },
+  rw: { title:"Dashboard y'inzobere", intro:"Reba gahunda wasabwe, uyemere cyangwa uyange, wongere amasaha ushobora kwakiriraho abantu.", noAccess:"Iyi dashboard igenewe inzobere E-Kizere yemeje gusa.", noBookings:"Nta gahunda urasabwa.", pending:"Itegereje igisubizo", accepted:"Yemejwe", declined:"Yanzwe", cancelled:"Yahagaritswe", completed:"Yarangiye", accept:"Emera", decline:"Anga", join:"Injira mu kiganiro", availability:"Ongeraho igihe uzabonekaho", start:"Itangira", end:"Irangira", save:"Bika igihe", call:"Uburyo", voice:"Ijwi", video:"Video", error:"Habaye ikibazo. Ongera ugerageze.", back:"Subira kuri Professional Support" },
+  en: { title:"Specialist dashboard", intro:"Review appointment requests, accept or decline them, and add times when you are available.", noAccess:"This dashboard is only for specialists verified by E-Kizere.", noBookings:"You have no appointment requests.", pending:"Awaiting response", accepted:"Accepted", declined:"Declined", cancelled:"Cancelled", completed:"Completed", accept:"Accept", decline:"Decline", join:"Join call", availability:"Add your availability", start:"Starts", end:"Ends", save:"Save time", call:"Call type", voice:"Voice", video:"Video", error:"Something went wrong. Please try again.", back:"Back to Professional Support" },
+  fr: { title:"Tableau de bord du spécialiste", intro:"Consultez les demandes, acceptez-les ou refusez-les et ajoutez vos disponibilités.", noAccess:"Ce tableau est réservé aux spécialistes vérifiés par E-Kizere.", noBookings:"Aucune demande de rendez-vous.", pending:"En attente", accepted:"Accepté", declined:"Refusé", cancelled:"Annulé", completed:"Terminé", accept:"Accepter", decline:"Refuser", join:"Rejoindre l'appel", availability:"Ajouter vos disponibilités", start:"Début", end:"Fin", save:"Enregistrer", call:"Type d'appel", voice:"Audio", video:"Vidéo", error:"Une erreur s'est produite. Réessayez.", back:"Retour au soutien professionnel" },
 } as const;
 
 async function json(response: Response) {
@@ -81,9 +81,12 @@ export default function SpecialistDashboard() {
         });
       }
       const daily=window.DailyIframe||window.Daily;
-      if(!daily?.createFrame||!callContainer.current)throw new Error("Daily SDK unavailable");
+      if(!daily?.createFrame)throw new Error("Daily SDK unavailable");
+      setActiveCallId(bookingId);
+      await new Promise<void>(resolve=>window.requestAnimationFrame(()=>resolve()));
+      if(!callContainer.current)throw new Error("Call container unavailable");
       const frame=daily.createFrame(callContainer.current,{showLeaveButton:true,showFullscreenButton:false,iframeStyle:{width:"100%",height:"100%",border:"0",minHeight:"560px"}});
-      callFrame.current=frame;setActiveCallId(bookingId);
+      callFrame.current=frame;
       frame.on("left-meeting",()=>{setActiveCallId("");void fetch(`/api/pro-support/bookings/${bookingId}/end`,{method:"POST"});frame.destroy();callFrame.current=null;});
       await frame.join({url:data.roomUrl,token:data.token,startVideoOff:true,startAudioOff:false});
     }catch{setError(t.error);setActiveCallId("");if(callFrame.current){callFrame.current.destroy();callFrame.current=null;}}
@@ -121,7 +124,7 @@ export default function SpecialistDashboard() {
                 <span className="bg-[#D1F4F2] px-3 py-1 text-xs font-bold">{status(b.status)}</span>
               </div>
               <p className="mt-2 text-sm text-[#60777D]">{t.call}: {b.call_type==="voice"?t.voice:t.video}</p>
-              {b.status==="accepted" && <button onClick={()=>void joinCall(b.id)} disabled={!!busy} className="mt-4 bg-[#2A9D8F] px-4 py-2 text-sm font-bold text-white disabled:opacity-50">{t.accept}</button>}
+              {b.status==="accepted" && <button onClick={()=>void joinCall(b.id)} disabled={!!busy} className="mt-4 bg-[#2A9D8F] px-4 py-2 text-sm font-bold text-white disabled:opacity-50">{t.join}</button>}
               {b.status==="pending" && <div className="mt-4 flex gap-3">
                 <button onClick={()=>void action(b.id,"accept")} disabled={!!busy} className="bg-[#2A9D8F] px-4 py-2 text-sm font-bold text-white disabled:opacity-50">{t.accept}</button>
                 <button onClick={()=>void action(b.id,"decline")} disabled={!!busy} className="border border-[#2A9D8F] px-4 py-2 text-sm font-bold disabled:opacity-50">{t.decline}</button>

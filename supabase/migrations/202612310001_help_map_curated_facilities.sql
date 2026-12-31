@@ -21,8 +21,7 @@ create index if not exists support_locations_district_idx
   where is_verified = true and is_published = true;
 
 create unique index if not exists support_locations_facility_code_uidx
-  on public.support_locations (facility_code)
-  where facility_code is not null;
+  on public.support_locations (facility_code);
 
 comment on table public.support_locations is
   'E-Kizere curated Help Map facilities. Public records must be verified and published; source and verification date should be retained.';

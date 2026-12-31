@@ -4,14 +4,20 @@ import { useLanguage } from "../components/Language";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 type Facility = {
-  id: string; name: string; type: string; district: string; province: string; sector?: string; cell?: string;
+  id: string; name: string; type: string; district: string; province: string; sector?: string; cell?: string; photoUrl?: string;
   latitude: number; longitude: number; category: string; mentalHealthStatus?: string; source: string;
 };
 
 declare global { interface Window { L?: any; } }
 
-// Initial verified rollout is intentionally limited to these three districts.
-const districts = ["Gasabo", "Bugesera", "Huye"];
+const districts = [
+  "Bugesera", "Burera", "Gakenke", "Gasabo", "Gatsibo", "Gicumbi",
+  "Gisagara", "Huye", "Kamonyi", "Karongi", "Kayonza", "Kicukiro",
+  "Kirehe", "Muhanga", "Musanze", "Ngoma", "Ngororero", "Nyabihu",
+  "Nyagatare", "Nyamagabe", "Nyamasheke", "Nyanza", "Nyarugenge",
+  "Nyaruguru", "Rubavu", "Ruhango", "Rulindo", "Rusizi", "Rutsiro",
+  "Rwamagana",
+];
 
 function normalizeText(value: string) {
   return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase()
@@ -27,7 +33,7 @@ export default function RwandaFacilitiesMap() {
   const markerRefs = useRef<Map<string, any>>(new Map());
   const [facilities, setFacilities] = useState<Facility[]>([]);
   const [query, setQuery] = useState("");
-  const [district, setDistrict] = useState("Akarere kose");
+  const [district, setDistrict] = useState("");
   const [facilityKind, setFacilityKind] = useState("Byose");
   const [selected, setSelected] = useState<Facility | null>(null);
   const [loading, setLoading] = useState(true);
@@ -114,7 +120,7 @@ export default function RwandaFacilitiesMap() {
     const selectedDistrict = normalizeText(district);
     return facilities.filter((item) => {
       const itemDistrict = normalizeText(item.district || "");
-      const matchesDistrict = district === "Akarere kose" || itemDistrict === selectedDistrict ||
+      const matchesDistrict = !district || itemDistrict === selectedDistrict ||
         itemDistrict.includes(selectedDistrict) || (itemDistrict.length > 2 && selectedDistrict.includes(itemDistrict));
       const category = normalizeText(item.category || item.type || "");
       const matchesKind = facilityKind === "Byose" ||
@@ -162,7 +168,7 @@ export default function RwandaFacilitiesMap() {
 
   function resetMap() {
     setQuery("");
-    setDistrict("Akarere kose");
+    setDistrict("");
     setFacilityKind("Byose");
     setSelected(null);
     mapInstance.current?.flyTo([-1.94, 29.87], 8, { duration: 0.8 });
@@ -189,7 +195,7 @@ export default function RwandaFacilitiesMap() {
         </div>
         <label className="text-sm font-bold text-[#264653]">{t("Akarere", "District", "District")}
           <select value={district} onChange={(e) => { setDistrict(e.target.value); setSelected(null); }} className="mt-2 w-full rounded-xl border border-[#D1F4F2] bg-white px-4 py-3 text-[#264653] shadow-sm outline-none transition focus:border-[#2A9D8F] focus:ring-4 focus:ring-[#74D3CE]/15">
-            <option value={"Akarere kose"}>{t("Akarere kose","All districts","Tous les districts")}</option>{districts.map((name) => <option key={name}>{name}</option>)}
+            <option value="">{t("U Rwanda rwose","All Rwanda","Tout le Rwanda")}</option>{districts.map((name) => <option key={name}>{name}</option>)}
           </select>
         </label>
         <label className="text-sm font-bold text-[#264653]">{t("Ubwoko bw’ikigo", "Facility type", "Type d’établissement")}
@@ -240,23 +246,32 @@ export default function RwandaFacilitiesMap() {
           )}
         </section>
       )}
-      {(query.trim() || district !== "Akarere kose" || facilityKind !== "Byose") && (
-        <div className="mt-4 rounded-xl border border-[#D1F4F2] bg-white p-3">
-          <p className="mb-2 text-xs font-bold text-gray-500">{t("Ibyabonetse","Results","Résultats")} · {filtered.length}</p>
-          <div className="grid gap-2 sm:grid-cols-2">
-            {filtered.slice(0, 6).map((item) => (
-              <button key={item.id} type="button" onClick={() => focusFacility(item)} className="rounded-lg border border-[#D1F4F2] p-3 text-left hover:bg-[#F5FFFE]">
-                <span className="block text-sm font-bold text-[#264653]">{item.name}</span>
-                <span className="mt-1 block text-xs text-gray-500">{item.district} · {item.category}</span>
-              </button>
-            ))}
-          </div>
-        </div>
+      {(query.trim() || district || facilityKind !== "Byose") && (
+        <section className="mt-6" aria-live="polite">
+          <h3 className="mb-4 text-xl font-black text-[#264653]">
+            {district ? t("Ibigo byo mu karere ka ", "Facilities in ", "Établissements dans le district de ") + district : t("Ibigo by'ubuzima", "Health facilities", "Établissements de santé")}
+          </h3>
+          {loading ? <p className="text-sm text-[#45656B]">{t("Turimo kuzana amakuru...", "Loading facilities...", "Chargement des établissements...")}</p> : (
+            <div className="grid max-h-[720px] gap-4 overflow-y-auto pr-1 sm:grid-cols-2 xl:grid-cols-3">
+              {filtered.map((item) => (
+                <article key={item.id} className="overflow-hidden border border-[#D1F4F2] bg-white">
+                  {item.photoUrl ? <img src={item.photoUrl} alt={item.name} className="h-44 w-full object-cover" /> : null}
+                  <div className="p-4">
+                    <p className="text-xs font-bold uppercase tracking-wide text-[#2A9D8F]">{item.category}</p>
+                    <h4 className="mt-1 text-lg font-black text-[#264653]">{item.name}</h4>
+                    <p className="mt-1 text-xs text-[#60777D]">{item.sector || ""} · {item.district} · {item.province}</p>
+                    <p className="mt-3 text-sm leading-6 text-[#45656B]">{item.mentalHealthStatus || item.type}</p>
+                    <button type="button" onClick={() => focusFacility(item)} className="mt-4 border border-[#2A9D8F] px-4 py-2 text-sm font-bold text-[#264653] hover:bg-[#D1F4F2]">
+                      {t("Reba aho giherereye", "View location", "Voir l’emplacement")}
+                    </button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+        </section>
       )}
-      {!loading && !error && !filtered.length && (query.trim() || district !== "Akarere kose" || facilityKind !== "Byose") && (
-        <p className="mt-4 rounded-xl bg-[#F5FFFE] p-4 text-center text-sm text-gray-600">{t("Nta kigo gihuye n'ibyo wahisemo. Gerageza izina cyangwa uhitemo akarere kose.","No matching facility. Try another name or select all districts.","Aucun établissement correspondant. Essayez un autre nom ou sélectionnez tous les districts.")}</p>
-      )}
-      <p className="mt-4 text-xs leading-5 text-gray-500">{t("Amakuru y'ibigo akomoka kuri Rwanda Health Facilities GIS / Ministry of Health. Registry itanga ahantu n'ibyiciro by'ibigo, ariko ntitanga buri gihe amafoto, nimero za telefoni cyangwa serivisi zose. Hamagara ikigo cyangwa ubuyobozi bw'ubuzima mbere yo kugisura.", "Facility information comes from Rwanda Health Facilities GIS / Ministry of Health. The registry provides locations and facility categories, but may not include photos, phone numbers or every service. Contact the facility or local health authority before visiting.", "Les informations proviennent de Rwanda Health Facilities GIS / Ministry of Health. Le registre fournit les emplacements et les catégories des établissements, mais pas toujours les photos, numéros de téléphone ou tous les services. Contactez l’établissement ou les autorités sanitaires locales avant votre visite.")}</p>
+
     </div>
   );
 }

@@ -43,7 +43,7 @@ export default function CommunityFeed() {
       const supabase = createClient();
       const { data: auth } = await supabase.auth.getUser();
       setUserId(auth.user?.id ?? null);
-      let query = supabase.from("community_posts").select("id,author_id,body,language,status,created_at").order("created_at", { ascending: false }).limit(50);
+      const query = supabase.from("community_posts").select("id,author_id,body,language,status,created_at").order("created_at", { ascending: false }).limit(50);
       const { data, error } = await query;
       if (error) throw error;
       setPosts((data ?? []) as Post[]);

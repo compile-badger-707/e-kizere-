@@ -4,8 +4,10 @@ import { useLanguage } from "../components/Language";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 type Facility = {
-  id: string; name: string; type: string; district: string; province: string; sector?: string; cell?: string; photoUrl?: string;
-  latitude: number; longitude: number; category: string; mentalHealthStatus?: string; source: string;
+  id: string; name: string; type: string; district: string; province: string; sector?: string; cell?: string;
+  address?: string; phone?: string; website?: string; ownership?: string; services?: string[];
+  description?: string; description_rw?: string; description_en?: string; description_fr?: string;
+  latitude: number; longitude: number; category: string; source: string; sourceUrl?: string; sourceVerifiedAt?: string;
 };
 
 declare global { interface Window { L?: any; } }
@@ -25,6 +27,9 @@ function normalizeText(value: string) {
 }
 
 function facilityDescription(item: Facility, lang: string) {
+  const localized = lang === "en" ? item.description_en : lang === "fr" ? item.description_fr : item.description_rw;
+  if (localized?.trim()) return localized.trim();
+  if (item.description?.trim()) return item.description.trim();
   const category = normalizeText(item.category || item.type || "");
   if (category.includes("mental health")) {
     return lang === "en" ? "Mental health support facility. Contact the facility to confirm available services."
@@ -141,8 +146,8 @@ export default function RwandaFacilitiesMap() {
         itemDistrict.includes(selectedDistrict) || (itemDistrict.length > 2 && selectedDistrict.includes(itemDistrict));
       const category = normalizeText(item.category || item.type || "");
       const matchesKind = facilityKind === "Byose" ||
-        (facilityKind === "district-hospitals" && category.includes("ibitaro by akarere")) ||
-        (facilityKind === "mental-health" && category.includes("mental health")) ||
+        (facilityKind === "district-hospitals" && (category.includes("district hospital") || category.includes("ibitaro by akarere"))) ||
+        (facilityKind === "mental-health" && (category.includes("mental health") || category.includes("psychiatric") || category.includes("neuropsychiatric"))) ||
         (facilityKind === "health-centres" && (category.includes("ikigo nderabuzima") || category.includes("health centre") || category.includes("health center")));
       const searchable = normalizeText([item.name, item.type, item.category, item.district, item.province, item.sector, item.cell].join(" "));
       return matchesDistrict && matchesKind && (!term || searchable.includes(term));
@@ -189,8 +194,9 @@ export default function RwandaFacilitiesMap() {
     markerRefs.current.clear();
     const L = window.L;
     filtered.forEach((item) => {
-      const specialist = item.category === "Ikigo gitanga serivisi za mental health";
-      const districtHospital = item.category === "Ibitaro by'Akarere";
+      const category = normalizeText(item.category || item.type || "");
+      const specialist = category.includes("mental health") || category.includes("psychiatric") || category.includes("neuropsychiatric");
+      const districtHospital = category.includes("district hospital") || category.includes("ibitaro by akarere");
       const isSelected = selected?.id === item.id;
       const marker = L.circleMarker([item.latitude, item.longitude], {
         radius: isSelected ? 13 : specialist ? 9 : districtHospital ? 7 : 5,
@@ -270,7 +276,7 @@ export default function RwandaFacilitiesMap() {
             <div className="min-w-0">
               <p className="text-xs font-bold uppercase tracking-wide text-[#2A9D8F]">{t("Ikigo wahisemo","Selected facility","Établissement sélectionné")}</p>
               <h3 className="mt-1 text-lg font-black text-[#264653]">{selected.name}</h3>
-              <p className="mt-1 text-sm text-gray-600">{selected.district || "—"} · {selected.category}</p>
+              <p className="mt-1 text-sm text-gray-600">{[selected.sector, selected.district, selected.category].filter(Boolean).join(" · ")}</p>
             </div>
             <button type="button" onClick={() => { setSelected(null); setShowDetails(false); }} className="shrink-0 rounded-full border border-[#D1F4F2] px-3 py-1.5 text-sm font-bold">{t("Funga ✕","Close ✕","Fermer ✕")}</button>
           </div>
@@ -282,6 +288,8 @@ export default function RwandaFacilitiesMap() {
             <dl className="mt-4 grid gap-3 border-t border-[#D1F4F2] pt-4 text-sm sm:grid-cols-2">
               <div><dt className="font-bold text-[#2A9D8F]">{t("Umurenge","Sector","Secteur")}</dt><dd className="mt-1 text-[#264653]">{selected.sector || "—"}</dd></div>
               <div><dt className="font-bold text-[#2A9D8F]">{t("Akagari","Cell","Cellule")}</dt><dd className="mt-1 text-[#264653]">{selected.cell || "—"}</dd></div>
+              <div><dt className="font-bold text-[#2A9D8F]">{t("Aderesi","Address","Adresse")}</dt><dd className="mt-1 text-[#264653]">{selected.address || "—"}</dd></div>
+              <div><dt className="font-bold text-[#2A9D8F]">{t("Telefone","Phone","Téléphone")}</dt><dd className="mt-1 text-[#264653]">{selected.phone || "—"}</dd></div>
               <div><dt className="font-bold text-[#2A9D8F]">{t("Aho giherereye", "Coordinates", "Coordonnées")}</dt><dd className="mt-1 text-[#264653]">{selected.latitude.toFixed(5)}, {selected.longitude.toFixed(5)}</dd></div>
 
             </dl>
@@ -301,8 +309,11 @@ export default function RwandaFacilitiesMap() {
                   <div className="p-4">
                     <p className="text-xs font-bold uppercase tracking-wide text-[#2A9D8F]">{item.category}</p>
                     <h4 className="mt-1 text-lg font-black text-[#264653]">{item.name}</h4>
-                    <p className="mt-1 text-xs text-[#60777D]">{item.sector || ""} · {item.district} · {item.province}</p>
+                    <p className="mt-1 text-xs text-[#60777D]">{[item.sector, item.district, item.province].filter(Boolean).join(" · ")}</p>
                     <p className="mt-3 text-sm leading-6 text-[#45656B]">{facilityDescription(item, lang)}</p>
+                    {item.services?.length ? <p className="mt-2 text-xs leading-5 text-[#45656B]"><strong>{t("Serivisi zemejwe:", "Confirmed services:", "Services confirmés :")}</strong> {item.services.join(", ")}</p> : null}
+                    {item.phone ? <a href={`tel:${item.phone}`} className="mt-3 inline-block text-sm font-bold text-[#2A9D8F] underline">{t("Hamagara", "Call", "Appeler")} {item.phone}</a> : null}
+                    {item.website ? <a href={item.website} target="_blank" rel="noopener noreferrer" className="mt-2 block text-sm font-bold text-[#2A9D8F] underline">{t("Urubuga rw'ikigo", "Facility website", "Site de l’établissement")} ↗</a> : null}
                     <button type="button" onClick={() => focusFacility(item)} className="mt-4 border border-[#2A9D8F] px-4 py-2 text-sm font-bold text-[#264653] hover:bg-[#D1F4F2]">
                       {t("Reba aho giherereye", "View location", "Voir l’emplacement")}
                     </button>

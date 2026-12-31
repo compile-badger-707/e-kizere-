@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import Link from "next/link";
 import { useLanguage } from "../components/Language";
 
 type Message = { role: "user" | "assistant"; content: string };
@@ -64,9 +65,9 @@ export default function CompanionPage() {
   return (
     <main className="relative min-h-screen overflow-hidden bg-gradient-to-b from-kizere-mint/50 via-kizere-cream to-white px-4 py-8 sm:px-6 sm:py-12">
       <div className="relative mx-auto max-w-3xl animate-kizere-in">
-        <a href="/" className="text-sm font-bold text-kizere-green hover:underline">
+        <Link href="/" className="text-sm font-bold text-kizere-green hover:underline">
           ← {t("Subira ahabanza","Back to home","Retour à l’accueil")}
-        </a>
+        </Link>
 
         <section className="mt-6 overflow-hidden rounded-[2rem] border border-white/80 bg-white shadow-2xl shadow-kizere-forest/10 ring-1 ring-kizere-green/10">
           <header className="relative bg-gradient-to-br from-kizere-forest via-[#245B60] to-kizere-green px-6 py-9 text-white sm:px-9 sm:py-10">

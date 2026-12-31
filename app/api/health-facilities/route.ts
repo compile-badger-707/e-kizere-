@@ -36,10 +36,15 @@ const LAYERS: LayerConfig[] = [
   },
 ];
 
+function normalizeFieldName(value: string) {
+  return value.toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
 function readAttribute(properties: Record<string, unknown>, candidates: string[]) {
   const entries = Object.entries(properties ?? {});
   for (const candidate of candidates) {
-    const match = entries.find(([key]) => key.toLowerCase() === candidate.toLowerCase());
+    const expected = normalizeFieldName(candidate);
+    const match = entries.find(([key]) => normalizeFieldName(key) === expected);
     if (match?.[1] !== undefined && match[1] !== null && String(match[1]).trim() !== "") {
       return match[1];
     }
@@ -123,7 +128,10 @@ async function fetchLayer(config: LayerConfig) {
       id: `${config.id}-${String(p.OBJECTID ?? name)}`,
       name,
       type: rawType || category,
-      district: String(readAttribute(p, ["District", "District_Name", "DistrictName", "ADM2_EN", "ADM2"]) ?? "").trim(),
+      district: String(readAttribute(p, [
+        "District", "District_Name", "DistrictName", "District Name", "DISTRICT",
+        "ADM2_EN", "ADM2", "Admin2", "Admin_District", "District_1",
+      ]) ?? "").trim(),
       province: String(readAttribute(p, ["Province", "Province_Name", "ProvinceName", "ProvinceRegion"]) ?? "").trim(),
       sector: String(readAttribute(p, ["Sector", "Sector_Name", "SectorName"]) ?? "").trim(),
       cell: "",

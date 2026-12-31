@@ -116,7 +116,7 @@ export default function HomePage() {
             </div>
             <span className="text-sm font-bold text-[#527078]">{String(pillars.filter((item) => item.href !== "/her" || accountGender === "female" || accountGender === "anonymous").length).padStart(2, "0")} / E-Kizere</span>
           </div>
-          <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 xl:grid-cols-6 xl:[&>a]:col-span-2 xl:[&>a:nth-child(4):nth-last-child(2)]:col-start-2 xl:[&>a:nth-child(5):last-child]:col-start-4">
             {pillars.filter((item) => item.href !== "/her" || accountGender === "female" || accountGender === "anonymous").map((item) => (
               <Link key={item.href} href={item.href} className="group block">
                 <div className="relative overflow-hidden bg-[#D1F4F2]">

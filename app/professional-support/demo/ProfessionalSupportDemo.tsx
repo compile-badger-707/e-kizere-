@@ -188,6 +188,7 @@ export default function ProfessionalSupportDemo() {
         iframeStyle: { width: "100%", height: "100%", border: "0", minHeight: "560px" },
       });
       callFrame.current = frame;
+      setCallActive(true);
       frame.on("left-meeting", () => {
         setCallActive(false);
         void fetch(`/api/pro-support/bookings/${booking.id}/end`, { method: "POST" });
@@ -195,8 +196,12 @@ export default function ProfessionalSupportDemo() {
         callFrame.current = null;
       });
       await frame.join({ url: join.roomUrl, token: join.token, startVideoOff: true, startAudioOff: false });
-      setCallActive(true);
     } catch {
+      setCallActive(false);
+      if (callFrame.current) {
+        callFrame.current.destroy();
+        callFrame.current = null;
+      }
       setCallError(true);
       setError(t.callError);
     } finally { setBusy(false); }

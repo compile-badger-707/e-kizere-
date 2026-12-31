@@ -28,7 +28,6 @@ export async function createPrivateDailyRoom(expiresAt: number, callType: "voice
         start_audio_off: false,
         enable_recording: false,
         enable_recording_ui: false,
-        enable_screenshare: false,
       },
     }),
     cache: "no-store",
@@ -61,7 +60,6 @@ export async function createDailyMeetingToken(args: {
         start_audio_off: false,
         enable_recording: false,
         enable_recording_ui: false,
-        enable_screenshare: false,
         permissions: {
           canSend: args.callType === "voice" ? ["audio"] : ["audio", "video"],
         },

@@ -252,7 +252,7 @@ async function main() {
       apikey: serviceKey,
       Authorization: "Bearer " + serviceKey,
       "Content-Type": "application/json",
-      Prefer: "resolution=merge-duplicates,return=representation"
+      Prefer: "resolution=ignore-duplicates,return=representation"
     },
     body: JSON.stringify(rows)
   });

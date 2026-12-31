@@ -67,8 +67,6 @@ function norm(v) { return String(v || "").normalize("NFD").replace(/[\u0300-\u03
 function env(name, fallback) { const v = process.env[name] || fallback; if (!v) throw new Error("Missing environment variable: " + name); return v.replace(/\/$/,""); }
 async function main() {
   const apply = process.argv.includes("--apply");
-  const base = env("NEXT_PUBLIC_SUPABASE_URL", process.env.SUPABASE_URL);
-  const key = env("SUPABASE_SERVICE_ROLE_KEY");
   console.log("Downloading NISR coordinates...");
   const response = await fetch(QUERY); if (!response.ok) throw new Error("NISR HTTP " + response.status);
   const payload = await response.json(); if (payload.error) throw new Error(JSON.stringify(payload.error));
@@ -88,6 +86,8 @@ async function main() {
   for(const item of skipped) console.log("SKIP "+item);
   if(!apply) { console.log("DRY RUN ONLY. Apply the migration, review these exact matches, then rerun with --apply."); return; }
   if(!rows.length) throw new Error("No exact source matches; no data written.");
+  const base = env("NEXT_PUBLIC_SUPABASE_URL", process.env.SUPABASE_URL);
+  const key = env("SUPABASE_SERVICE_ROLE_KEY");
   const write=await fetch(base+"/rest/v1/support_locations?on_conflict=facility_code",{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json",Prefer:"resolution=merge-duplicates,return=representation"},body:JSON.stringify(rows)});
   const body=await write.text(); if(!write.ok) throw new Error("Supabase import failed ("+write.status+"): "+body);
   console.log("Imported or updated "+rows.length+" facilities.");

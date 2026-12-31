@@ -22,13 +22,13 @@ export async function POST(_request: Request, context: { params: Promise<{ booki
     const admin = createAdminClient();
     const { data: booking, error: bookingError } = await admin
       .from("support_bookings")
-      .select("id,scheduled_end,support_specialists(display_name)")
+      .select("id,scheduled_end,call_type,support_specialists(display_name)")
       .eq("id", bookingId)
       .single();
     if (bookingError || !booking) throw new Error("Accepted booking could not be loaded.");
 
     const expiresAt = Math.floor(new Date(booking.scheduled_end).getTime() / 1000) + 3600;
-    const room = await createPrivateDailyRoom(expiresAt);
+    const room = await createPrivateDailyRoom(expiresAt, booking.call_type);
     const { error: insertError } = await admin.from("call_sessions").insert({
       booking_id: bookingId,
       daily_room_name: room.name,

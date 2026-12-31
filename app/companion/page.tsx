@@ -63,15 +63,15 @@ export default function CompanionPage() {
   }
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-gradient-to-b from-kizere-mint/50 via-kizere-cream to-white px-4 py-8 sm:px-6 sm:py-12">
+    <main className="relative min-h-screen overflow-hidden bg-[#F5FFFE] px-4 py-8 sm:px-6 sm:py-12">
       <div className="relative mx-auto max-w-3xl animate-kizere-in">
         <Link href="/" className="text-sm font-bold text-kizere-green hover:underline">
           ← {t("Subira ahabanza","Back to home","Retour à l’accueil")}
         </Link>
 
         <section className="mt-6 overflow-hidden rounded-[2rem] border border-white/80 bg-white shadow-2xl shadow-kizere-forest/10 ring-1 ring-kizere-green/10">
-          <header className="relative bg-gradient-to-br from-kizere-forest via-[#245B60] to-kizere-green px-6 py-9 text-white sm:px-9 sm:py-10">
-            <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1600&q=85" alt="A young person having a supportive conversation" className="mb-6 h-48 w-full rounded-2xl object-cover shadow-lg ring-1 ring-white/20 sm:h-60" />
+          <header className="relative bg-[#264653] px-6 py-9 text-white sm:px-9 sm:py-10">
+            <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1600&q=85" alt="A young person having a supportive conversation" className="mb-6 h-48 w-full rounded-2xl object-cover shadow-sm ring-1 ring-white/20 sm:h-60" />
             <p className="text-sm font-semibold uppercase tracking-wider text-kizere-mint">E-Kizere</p>
             <h1 className="mt-2 text-3xl font-black sm:text-4xl">AI Companion</h1>
             <p className="mt-3 max-w-xl leading-7 text-kizere-mint">

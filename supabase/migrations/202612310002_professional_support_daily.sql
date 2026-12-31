@@ -286,3 +286,13 @@ comment on table public.support_specialists is
   'Only admins/server may verify and activate specialists; public can read verified active profiles only.';
 comment on table public.call_sessions is
   'Daily private call rooms; created and modified by trusted server routes only. Recording must remain disabled.';
+
+-- RPCs are callable only by authenticated members and specialists.
+revoke all on function public.create_support_booking(uuid, text, boolean) from public, anon;
+revoke all on function public.accept_support_booking(uuid) from public, anon;
+revoke all on function public.decline_support_booking(uuid) from public, anon;
+revoke all on function public.cancel_support_booking(uuid) from public, anon;
+grant execute on function public.create_support_booking(uuid, text, boolean) to authenticated;
+grant execute on function public.accept_support_booking(uuid) to authenticated;
+grant execute on function public.decline_support_booking(uuid) to authenticated;
+grant execute on function public.cancel_support_booking(uuid) to authenticated;

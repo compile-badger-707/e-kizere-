@@ -60,6 +60,7 @@ export async function POST(_request: Request, context: { params: Promise<{ booki
       roomName: session.daily_room_name,
       userName,
       expiresAt,
+      callType: booking.call_type,
       isOwner: isSpecialist,
     });
     await admin.from("call_sessions").update({ status: "active" }).eq("booking_id", bookingId);

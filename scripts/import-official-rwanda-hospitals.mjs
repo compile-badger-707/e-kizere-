@@ -1,9 +1,13 @@
-/** One-time official hospital import for E-Kizere Help Map. Dry-run by default; pass --apply to write. */
+/** One-time Rwanda hospital import for E-Kizere Help Map.
+ * Safe by default: dry-run only. --apply inserts/updates records as UNVERIFIED and UNPUBLISHED.
+ * An administrator must review each facility before it can appear on the public map.
+ */
 import process from "node:process";
+
 const MOH_URL = "https://www.moh.gov.rw/affiliates-teaching-hospitals/hospitals";
 const NISR_URL = "https://gis-server.statistics.gov.rw/server/rest/services/Hosted/Health_Establishments_hospital/FeatureServer/14";
 const QUERY = NISR_URL + "/query?where=1%3D1&outFields=objectid_1,hf_name,hf_type,province,district,sector,latitude,longitude&returnGeometry=false&outSR=4326&f=json";
-// Names, type, district, sector and cell transcribed from the Rwanda Ministry of Health public hospital directory.
+
 const hospitals = [
 ["Kacyiru District Hospital","District Hospital","Gasabo","Kacyiru","Kibaza"],
 ["Kibagabaga Level Two Teaching Hospital","Level Two Teaching Hospital","Gasabo","Kimironko","Kibagabaga"],
@@ -63,33 +67,202 @@ const hospitals = [
 ["Mibilizi District Hospital","District Hospital","Rusizi","Gashongo","Karemereye"],
 ["Murunda District Hospital","District Hospital","Rutsiro","Murunda","Mburamazi"]
 ];
-function norm(v) { return String(v || "").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim(); }
-function env(name, fallback) { const v = process.env[name] || fallback; if (!v) throw new Error("Missing environment variable: " + name); return v.replace(/\/$/,""); }
+
+const NISR_ALIASES = {
+  "King Faisal Hospital": [
+    "King Faisal"
+  ],
+  "Kibagabaga Level Two Teaching Hospital": [
+    "Kibagabaga"
+  ],
+  "Ndera Neuropsychiatric Hospital": [
+    "Caraes Ndera"
+  ],
+  "Rwanda Military Referral and Teaching Hospital": [
+    "Rwanda Military Hospital"
+  ],
+  "Kigali University Teaching Hospital (CHUK)": [
+    "Chuk"
+  ],
+  "Nyamata Level Two Teaching Hospital": [
+    "Nyamata Hospital"
+  ],
+  "Kiziguro District Hospital": [
+    "Kiziguro Dh"
+  ],
+  "Ngarama District Hospital": [
+    "Ngarama"
+  ],
+  "Kibungo Level Two Teaching Hospital": [
+    "Kibungorh"
+  ],
+  "Gatonde District Hospital": [
+    "Gatond"
+  ],
+  "Byumba Level Two Teaching Hospital": [
+    "Byumba"
+  ],
+  "Ruhengeri Level Two Teaching Hospital": [
+    "Ruhengeri"
+  ],
+  "Butare University Teaching Hospital (CHUB)": [
+    "Butare Chu"
+  ],
+  "Gisenyi District Hospital": [
+    "Gisenyi"
+  ],
+  "Mibilizi District Hospital": [
+    "Mibirizi"
+  ]
+};
+
+function norm(v) {
+  return String(v || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
+    .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
+function slug(v) {
+  return norm(v).replace(/\\s+/g, "-");
+}
+function env(name, fallback) {
+  const value = process.env[name] || fallback;
+  if (!value) throw new Error("Missing environment variable: " + name);
+  return value.replace(/\\/$/, "");
+}
+function key(name, district, sector) {
+  return [norm(name), norm(district), norm(sector)].join("|");
+}
+function median(values) {
+  const sorted = [...values].sort((a, b) => a - b);
+  const middle = Math.floor(sorted.length / 2);
+  return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
+}
+
 async function main() {
   const apply = process.argv.includes("--apply");
-  console.log("Downloading NISR coordinates...");
-  const response = await fetch(QUERY); if (!response.ok) throw new Error("NISR HTTP " + response.status);
-  const payload = await response.json(); if (payload.error) throw new Error(JSON.stringify(payload.error));
+  console.log("Downloading NISR hospital coordinates...");
+  const response = await fetch(QUERY);
+  if (!response.ok) throw new Error("NISR HTTP " + response.status);
+  const payload = await response.json();
+  if (payload.error) throw new Error(JSON.stringify(payload.error));
+
   const index = new Map();
-  for (const f of payload.features || []) { const a=f.attributes || {}; const k=[norm(a.hf_name),norm(a.district),norm(a.sector)].join("|"); if(a.hf_name && a.district && a.sector && Number.isFinite(Number(a.latitude)) && Number.isFinite(Number(a.longitude))) index.set(k,a); }
-  const rows=[]; const skipped=[];
-  for (const [name,type,district,sector,cell] of hospitals) {
-    const a=index.get([norm(name),norm(district),norm(sector)].join("|"));
-    if(!a) { skipped.push(name+" — "+district+" / "+sector); continue; }
-    if (!a.objectid_1 && !a.objectid) { skipped.push(name+" — NISR record has no stable ID"); continue; }
-    const lat=Number(a.latitude), lng=Number(a.longitude);
-    if(lat < -2.9 || lat > -1.1 || lng < 28.7 || lng > 30.9) { skipped.push(name+" — coordinates outside Rwanda"); continue; }
-    rows.push({name,description:type+" — "+district+" District, Rwanda.",district,province:a.province||"",sector,cell,latitude:lat,longitude:lng,facility_type:type,services:[],description_rw:"",description_en:"",description_fr:"",source_name:"Rwanda Ministry of Health public hospital directory + NISR Health Establishments GIS",source_url:MOH_URL+" | "+NISR_URL,source_verified_at:new Date().toISOString(),facility_code:"NISR-HOSP-"+String(a.objectid_1 || a.objectid),is_verified:true,is_published:true});
+  for (const feature of payload.features || []) {
+    const a = feature.attributes || {};
+    if (!a.hf_name || !a.district || !a.sector) continue;
+    const lat = Number(a.latitude);
+    const lng = Number(a.longitude);
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) continue;
+    const k = key(a.hf_name, a.district, a.sector);
+    if (!index.has(k)) index.set(k, []);
+    index.get(k).push(a);
   }
-  console.log("NISR records: "+(payload.features||[]).length+"; exact MOH matches: "+rows.length+"; skipped: "+skipped.length);
-  for(const row of rows) console.log("MATCH "+row.name+" | "+row.district+" | "+row.latitude+", "+row.longitude);
-  for(const item of skipped) console.log("SKIP "+item);
-  if(!apply) { console.log("DRY RUN ONLY. Apply the migration, review these exact matches, then rerun with --apply."); return; }
-  if(!rows.length) throw new Error("No exact source matches; no data written.");
+
+  const rows = [];
+  const skipped = [];
+  const usedCodes = new Set();
+
+  for (const [name, type, district, sector, cell] of hospitals) {
+    const candidateNames = [...new Set([...(NISR_ALIASES[name] || []), name])];
+    let matchedName = "";
+    let records = [];
+    for (const candidate of candidateNames) {
+      const found = index.get(key(candidate, district, sector)) || [];
+      if (found.length) {
+        matchedName = candidate;
+        records = found;
+        break;
+      }
+    }
+
+    if (!records.length) {
+      skipped.push(name + " — " + district + " / " + sector + " (no NISR name+district+sector match)");
+      continue;
+    }
+
+    const valid = records.filter((a) => {
+      const lat = Number(a.latitude);
+      const lng = Number(a.longitude);
+      return lat >= -2.9 && lat <= -1.1 && lng >= 28.7 && lng <= 30.9;
+    });
+    if (!valid.length) {
+      skipped.push(name + " — matched NISR record has coordinates outside Rwanda");
+      continue;
+    }
+
+    // NISR sometimes publishes several points for one facility. Collapse them into one
+    // facility record using the median coordinate; never create one row per point.
+    const latitude = median(valid.map((a) => Number(a.latitude)));
+    const longitude = median(valid.map((a) => Number(a.longitude)));
+    const facilityCode = "RW-HOSP-" + slug(district + "-" + sector + "-" + name);
+    if (usedCodes.has(facilityCode)) {
+      skipped.push(name + " — duplicate source-list facility code");
+      continue;
+    }
+    usedCodes.add(facilityCode);
+
+    rows.push({
+      name,
+      description: type + " — " + district + " District, Rwanda.",
+      district,
+      province: valid[0].province || "",
+      sector,
+      cell,
+      latitude,
+      longitude,
+      facility_type: type,
+      services: [],
+      description_rw: "",
+      description_en: "",
+      description_fr: "",
+      source_name: "Rwanda Ministry of Health public hospital directory + NISR Health Establishments GIS",
+      source_url: MOH_URL + " | " + NISR_URL,
+      // Deliberately null: an E-Kizere administrator has not yet reviewed this record.
+      source_verified_at: null,
+      facility_code: facilityCode,
+      is_verified: false,
+      is_published: false,
+      _match: matchedName,
+      _source_points: valid.length
+    });
+  }
+
+  console.log("NISR points: " + (payload.features || []).length);
+  console.log("Unique MOH facilities matched: " + rows.length);
+  console.log("Skipped: " + skipped.length);
+  for (const row of rows) {
+    console.log("MATCH " + row.name + " <= " + row._match + " | " + row.district + " / " + row.sector +
+      " | " + row.latitude.toFixed(6) + ", " + row.longitude.toFixed(6) +
+      (row._source_points > 1 ? " | collapsed " + row._source_points + " NISR points" : ""));
+    delete row._match;
+    delete row._source_points;
+  }
+  for (const item of skipped) console.log("SKIP " + item);
+
+  if (!apply) {
+    console.log("DRY RUN ONLY. No database changes made. Review matches before using --apply.");
+    return;
+  }
+  if (!rows.length) throw new Error("No valid source matches; no data written.");
+
   const base = env("NEXT_PUBLIC_SUPABASE_URL", process.env.SUPABASE_URL);
-  const key = env("SUPABASE_SERVICE_ROLE_KEY");
-  const write=await fetch(base+"/rest/v1/support_locations?on_conflict=facility_code",{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json",Prefer:"resolution=merge-duplicates,return=representation"},body:JSON.stringify(rows)});
-  const body=await write.text(); if(!write.ok) throw new Error("Supabase import failed ("+write.status+"): "+body);
-  console.log("Imported or updated "+rows.length+" facilities.");
+  const serviceKey = env("SUPABASE_SERVICE_ROLE_KEY");
+  const write = await fetch(base + "/rest/v1/support_locations?on_conflict=facility_code", {
+    method: "POST",
+    headers: {
+      apikey: serviceKey,
+      Authorization: "Bearer " + serviceKey,
+      "Content-Type": "application/json",
+      Prefer: "resolution=merge-duplicates,return=representation"
+    },
+    body: JSON.stringify(rows)
+  });
+  const body = await write.text();
+  if (!write.ok) throw new Error("Supabase import failed (" + write.status + "): " + body);
+  console.log("Imported or updated " + rows.length + " UNVERIFIED, UNPUBLISHED facilities.");
+  console.log("They will not appear on the public map until an administrator reviews and publishes them.");
 }
-main().catch(e=>{console.error(e);process.exitCode=1;});
+
+main().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

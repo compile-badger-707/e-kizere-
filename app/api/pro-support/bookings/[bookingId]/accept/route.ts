@@ -9,7 +9,7 @@ export async function POST(_request: Request, context: { params: Promise<{ booki
   const { bookingId } = await context.params;
   if (!/^[0-9a-f-]{36}$/i.test(bookingId)) return NextResponse.json({ error: "Invalid booking." }, { status: 400 });
 
-  if (!process.env.DAILY_API_KEY) {
+  if (!process.env.DAILY_API_KEY || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
     return NextResponse.json({ error: "Professional Support calling is not configured yet." }, { status: 503 });
   }
 

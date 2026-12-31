@@ -41,7 +41,7 @@ export default function HelpMapPage() {
             <p className="mt-5 text-xs font-medium leading-5 text-[#60777D]">Ikarita ikoresha amakuru y'ibigo by'ubuzima n'amasoko ya Leta; hamagara ikigo mbere yo kugisura wemeze serivisi zihari.</p>
           </div>
           <div className="relative">
-            <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-[#74D3CE]/50 to-[#264653]/10 " />
+            <div className="absolute -inset-3 rounded-[2rem] bg-[#D1F4F2] " />
             <div className="kizere-photo relative overflow-hidden rounded-[1.75rem] border-4 border-white shadow-2xl shadow-[#264653]/15 transition duration-500 ">
               <img src="https://images.pexels.com/photos/31466702/pexels-photo-31466702/free-photo-of-aerial-view-of-kigali-s-modern-skyline.jpeg?auto=compress&dpr=1&h=1000&w=1600" alt="Aerial view of Kigali's modern skyline in Rwanda" className="h-[220px] w-full object-cover sm:h-[260px] lg:h-[300px]" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#16343D]/65 via-transparent to-transparent" />

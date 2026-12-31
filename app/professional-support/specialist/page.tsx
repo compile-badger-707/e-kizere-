@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { FormEvent, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useLanguage } from "../../components/Language";
 
@@ -52,7 +52,7 @@ export default function SpecialistDashboard() {
     finally { setBusy(""); }
   }
 
-  async function addAvailability(event: React.FormEvent) {
+  async function addAvailability(event: FormEvent) {
     event.preventDefault(); setBusy("availability"); setError("");
     try {
       await json(await fetch("/api/pro-support/specialist/availability", {

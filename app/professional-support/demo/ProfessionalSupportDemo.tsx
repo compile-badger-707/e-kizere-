@@ -182,13 +182,15 @@ export default function ProfessionalSupportDemo() {
       }
       const daily = window.DailyIframe || window.Daily;
       if (!daily?.createFrame) throw new Error("Daily SDK unavailable");
+      setCallActive(true);
+      await new Promise<void>((resolve) => window.requestAnimationFrame(() => resolve()));
+      if (!callContainer.current) throw new Error("Call container unavailable");
       const frame = daily.createFrame(callContainer.current, {
         showLeaveButton: true,
         showFullscreenButton: false,
         iframeStyle: { width: "100%", height: "100%", border: "0", minHeight: "560px" },
       });
       callFrame.current = frame;
-      setCallActive(true);
       frame.on("left-meeting", () => {
         setCallActive(false);
         void fetch(`/api/pro-support/bookings/${booking.id}/end`, { method: "POST" });

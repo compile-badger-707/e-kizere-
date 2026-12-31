@@ -44,14 +44,13 @@ export default function HelpMapPage() {
             <p className="mt-5 text-xs font-medium leading-5 text-[#D1F4F2]/80">{t("Ikarita ikoresha amakuru y'ibigo by'ubuzima n'amasoko ya Leta; hamagara ikigo mbere yo kugisura wemeze serivisi zihari.", "The map uses health-facility and government data. Contact a facility before visiting to confirm available services.", "La carte utilise les données des établissements de santé et des sources gouvernementales. Contactez l’établissement avant votre visite pour confirmer les services disponibles.")}</p>
           </div>
           <div className="overflow-hidden border border-white/20">
-              <img src="/images/services/help-map.jpg" alt={t("Umujyi wa Kigali mu Rwanda", "Kigali city in Rwanda", "La ville de Kigali au Rwanda")} className="h-[220px] w-full object-cover sm:h-[260px] lg:h-[300px]" />
-              <div className="flex items-center justify-between gap-4 bg-[#264653] px-5 py-4 text-white">
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#D1F4F2]">Rwanda</p>
-                  <p className="mt-1 text-2xl font-black">{t("Kigali n'igihugu cyose", "Kigali and across Rwanda", "Kigali et tout le Rwanda")}</p>
-                </div>
-                <span className="border border-white/30 px-3 py-2 text-xs font-semibold">{t("Shaka ubufasha", "Find support", "Trouver du soutien")}</span>
+            <img src="/images/services/help-map.jpg" alt={t("Umujyi wa Kigali mu Rwanda", "Kigali city in Rwanda", "La ville de Kigali au Rwanda")} className="h-[220px] w-full object-cover sm:h-[260px] lg:h-[300px]" />
+            <div className="flex items-center justify-between gap-4 bg-[#264653] px-5 py-4 text-white">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#D1F4F2]">Rwanda</p>
+                <p className="mt-1 text-2xl font-black">{t("Kigali n'igihugu cyose", "Kigali and across Rwanda", "Kigali et tout le Rwanda")}</p>
               </div>
+              <span className="border border-white/30 px-3 py-2 text-xs font-semibold">{t("Shaka ubufasha", "Find support", "Trouver du soutien")}</span>
             </div>
           </div>
         </div>
@@ -77,17 +76,17 @@ export default function HelpMapPage() {
         <details className="mt-8 border border-[#D1F4F2] bg-white p-4">
           <summary className="cursor-pointer list-none font-extrabold text-[#264653]">{t("Imiyoboro y'ubufasha — Aho wahera usaba ubufasha", "Support contacts — Where to start", "Contacts utiles — Par où commencer") } <span className="float-right text-[#2A9D8F]">+</span></summary>
           <section className="mt-5">
-          <div className="mb-5"><p className="text-xs font-extrabold uppercase tracking-widest text-[#2A9D8F]">{t("Imiyoboro y'ubufasha", "Support contacts", "Contacts utiles")}</p><h2 className="mt-2 text-2xl font-black">{t("Aho wahera usaba ubufasha", "Where to start for support", "Par où commencer pour obtenir de l’aide")}</h2></div>
-          <div className="grid gap-4 lg:grid-cols-3">
-            {supportLines.map((item) => (
-              <article key={item.name} className="border-t-2 border-[#74D3CE] bg-white p-6 transition-colors hover:bg-[#F5FFFE]">
-                <h3 className="text-lg font-extrabold">{item.name}</h3>
-                <p className="mt-3 text-sm leading-6 text-gray-600">{t(item.detail[0], item.detail[1], item.detail[2])}</p>
-                <a href={`tel:${item.phone}`} className="mt-5 inline-flex rounded-xl bg-[#264653] px-4 py-2.5 text-sm font-bold text-white">{t("Hamagara", "Call", "Appeler")} {item.phone}</a>
-                <a href={item.website} target="_blank" rel="noopener noreferrer" className="mt-3 block text-sm font-bold text-[#2A9D8F] underline">{t("Urubuga rwemewe ↗", "Official website ↗", "Site officiel ↗")}</a>
-              </article>
-            ))}
-          </div>
+            <div className="mb-5"><p className="text-xs font-extrabold uppercase tracking-widest text-[#2A9D8F]">{t("Imiyoboro y'ubufasha", "Support contacts", "Contacts utiles")}</p><h2 className="mt-2 text-2xl font-black">{t("Aho wahera usaba ubufasha", "Where to start for support", "Par où commencer pour obtenir de l’aide")}</h2></div>
+            <div className="grid gap-4 lg:grid-cols-3">
+              {supportLines.map((item) => (
+                <article key={item.name} className="border-t-2 border-[#74D3CE] bg-white p-6 transition-colors hover:bg-[#F5FFFE]">
+                  <h3 className="text-lg font-extrabold">{item.name}</h3>
+                  <p className="mt-3 text-sm leading-6 text-gray-600">{t(item.detail[0], item.detail[1], item.detail[2])}</p>
+                  <a href={`tel:${item.phone}`} className="mt-5 inline-flex rounded-xl bg-[#264653] px-4 py-2.5 text-sm font-bold text-white">{t("Hamagara", "Call", "Appeler")} {item.phone}</a>
+                  <a href={item.website} target="_blank" rel="noopener noreferrer" className="mt-3 block text-sm font-bold text-[#2A9D8F] underline">{t("Urubuga rwemewe ↗", "Official website ↗", "Site officiel ↗")}</a>
+                </article>
+              ))}
+            </div>
           </section>
         </details>
 

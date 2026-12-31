@@ -78,7 +78,7 @@ export default function CommunityPage() {
           <h2 className="mt-2 text-2xl font-black">{t("Hari intambwe ushobora gutera uyu munsi.", "There is a step you can take today.", "Vous pouvez faire un premier pas aujourd’hui.")}</h2>
           <p className="mt-3 max-w-2xl leading-7 text-[#D1F4F2]">{t("Niba ukeneye kuvuga ku kibazo kigukomereye, ushobora gusoma amakuru ya E-Kizere HER, kuganira na AI Companion cyangwa gushaka ikigo cy'ubufasha kiri hafi yawe.", "If something is weighing on you, explore E-Kizere HER, use the AI Companion or look for a support facility near you.", "Si quelque chose vous pèse, découvrez E-Kizere HER, utilisez l’assistant IA ou recherchez un établissement de soutien près de chez vous.")}</p>
           <div className="mt-5 flex flex-wrap gap-3">
-            <Link href="/her" className="rounded-xl bg-white px-5 py-3 text-sm font-bold text-[#264653] transition hover:-translate-y-0.5 hover:bg-[#D1F4F2]">E-Kizere HER</Link>
+            <Link href="/her" className="rounded-xl bg-white px-5 py-3 text-sm font-bold text-[#264653] transition hover:bg-[#D1F4F2]">E-Kizere HER</Link>
             <Link href="/companion" className="rounded-xl border border-white/50 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/10">AI Companion</Link>
             <Link href="/help-map" className="rounded-xl border border-white/50 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/10">Help Map</Link>
           </div>

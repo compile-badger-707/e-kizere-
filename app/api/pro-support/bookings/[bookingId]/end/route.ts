@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { deleteDailyRoom } from "@/lib/daily/server";
 
 export async function POST(_request: Request, context: { params: Promise<{ bookingId: string }> }) {
   const { bookingId } = await context.params;
@@ -25,6 +26,12 @@ export async function POST(_request: Request, context: { params: Promise<{ booki
   if (sessionError || bookingError) {
     console.error("Call completion update failed:", sessionError || bookingError);
     return NextResponse.json({ error: "The call status could not be updated." }, { status: 503 });
+  }
+  try {
+    const { data: session } = await admin.from("call_sessions").select("daily_room_name").eq("booking_id", bookingId).maybeSingle();
+    if (session?.daily_room_name && process.env.DAILY_API_KEY) await deleteDailyRoom(session.daily_room_name);
+  } catch (cleanupError) {
+    console.error("Ended call room cleanup failed:", cleanupError);
   }
   return NextResponse.json({ ended: true });
 }

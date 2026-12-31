@@ -1,12 +1,91 @@
 "use client";
+
 import { useLanguage } from "../components/Language";
 
 export default function PrivacyPage() {
- const {lang}=useLanguage();
- const t=(rw:string,en:string,fr:string)=>lang==="rw"?rw:lang==="en"?en:fr;
- const sections=[
- [t("Amakuru ushobora gutanga","Information you share","Informations partagées"),t("Ushobora kwandika ubutumwa cyangwa amakuru mu bice ukoresha. Irinde gushyiramo amazina, nimero cyangwa amakuru y’ubuzima adakenewe. Urubuga rubika ururimi wahisemo muri browser.","You may enter messages or information in the features you use. Avoid sharing unnecessary names, contact details or health information. The site stores your language choice in your browser.","Vous pouvez saisir des messages ou des informations. Évitez les noms, coordonnées ou données de santé inutiles. Le site conserve votre choix de langue dans le navigateur.")],
- [t("Uko amakuru akoreshwa","How information is used","Utilisation des données"),t("Amakuru akoreshwa mu gutanga serivisi wahisemo. Serivisi zo kwakira website cyangwa izindi serivisi ziyifasha zishobora gutunganya amakuru ya tekiniki. Ntukizere ko ubutumwa bwose butamenyekana burundu.","Information is used to provide the features you choose. Hosting and other service providers may process technical data. Do not assume messages are completely anonymous.","Les données servent aux fonctions choisies. L’hébergeur et d’autres prestataires peuvent traiter des données techniques. Ne supposez pas que les messages sont totalement anonymes.")],
- [t("Umutekano n’uburenganzira","Safety and your choices","Sécurité et choix"),t("Nta buryo bwo kuri internet butanga umutekano usesuye. Ushobora gusaba amakuru yerekeye amakuru yawe cyangwa gusaba ko asibwa ukoresheje telefoni iri hasi. Mu kaga kihutirwa, wegere ikigo nderabuzima; E-Kizere ntisimbura umuganga.","No online system is completely secure. You can ask about or request deletion of your information using the phone number below. In immediate danger, seek help at a health facility; E-Kizere does not replace a clinician.","Aucun système en ligne n’est totalement sécurisé. Vous pouvez demander des informations ou leur suppression au numéro ci-dessous. En cas de danger immédiat, consultez un établissement de santé ; E-Kizere ne remplace pas un professionnel.")]];
- return <main className="min-h-screen overflow-hidden bg-gradient-to-b from-[#D1F4F2]/55 via-[#F5FFFE] to-white px-5 py-14 text-[#264653] md:py-20"><div className="mx-auto max-w-4xl animate-kizere-in"><div className="rounded-[2rem] bg-gradient-to-br from-[#264653] to-[#2A9D8F] p-8 text-white shadow-xl md:p-12"><span className="inline-flex rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[.18em]">E-Kizere · Privacy</span><h1 className="mt-5 text-4xl font-black tracking-tight md:text-5xl">{t("Politiki y’ibanga","Privacy Policy","Politique de confidentialité")}</h1><p className="mt-4 max-w-2xl text-base leading-8 text-white/80">{t("Uko E-Kizere yita ku makuru yawe. Gusobanukirwa ibanga ni intambwe y'ingenzi mu gukoresha urubuga mu mutekano.","How E-Kizere handles your information. Understanding privacy is an important part of using the platform safely.","Comment E-Kizere traite vos informations. Comprendre la confidentialité est essentiel pour utiliser la plateforme en toute sécurité.")}</p></div><div className="mt-8 grid gap-5">{sections.map(([h,p],i)=><section key={h} className="kizere-card rounded-2xl border border-[#D1F4F2] bg-white p-6 shadow-sm md:p-8"><div className="flex items-start gap-4"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#D1F4F2] text-sm font-black text-[#176E67]">0{i+1}</span><div><h2 className="text-xl font-extrabold">{h}</h2><p className="mt-3 leading-8 text-[#527078]">{p}</p></div></div></section>)}</div><section className="mt-8 rounded-2xl border border-[#D1F4F2] bg-white p-6 md:p-8"><h2 className="text-xl font-extrabold">{t("Ukeneye kutwandikira?","Need to contact us?","Besoin de nous contacter ?")}</h2><p className="mt-2 text-sm leading-7 text-[#60777D]">{t("Koresha nimero ikurikira kugira ngo ubaze ibijyanye n'amakuru yawe. Ntukohereze amakuru y'ibanga kuri telefone utabanje kugenzura ko ari inzira yemewe.","Use the contact number below to ask about your information. Do not send sensitive details until you have confirmed this is an appropriate channel.","Utilisez le numéro ci-dessous pour poser vos questions sur vos données. Ne transmettez pas d’informations sensibles avant d’avoir confirmé que ce canal est approprié.")}</p><a className="mt-5 inline-flex rounded-xl bg-[#264653] px-5 py-3 font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#2A9D8F]" href="tel:+250794555898">Tel: 0794555898</a></section></div></main>;
+  const { lang } = useLanguage();
+  const t = (rw: string, en: string, fr: string) => lang === "en" ? en : lang === "fr" ? fr : rw;
+  const sections = [
+    {
+      title: t("Konti n'amakuru utanga", "Account and information you provide", "Compte et informations fournies"),
+      body: t(
+        "Iyo wiyandikishije, ushobora gutanga amazina, email n'igitsina wahisemo. Aya makuru akoreshwa mu gukora no gucunga konti yawe; amakuru ajyanye na konti abikwa binyuze muri Supabase. Igitsina ukoresha gifasha kugenzura uburenganzira bwo kugera muri E-Kizere HER.",
+        "When you register, you may provide your name, email address and selected gender. These details are used to create and manage your account; account information is handled through Supabase. The gender selection is used to check eligibility for E-Kizere HER.",
+        "Lors de votre inscription, vous pouvez fournir votre nom, votre adresse e-mail et le genre choisi. Ces informations servent à créer et gérer votre compte ; les données du compte sont traitées via Supabase. Le genre choisi sert à vérifier l’accès à E-Kizere HER."
+      )
+    },
+    {
+      title: t("E-Kizere Community", "E-Kizere Community", "E-Kizere Community"),
+      body: t(
+        "Iyo utanze igitekerezo cyangwa raporo muri Community, ayo makuru abikwa muri Supabase kugira ngo serivisi ikore kandi ibitekerezo bisuzumwe. Irinde gushyiramo amazina, telefone, aderesi, amafoto cyangwa andi makuru yakuranga cyangwa akaranga undi muntu.",
+        "When you submit a post or report in Community, that information is stored through Supabase so the service can operate and posts can be reviewed. Do not include names, phone numbers, addresses, photos or other information that identifies you or someone else.",
+        "Lorsque vous publiez un message ou un signalement dans Community, ces informations sont enregistrées via Supabase afin d’assurer le fonctionnement du service et la modération. N’incluez pas de noms, numéros, adresses, photos ou autres informations permettant de vous identifier ou d’identifier quelqu’un."
+      )
+    },
+    {
+      title: t("AI Companion", "AI Companion", "AI Companion"),
+      body: t(
+        "Ubutumwa wandika muri AI Companion, hamwe n'ibice biheruka by'ikiganiro, bwoherezwa kuri Google Gemini kugira ngo itange igisubizo. Ikiganiro kiguma muri browser yawe kandi gishobora kuzimira igihe refresh ikozwe; endpoint ya E-Kizere ntikibika muri Supabase. Google ishobora gutunganya ubutumwa hakurikijwe amategeko yayo. Ntukohereze amazina, aderesi, nimero za telefone cyangwa andi makuru y'ibanga.",
+        "Messages you enter in AI Companion, together with recent conversation context, are sent to Google Gemini to generate a reply. The conversation stays in your browser and may disappear when you refresh; E-Kizere's companion endpoint does not save it in Supabase. Google may process messages under its own terms. Do not submit names, addresses, phone numbers or other sensitive details.",
+        "Les messages saisis dans AI Companion, ainsi que le contexte récent de la conversation, sont envoyés à Google Gemini pour générer une réponse. La conversation reste dans votre navigateur et peut disparaître lors d’un rechargement ; le point d’accès AI Companion d’E-Kizere ne l’enregistre pas dans Supabase. Google peut traiter les messages selon ses propres conditions. N’envoyez pas de noms, adresses, numéros de téléphone ou autres informations sensibles."
+      )
+    },
+    {
+      title: t("Amakuru ya tekiniki", "Technical information", "Informations techniques"),
+      body: t(
+        "Urubuga rubika ururimi wahisemo muri browser yawe. Serivisi z'ikoranabuhanga zifasha kwakira no gutanga E-Kizere, harimo Vercel na Supabase, zishobora gutunganya amakuru ya tekiniki akenewe kugira ngo urubuga rukore. IP ishobora gukoreshwa mu gihe gito mu kugabanya ubusabe bwinshi kuri AI Companion.",
+        "The website stores your language preference in your browser. Technology providers used to host and operate E-Kizere, including Vercel and Supabase, may process technical information needed to run the service. Your IP address may be processed temporarily to rate-limit AI Companion requests.",
+        "Le site conserve votre préférence linguistique dans votre navigateur. Les prestataires techniques utilisés pour héberger et faire fonctionner E-Kizere, notamment Vercel et Supabase, peuvent traiter les informations techniques nécessaires au service. Votre adresse IP peut être traitée temporairement pour limiter les requêtes à AI Companion."
+      )
+    },
+    {
+      title: t("Umutekano n'uburenganzira bwawe", "Security and your choices", "Sécurité et vos choix"),
+      body: t(
+        "Nta buryo bwo kuri internet butanga umutekano usesuye cyangwa ibanga ryuzuye. E-Kizere ntisezeranya ko ukoresha urubuga utamenyekana burundu. Ushobora kutwandikira ukabaza amakuru ajyanye na konti yawe cyangwa ugasaba ko asibwa; ibyifuzo bisuzumwa hakurikijwe amakuru dushobora kugenzura n'amategeko akurikizwa. Amakuru yatunganyijwe n'abandi batanga serivisi ashobora kugengwa n'amategeko yabo.",
+        "No online service can guarantee complete security or absolute confidentiality. E-Kizere does not promise that use of the platform is fully anonymous. You may contact us with questions about your account information or to request deletion; requests are reviewed based on the information we can verify and applicable requirements. Information processed by third-party providers may also be subject to their own terms.",
+        "Aucun service en ligne ne peut garantir une sécurité totale ni une confidentialité absolue. E-Kizere ne promet pas une utilisation entièrement anonyme. Vous pouvez nous contacter pour poser des questions sur les données de votre compte ou demander leur suppression ; les demandes sont examinées selon les informations que nous pouvons vérifier et les obligations applicables. Les données traitées par des prestataires tiers peuvent également être soumises à leurs propres conditions."
+      )
+    }
+  ];
+
+  return (
+    <main className="min-h-screen bg-[#F5FFFE] px-5 py-14 text-[#264653] md:py-20">
+      <div className="mx-auto max-w-5xl">
+        <header className="border-b-4 border-[#2A9D8F] bg-[#264653] px-7 py-9 text-white md:px-12 md:py-12">
+          <p className="text-xs font-black uppercase tracking-[.2em] text-[#74D3CE]">E-Kizere · Privacy</p>
+          <h1 className="mt-4 text-3xl font-black tracking-tight md:text-5xl">{t("Politiki y'ibanga", "Privacy Policy", "Politique de confidentialité")}</h1>
+          <p className="mt-4 max-w-3xl text-base leading-8 text-[#D1F4F2]">
+            {t("Uko E-Kizere ikoresha kandi irinda amakuru yawe. Soma ibi bisobanuro mbere yo gusangiza urubuga amakuru yawe.", "How E-Kizere uses and handles your information. Read this before sharing information with the platform.", "Comment E-Kizere utilise et traite vos informations. Lisez ces explications avant de partager des informations avec la plateforme.")}
+          </p>
+        </header>
+
+        <div className="mt-8 divide-y divide-[#D1F4F2] border-y border-[#D1F4F2] bg-white">
+          {sections.map((section, index) => (
+            <section key={section.title} className="grid gap-4 px-5 py-7 sm:grid-cols-[64px_1fr] sm:px-8 md:py-9">
+              <span className="text-sm font-black tracking-[.18em] text-[#2A9D8F]">0{index + 1}</span>
+              <div>
+                <h2 className="text-xl font-extrabold md:text-2xl">{section.title}</h2>
+                <p className="mt-3 max-w-3xl text-sm leading-7 text-[#527078] md:text-base">{section.body}</p>
+              </div>
+            </section>
+          ))}
+        </div>
+
+        <section className="mt-8 border-l-4 border-[#74D3CE] bg-[#D1F4F2] px-6 py-7 md:px-8">
+          <h2 className="text-xl font-extrabold">{t("Ukeneye kutwandikira?", "Questions or data requests?", "Questions ou demandes concernant vos données ?")}</h2>
+          <p className="mt-3 text-sm leading-7 text-[#45656B]">
+            {t("Twandikire kugira ngo ubaze ibijyanye n'amakuru yawe cyangwa usabe ko asibwa. Ntukohereze amakuru y'ibanga muri email cyangwa kuri telefone utabanje kwemeza ko ari ngombwa.", "Contact us with questions about your information or to request deletion. Do not send sensitive details by email or phone unless necessary.", "Contactez-nous pour toute question sur vos données ou pour demander leur suppression. N’envoyez pas d’informations sensibles par e-mail ou téléphone sauf si nécessaire.")}
+          </p>
+          <div className="mt-5 flex flex-wrap gap-4 text-sm font-bold">
+            <a href="mailto:festuskabayiza@gmail.com" className="underline underline-offset-4">festuskabayiza@gmail.com</a>
+            <a href="tel:+250794555898" className="underline underline-offset-4">0794555898</a>
+          </div>
+        </section>
+
+        <p className="mt-6 text-xs leading-6 text-[#60777D]">
+          {t("E-Kizere ntisimbura ubuvuzi, ubujyanama bw'inzobere cyangwa ubutabazi bwihutirwa.", "E-Kizere does not replace healthcare, professional counselling or emergency services.", "E-Kizere ne remplace pas les soins de santé, le conseil professionnel ou les services d’urgence.")}
+        </p>
+      </div>
+    </main>
+  );
 }

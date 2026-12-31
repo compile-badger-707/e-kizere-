@@ -27,6 +27,9 @@ export default function RwandaFacilitiesMap() {
   const mapElement = useRef<HTMLDivElement>(null);
   const mapInstance = useRef<any>(null);
   const markersLayer = useRef<any>(null);
+  const streetLayer = useRef<any>(null);
+  const satelliteLayer = useRef<any>(null);
+  const layerControl = useRef<any>(null);
   const markerRefs = useRef<Map<string, any>>(new Map());
   const [facilities, setFacilities] = useState<Facility[]>([]);
   const [query, setQuery] = useState("");
@@ -60,11 +63,11 @@ export default function RwandaFacilitiesMap() {
         } catch {
           throw new Error("Seriveri ntiyagaruye amakuru asomeka. Ongera ugerageze nyuma.");
         }
-        if (!response.ok) throw new Error(data.error || "Ntibyashobotse kubona amakuru.");
+        if (!response.ok) throw new Error(data.error || "facility-data-unavailable");
         return data;
       })
       .then((data) => { if (!cancelled) setFacilities(data.facilities ?? []); })
-      .catch((err) => { if (!cancelled) setError(err instanceof Error ? err.message : "Habaye ikibazo."); })
+      .catch(() => { if (!cancelled) setError("facility-data-unavailable"); })
       .finally(() => { if (!cancelled) setLoading(false); });
     return () => { cancelled = true; };
   }, []);
@@ -94,8 +97,9 @@ export default function RwandaFacilitiesMap() {
         updateWhenZooming: false,
         keepBuffer: 2,
       });
+      streetLayer.current = street;
+      satelliteLayer.current = satellite;
       street.addTo(map);
-      L.control.layers({ "Ikarita isanzwe": street, "Ifoto yo mu kirere": satellite }, undefined, { position: "topright" }).addTo(map);
       L.control.scale({ metric: true, imperial: false, position: "bottomleft" }).addTo(map);
       mapInstance.current = map;
       markersLayer.current = L.layerGroup().addTo(map);
@@ -112,12 +116,22 @@ export default function RwandaFacilitiesMap() {
         script.async = true;
         script.dataset.leaflet = "true";
         script.onload = init;
-        script.onerror = () => setError("Ikarita ntishoboye gufunguka. Reba internet wongere ugerageze.");
+        script.onerror = () => setError("map-load-failed");
         document.body.appendChild(script);
       }
     }
     return () => { cancelled = true; };
   }, []);
+
+
+  useEffect(() => {
+    if (!mapReady || !window.L || !mapInstance.current || !streetLayer.current || !satelliteLayer.current) return;
+    layerControl.current?.remove();
+    layerControl.current = window.L.control.layers({
+      [t("Ikarita isanzwe", "Street map", "Carte routière")]: streetLayer.current,
+      [t("Ifoto yo mu kirere", "Satellite imagery", "Vue satellite")]: satelliteLayer.current,
+    }, undefined, { position: "topright" }).addTo(mapInstance.current);
+  }, [lang, mapReady]);
 
   const filtered = useMemo(() => {
     const term = normalizeText(query);
@@ -128,9 +142,9 @@ export default function RwandaFacilitiesMap() {
         itemDistrict.includes(selectedDistrict) || (itemDistrict.length > 2 && selectedDistrict.includes(itemDistrict));
       const category = normalizeText(item.category || item.type || "");
       const matchesKind = facilityKind === "Byose" ||
-        (facilityKind === "Ibitaro by'Akarere" && category.includes("ibitaro by akarere")) ||
-        (facilityKind === "Ibigo bifite serivisi za mental health" && category.includes("mental health")) ||
-        (facilityKind === "Ibigo nderabuzima" && (category.includes("ikigo nderabuzima") || category.includes("health centre") || category.includes("health center")));
+        (facilityKind === "district-hospitals" && category.includes("ibitaro by akarere")) ||
+        (facilityKind === "mental-health" && category.includes("mental health")) ||
+        (facilityKind === "health-centres" && (category.includes("ikigo nderabuzima") || category.includes("health centre") || category.includes("health center")));
       const searchable = normalizeText([item.name, item.type, item.category, item.district, item.province, item.sector, item.cell].join(" "));
       return matchesDistrict && matchesKind && (!term || searchable.includes(term));
     });
@@ -185,7 +199,7 @@ export default function RwandaFacilitiesMap() {
           <label htmlFor="facility-search">{t("Shakisha ikigo","Search facilities","Rechercher un établissement")}</label>
           <input id="facility-search" value={query} onChange={(e) => { setQuery(e.target.value); setSelected(null); }}
             onKeyDown={(e) => { if (e.key === "Enter" && suggestions[0]) focusFacility(suggestions[0]); }}
-            placeholder="Andika izina ry'ibitaro cyangwa ikigo..." autoComplete="off"
+            placeholder={t("Andika izina ry'ibitaro cyangwa ikigo...", "Enter a hospital or facility name...", "Saisissez le nom d’un hôpital ou d’un établissement...")} autoComplete="off"
             className="mt-2 w-full rounded-xl border border-[#D1F4F2] bg-white px-4 py-3 font-normal text-[#264653] shadow-sm outline-none transition placeholder:text-[#91A8AA] focus:border-[#2A9D8F] focus:ring-4 focus:ring-[#74D3CE]/15" />
           {suggestions.length > 0 && (
             <div className="absolute left-0 right-0 z-[1000] mt-1 max-h-64 overflow-y-auto rounded-xl border border-[#D1F4F2] bg-white p-1 shadow-xl">
@@ -197,32 +211,32 @@ export default function RwandaFacilitiesMap() {
             </div>
           )}
         </div>
-        <label className="text-sm font-bold text-[#264653]">Akarere
+        <label className="text-sm font-bold text-[#264653]">{t("Akarere", "District", "District")}
           <select value={district} onChange={(e) => { setDistrict(e.target.value); setSelected(null); }} className="mt-2 w-full rounded-xl border border-[#D1F4F2] bg-white px-4 py-3 text-[#264653] shadow-sm outline-none transition focus:border-[#2A9D8F] focus:ring-4 focus:ring-[#74D3CE]/15">
             <option value={"Akarere kose"}>{t("Akarere kose","All districts","Tous les districts")}</option>{districts.map((name) => <option key={name}>{name}</option>)}
           </select>
         </label>
-        <label className="text-sm font-bold text-[#264653]">Ubwoko bw’ikigo
+        <label className="text-sm font-bold text-[#264653]">{t("Ubwoko bw’ikigo", "Facility type", "Type d’établissement")}
           <select value={facilityKind} onChange={(e) => { setFacilityKind(e.target.value); setSelected(null); }} className="mt-2 w-full rounded-xl border border-[#D1F4F2] bg-white px-4 py-3">
-            <option value={"Byose"}>{t("Byose","All","Tout")}</option><option value={"Ibitaro by'Akarere"}>{t("Ibitaro by'Akarere","District hospitals","Hôpitaux de district")}</option><option value={"Ibigo bifite serivisi za mental health"}>{t("Ibigo bifite serivisi za mental health","Mental health services","Services de santé mentale")}</option><option value={"Ibigo nderabuzima"}>{t("Ibigo nderabuzima","Health centres","Centres de santé")}</option>
+            <option value={"Byose"}>{t("Byose","All","Tout")}</option><option value="district-hospitals">{t("Ibitaro by'Akarere","District hospitals","Hôpitaux de district")}</option><option value="mental-health">{t("Ibigo bifite serivisi z'ubuzima bwo mu mutwe","Mental health services","Services de santé mentale")}</option><option value="health-centres">{t("Ibigo nderabuzima","Health centres","Centres de santé")}</option>
           </select>
         </label>
       </div>
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#D1F4F2]/55 px-4 py-3 text-sm">
-        <p className="font-bold text-[#264653]" aria-live="polite">{loading ? "Turimo gushaka ibigo..." : filtered.length + " bigo byabonetse"}</p>
+        <p className="font-bold text-[#264653]" aria-live="polite">{loading ? t("Turimo gushaka ibigo...", "Loading facilities...", "Chargement des établissements...") : `${filtered.length} ${t("ibigo byabonetse", "facilities found", "établissements trouvés")}`}</p>
         <button type="button" onClick={resetMap} className="rounded-full border border-[#2A9D8F] px-4 py-2 font-bold text-[#264653] hover:bg-[#F5FFFE]">{t("Subiza ku ntangiriro","Reset map","Réinitialiser la carte")}</button>
       </div>
-      {error && <p role="alert" className="mt-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-950">{error}</p>}
-      <div className="kizere-photo mt-4 overflow-hidden rounded-2xl border border-[#D1F4F2] bg-white shadow-xl shadow-[#264653]/10">
+      {error && <p role="alert" className="mt-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-950">{error === "map-load-failed" ? t("Ikarita ntishoboye gufunguka. Reba internet wongere ugerageze.", "The map could not load. Check your internet connection and try again.", "La carte n’a pas pu se charger. Vérifiez votre connexion internet et réessayez.") : t("Amakuru y'ibigo ntabonetse muri aka kanya. Ongera ugerageze nyuma.", "Facility data is temporarily unavailable. Please try again later.", "Les données des établissements sont temporairement indisponibles. Veuillez réessayer plus tard.")}</p>}
+      <div className="mt-4 overflow-hidden border border-[#D1F4F2] bg-white">
         <div className="flex flex-wrap items-center justify-between gap-2 bg-[#264653] px-4 py-3 text-sm font-bold text-white">
           <span>{t("Ikarita y'ibigo bitanga ubufasha mu Rwanda","Support facilities in Rwanda","Établissements de soutien au Rwanda")}</span><span className="text-xs font-medium text-[#D1F4F2]">{t("Koresha + / − cyangwa zoom ukoresheje intoki","Use + / − or pinch to zoom","Utilisez + / − ou pincez pour zoomer")}</span>
         </div>
-        <div ref={mapElement} className="h-[380px] w-full bg-[#EAF6F5] sm:h-[480px]" aria-label="Ikarita y'u Rwanda igaragaza ibigo by'ubufasha" />
+        <div ref={mapElement} className="h-[380px] w-full bg-[#EAF6F5] sm:h-[480px]" aria-label={t("Ikarita y'u Rwanda igaragaza ibigo by'ubufasha", "Map of support facilities in Rwanda", "Carte des établissements de soutien au Rwanda")} />
       </div>
       <div className="mt-3 flex flex-wrap gap-3 text-xs font-semibold text-gray-600">
-        <span className="inline-flex items-center gap-2"><i className="h-3 w-3 rounded-full bg-[#E07A5F]" /> Ibigo bifite serivisi za mental health</span>
-        <span className="inline-flex items-center gap-2"><i className="h-3 w-3 rounded-full bg-[#2A9D8F]" /> Ibitaro by’Akarere</span>
-        <span className="inline-flex items-center gap-2"><i className="h-3 w-3 rounded-full bg-[#74D3CE]" /> Ibigo nderabuzima n'ibindi</span>
+        <span className="inline-flex items-center gap-2"><i className="h-3 w-3 rounded-full bg-[#E07A5F]" /> {t("Ibigo bifite serivisi z'ubuzima bwo mu mutwe", "Facilities with mental health services", "Établissements offrant des services de santé mentale")}</span>
+        <span className="inline-flex items-center gap-2"><i className="h-3 w-3 rounded-full bg-[#2A9D8F]" /> {t("Ibitaro by’Akarere", "District hospitals", "Hôpitaux de district")}</span>
+        <span className="inline-flex items-center gap-2"><i className="h-3 w-3 rounded-full bg-[#74D3CE]" /> {t("Ibigo nderabuzima n'ibindi", "Health centres and other facilities", "Centres de santé et autres établissements")}</span>
       </div>
 
       {selected && (
@@ -243,8 +257,8 @@ export default function RwandaFacilitiesMap() {
             <dl className="mt-4 grid gap-3 border-t border-[#D1F4F2] pt-4 text-sm sm:grid-cols-2">
               <div><dt className="font-bold text-[#2A9D8F]">{t("Umurenge","Sector","Secteur")}</dt><dd className="mt-1 text-[#264653]">{selected.sector || "—"}</dd></div>
               <div><dt className="font-bold text-[#2A9D8F]">{t("Akagari","Cell","Cellule")}</dt><dd className="mt-1 text-[#264653]">{selected.cell || "—"}</dd></div>
-              <div><dt className="font-bold text-[#2A9D8F]">Coordinates</dt><dd className="mt-1 text-[#264653]">{selected.latitude.toFixed(5)}, {selected.longitude.toFixed(5)}</dd></div>
-              <div><dt className="font-bold text-[#2A9D8F]">{t("Serivisi","Services","Services")}</dt><dd className="mt-1 leading-6 text-gray-600">{selected.mentalHealthStatus || t("Baza ikigo wemeze serivisi zihari.","Contact the facility to confirm services.","Contactez l'établissement pour confirmer les services.")}</dd></div>
+              <div><dt className="font-bold text-[#2A9D8F]">{t("Aho giherereye", "Coordinates", "Coordonnées")}</dt><dd className="mt-1 text-[#264653]">{selected.latitude.toFixed(5)}, {selected.longitude.toFixed(5)}</dd></div>
+              <div><dt className="font-bold text-[#2A9D8F]">{t("Serivisi","Services","Services")}</dt><dd className="mt-1 leading-6 text-gray-600">{t("Iyi registry yerekana aho ikigo giherereye n'icyiciro cyacyo gusa. Ntihamya ko serivisi za mental health zihari. Baza ikigo cyangwa ubuyobozi bw'ubuzima wemeze serivisi zitangwa mbere yo kugisura.", "This registry only shows a facility's location and category. It does not confirm that mental health services are available. Contact the facility or health authority before visiting.", "Ce registre indique uniquement l’emplacement et la catégorie de l’établissement. Il ne confirme pas la disponibilité de services de santé mentale. Contactez l’établissement ou les autorités sanitaires avant votre visite.")}</dd></div>
               <p className="sm:col-span-2 text-xs leading-5 text-gray-500">{t("Ifoto y'iki kigo ntiri mu makuru yemejwe dufite. Ntabwo dushyiraho ifoto itizewe.","A verified facility photo is not available in our source data. We do not display unverified images.","Aucune photo vérifiée n'est disponible dans nos données.")}</p>
             </dl>
           )}
@@ -266,7 +280,7 @@ export default function RwandaFacilitiesMap() {
       {!loading && !error && !filtered.length && (query.trim() || district !== "Akarere kose" || facilityKind !== "Byose") && (
         <p className="mt-4 rounded-xl bg-[#F5FFFE] p-4 text-center text-sm text-gray-600">{t("Nta kigo gihuye n'ibyo wahisemo. Gerageza izina cyangwa uhitemo akarere kose.","No matching facility. Try another name or select all districts.","Aucun établissement correspondant. Essayez un autre nom ou sélectionnez tous les districts.")}</p>
       )}
-      <p className="mt-4 text-xs leading-5 text-gray-500">Amakuru y'ibigo akomoka kuri Rwanda Health Facilities GIS / Ministry of Health. Registry itanga ahantu n'ibyiciro by'ibigo, ariko ntitanga buri gihe amafoto, nimero za telefoni cyangwa serivisi zose. Hamagara ikigo cyangwa ubuyobozi bw'ubuzima mbere yo kugisura.</p>
+      <p className="mt-4 text-xs leading-5 text-gray-500">{t("Amakuru y'ibigo akomoka kuri Rwanda Health Facilities GIS / Ministry of Health. Registry itanga ahantu n'ibyiciro by'ibigo, ariko ntitanga buri gihe amafoto, nimero za telefoni cyangwa serivisi zose. Hamagara ikigo cyangwa ubuyobozi bw'ubuzima mbere yo kugisura.", "Facility information comes from Rwanda Health Facilities GIS / Ministry of Health. The registry provides locations and facility categories, but may not include photos, phone numbers or every service. Contact the facility or local health authority before visiting.", "Les informations proviennent de Rwanda Health Facilities GIS / Ministry of Health. Le registre fournit les emplacements et les catégories des établissements, mais pas toujours les photos, numéros de téléphone ou tous les services. Contactez l’établissement ou les autorités sanitaires locales avant votre visite.")}</p>
     </div>
   );
 }

@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { LanguageSelect, useLanguage } from "./components/Language";
+import { createClient } from "@/lib/supabase/client";
 
 const pillars = [
   { icon: "♡", title: ["E-Kizere Community","E-Kizere Community","Communauté E-Kizere"], description: ["Umwanya wo kumvwa, kubahana no gufashanya mu buryo bwubaka.","A space for listening, respect and supportive conversations.","Un espace d’écoute, de respect et d’entraide."], image: "/images/services/community.jpg", href: "/community", number: "01" },
@@ -28,17 +29,47 @@ const copy = {
 export default function HomePage() {
   const { lang } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [accountGender, setAccountGender] = useState<"female" | "male" | "anonymous" | "unknown">("unknown");
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const c = copy[lang];
-  const nav = [["/community","Community"],["/her","HER"],["/help-map","Help Map"],["/learning","Learning"]];
+
+  useEffect(() => {
+    let active = true;
+    const loadAccountGender = async () => {
+      try {
+        const supabase = createClient();
+        const { data: { user } } = await supabase.auth.getUser();
+        if (!user) { if (active) { setIsAuthenticated(false); setAccountGender("anonymous"); } return; }
+        if (active) setIsAuthenticated(true);
+        const { data } = await supabase.from("profiles").select("gender").eq("id", user.id).maybeSingle();
+        if (active) setAccountGender(data?.gender === "female" || data?.gender === "male" ? data.gender : "unknown");
+      } catch {
+        if (active) setAccountGender("unknown");
+      }
+    };
+    void loadAccountGender();
+    return () => { active = false; };
+  }, []);
+  const nav = [
+    ["/community", lang === "rw" ? "Umuryango" : lang === "fr" ? "Communauté" : "Community"],
+    ...(accountGender === "female" || accountGender === "anonymous" ? [["/her", "HER"]] : []),
+    ["/help-map", lang === "rw" ? "Ikarita y'ubufasha" : lang === "fr" ? "Carte d’aide" : "Help Map"],
+    ["/learning", lang === "rw" ? "Amasomo" : lang === "fr" ? "Apprendre" : "Learning"],
+  ];
+  const supportLabel = lang === "rw" ? "Ubufasha" : lang === "fr" ? "Soutien" : "Support";
+  const companionLabel = lang === "rw" ? "Umufasha wa AI" : lang === "fr" ? "Assistant IA" : "AI Companion";
+  const loginLabel = lang === "rw" ? "Injira" : lang === "fr" ? "Connexion" : "Log in";
+  const signupLabel = lang === "rw" ? "Iyandikishe" : lang === "fr" ? "S’inscrire" : "Sign up";
+  const dashboardLabel = lang === "rw" ? "Dashboard" : lang === "fr" ? "Tableau de bord" : "Dashboard";
   return (
     <main className="overflow-hidden bg-[#F5FFFE] text-[#264653]">
       <header className="absolute inset-x-0 top-4 z-40 px-3 sm:px-5">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 rounded-2xl border border-white/70 bg-white/90 px-4 py-3 shadow-[0_12px_40px_rgba(12,45,53,.13)] backdrop-blur-xl sm:rounded-full sm:px-6">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 border-b border-[#D1F4F2] bg-[#F5FFFE] px-4 py-3 sm:px-6">
           <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="E-Kizere home"><span className="grid h-10 w-10 place-items-center overflow-hidden rounded-xl bg-white"><img src="/images/log.png" alt="" className="h-10 w-10 object-contain"/></span><span className="text-xl font-black tracking-tight">E-Kizere<span className="text-[#2A9D8F]">.</span></span></Link>
-          <nav className="hidden items-center gap-5 lg:flex">{nav.map(([href,label])=><Link key={href} href={href} className="text-xs font-bold text-[#45656B] transition hover:text-[#2A9D8F]">{label}</Link>)}<Link href="/professional-support" className="text-xs font-bold text-[#45656B] hover:text-[#2A9D8F]">Support</Link></nav>
-          <div className="flex items-center gap-2"><LanguageSelect/><Link href="/login" className="hidden rounded-full px-4 py-2 text-xs font-bold sm:inline-flex">{lang==="rw"?"Injira":lang==="fr"?"Connexion":"Log in"}</Link><Link href="/signup" className="hidden rounded-full bg-[#264653] px-5 py-2.5 text-xs font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-[#2A9D8F] sm:inline-flex">{lang==="rw"?"Tangira":lang==="fr"?"S’inscrire":"Get started"}</Link><button type="button" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={()=>setMenuOpen(!menuOpen)} className="grid h-10 w-10 place-items-center rounded-xl border border-[#D1F4F2] text-lg sm:hidden">{menuOpen?"×":"☰"}</button></div>
+          <nav aria-label="Main navigation" className="hidden items-center gap-5 xl:flex">{nav.map(([href,label])=><Link key={href} href={href} className="text-xs font-bold text-[#45656B] transition hover:text-[#2A9D8F]">{label}</Link>)}<Link href="/professional-support" className="text-xs font-bold text-[#45656B] hover:text-[#2A9D8F]">{supportLabel}</Link><Link href="/companion" className="text-xs font-bold text-[#45656B] hover:text-[#2A9D8F]">{companionLabel}</Link></nav>
+          <div className="flex items-center gap-2"><LanguageSelect/>{isAuthenticated ? <Link href="/dashboard" className="hidden rounded-md bg-[#264653] px-4 py-2.5 text-xs font-bold text-white xl:inline-flex">{dashboardLabel}</Link> : <><Link href="/login" className="hidden rounded-md px-4 py-2 text-xs font-bold xl:inline-flex">{loginLabel}</Link><Link href="/signup" className="hidden rounded-md bg-[#264653] px-5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#2A9D8F] xl:inline-flex">{lang==="rw"?"Tangira":lang==="fr"?"Commencer":"Get started"}</Link></>}<button type="button" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={()=>setMenuOpen(!menuOpen)} className="grid h-10 w-10 place-items-center rounded-xl border border-[#D1F4F2] text-lg xl:hidden">{menuOpen?"×":"☰"}</button></div>
         </div>
-        {menuOpen && <nav className="mx-auto mt-2 grid max-w-7xl gap-1 rounded-2xl border border-[#D1F4F2] bg-white p-3 shadow-xl sm:hidden">{[...nav,["/professional-support","Support"],["/companion","AI Companion"],["/login","Log in"],["/signup","Sign up"]].map(([href,label])=><Link key={href} href={href} onClick={()=>setMenuOpen(false)} className="rounded-xl px-4 py-3 text-sm font-bold hover:bg-[#F5FFFE]">{label} →</Link>)}</nav>}
+        {menuOpen && <nav className="mx-auto mt-2 grid max-w-7xl gap-1 rounded-xl border border-[#D1F4F2] bg-white p-3 shadow-lg xl:hidden">{[...nav,["/professional-support",supportLabel],["/companion",companionLabel],...(isAuthenticated ? [["/dashboard",dashboardLabel]] : [["/login",loginLabel],["/signup",signupLabel]])].map(([href,label])=><Link key={href} href={href} onClick={()=>setMenuOpen(false)} className="rounded-lg px-4 py-3 text-sm font-bold hover:bg-[#F5FFFE]">{label} →</Link>)}</nav>}
       </header>
 
       <section className="bg-[#264653] px-5 pb-16 pt-32 text-[#F5FFFE] sm:px-8 lg:pb-20 lg:pt-40">
@@ -75,18 +106,87 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="services" className="relative z-10 mx-auto -mt-5 max-w-7xl px-5 pb-20 sm:px-8">
-        <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end"><div><p className="text-xs font-black uppercase tracking-[.22em] text-[#2A9D8F]">{c.pillars}</p><h2 className="mt-3 max-w-2xl text-3xl font-black leading-tight tracking-tight sm:text-4xl">{c.servicesTitle}</h2><p className="mt-3 max-w-2xl leading-7 text-[#60777D]">{c.servicesIntro}</p></div><span className="w-fit rounded-full border border-[#D1F4F2] bg-white px-4 py-2 text-xs font-bold text-[#527078]">06 · E-Kizere</span></div>
-        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">{pillars.map((item)=> <Link key={item.href} href={item.href} className="kizere-card group overflow-hidden"><div className="kizere-photo relative h-52"><img src={item.image} alt={item.title[lang==="rw"?0:lang==="en"?1:2]} className="h-full w-full object-cover" loading="lazy"/><span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1.5 text-[10px] font-black tracking-widest text-[#264653] backdrop-blur">{item.number}</span></div><div className="p-6"><div className="flex items-center justify-between"><span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#D1F4F2] text-2xl text-[#2A9D8F]">{item.icon}</span><span className="text-xl text-[#2A9D8F] transition group-hover:translate-x-1">↗</span></div><h3 className="mt-5 text-xl font-black">{item.title[lang==="rw"?0:lang==="en"?1:2]}</h3><p className="mt-2 min-h-[72px] text-sm leading-7 text-[#60777D]">{item.description[lang==="rw"?0:lang==="en"?1:2]}</p></div></Link>)}</div>
+      <section id="services" className="bg-[#F5FFFE] px-5 py-20 sm:px-8">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-10 grid gap-5 border-b border-[#D1F4F2] pb-8 md:grid-cols-[1fr_auto] md:items-end">
+            <div>
+              <p className="text-xs font-black uppercase tracking-[.22em] text-[#2A9D8F]">{c.pillars}</p>
+              <h2 className="mt-3 max-w-2xl text-3xl font-black leading-tight tracking-tight sm:text-4xl">{c.servicesTitle}</h2>
+              <p className="mt-3 max-w-2xl leading-7 text-[#60777D]">{c.servicesIntro}</p>
+            </div>
+            <span className="text-sm font-bold text-[#527078]">{String(pillars.filter((item) => item.href !== "/her" || accountGender === "female" || accountGender === "anonymous").length).padStart(2, "0")} / E-Kizere</span>
+          </div>
+          <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 xl:grid-cols-6 xl:[&>a]:col-span-2 xl:[&>a:nth-child(4):nth-last-child(2)]:col-start-2 xl:[&>a:nth-child(5):last-child]:col-start-4">
+            {pillars.filter((item) => item.href !== "/her" || accountGender === "female" || accountGender === "anonymous").map((item) => (
+              <Link key={item.href} href={item.href} className="group block">
+                <div className="relative overflow-hidden bg-[#D1F4F2]">
+                  <img
+                    src={item.image}
+                    alt={item.title[lang === "rw" ? 0 : lang === "en" ? 1 : 2]}
+                    className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]"
+                    loading="lazy"
+                  />
+                  <span className="absolute left-4 top-4 bg-[#F5FFFE] px-3 py-2 text-[11px] font-black tracking-widest text-[#264653]">{item.number}</span>
+                </div>
+                <div className="flex items-start justify-between gap-4 border-b border-[#D1F4F2] py-5 transition-colors group-hover:border-[#2A9D8F]">
+                  <div>
+                    <h3 className="text-xl font-black text-[#264653]">{item.title[lang === "rw" ? 0 : lang === "en" ? 1 : 2]}</h3>
+                    <p className="mt-2 max-w-sm text-sm leading-7 text-[#60777D]">{item.description[lang === "rw" ? 0 : lang === "en" ? 1 : 2]}</p>
+                  </div>
+                  <span aria-hidden="true" className="mt-1 shrink-0 text-xl font-bold text-[#2A9D8F] transition-transform group-hover:translate-x-1">→</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
       </section>
 
-      <section className="bg-white px-5 py-20 sm:px-8"><div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[.9fr_1.1fr] lg:items-center"><div><p className="text-xs font-black uppercase tracking-[.2em] text-[#2A9D8F]">{c.aboutEyebrow}</p><h2 className="mt-4 text-3xl font-black leading-tight tracking-tight sm:text-4xl">{c.aboutTitle}</h2><p className="mt-5 leading-8 text-[#60777D]">{c.aboutText}</p><Link href="/privacy" className="mt-7 inline-flex items-center gap-2 text-sm font-extrabold text-[#2A9D8F] hover:gap-3 transition-all">{lang==="rw"?"Soma ibijyanye n'ibanga":lang==="fr"?"Lire notre politique de confidentialité":"Read our privacy approach"} →</Link></div><div className="grid gap-4 sm:grid-cols-3">{c.values.map(([n,title,body])=><article key={n} className="rounded-3xl border border-[#D1F4F2] bg-[#F5FFFE] p-6 transition hover:-translate-y-1 hover:shadow-lg"><span className="text-xs font-black tracking-widest text-[#2A9D8F]">{n}</span><h3 className="mt-5 text-lg font-black">{title}</h3><p className="mt-3 text-sm leading-7 text-[#60777D]">{body}</p></article>)}</div></div></section>
+      <section className="bg-white px-5 py-20 sm:px-8 lg:py-24">
+        <div className="mx-auto max-w-7xl">
+          <div className="grid gap-10 lg:grid-cols-[.95fr_1.05fr] lg:items-center lg:gap-16">
+            <div className="relative">
+              <img src="/images/services/community.jpg" alt="Young people sharing a supportive conversation" className="aspect-[5/4] w-full object-cover" loading="lazy" />
+              <div className="absolute bottom-0 left-0 max-w-[85%] border-l-4 border-[#74D3CE] bg-[#264653] px-5 py-4 text-[#F5FFFE] sm:px-7">
+                <p className="text-xs font-extrabold uppercase tracking-[.16em] text-[#74D3CE]">{c.aboutEyebrow}</p>
+                <p className="mt-2 text-lg font-bold leading-snug">{c.photoLabel}</p>
+              </div>
+            </div>
+            <div>
+              <p className="text-xs font-black uppercase tracking-[.2em] text-[#2A9D8F]">{c.aboutEyebrow}</p>
+              <h2 className="mt-4 max-w-xl text-3xl font-black leading-tight tracking-tight sm:text-4xl">{c.aboutTitle}</h2>
+              <p className="mt-5 max-w-2xl leading-8 text-[#60777D]">{c.aboutText}</p>
+              <Link href="/privacy" className="mt-7 inline-flex items-center gap-2 border-b-2 border-[#2A9D8F] pb-2 text-sm font-extrabold text-[#2A9D8F] transition-colors hover:text-[#264653]">{lang==="rw"?"Soma ibijyanye n'ibanga":lang==="fr"?"Lire notre politique de confidentialité":"Read our privacy approach"} →</Link>
+            </div>
+          </div>
+          <div className="mt-14 grid border-y border-[#D1F4F2] sm:grid-cols-3">
+            {c.values.map(([n,title,body])=><article key={n} className="border-b border-[#D1F4F2] px-5 py-7 last:border-b-0 sm:border-b-0 sm:border-r sm:px-7 sm:last:border-r-0">
+              <span className="text-xs font-black tracking-widest text-[#2A9D8F]">{n}</span>
+              <h3 className="mt-3 text-lg font-black text-[#264653]">{title}</h3>
+              <p className="mt-2 text-sm leading-7 text-[#60777D]">{body}</p>
+            </article>)}
+          </div>
+        </div>
+      </section>
 
-      <section className="relative overflow-hidden bg-[#264653] px-5 py-20 text-white sm:px-8"><div className="pointer-events-none absolute -right-20 -top-28 h-96 w-96 rounded-full border-[50px] border-white/[.04]"/><div className="relative mx-auto max-w-7xl"><p className="text-xs font-black uppercase tracking-[.2em] text-[#74D3CE]">{c.stepsEyebrow}</p><h2 className="mt-4 max-w-2xl text-3xl font-black leading-tight sm:text-4xl">{c.stepsTitle}</h2><div className="mt-10 grid gap-4 md:grid-cols-3">{c.steps.map(([title,body],i)=><article key={title} className="rounded-3xl border border-white/15 bg-white/[.07] p-7 backdrop-blur transition hover:-translate-y-1 hover:bg-white/[.11]"><span className="text-3xl font-black text-[#74D3CE]">0{i+1}</span><h3 className="mt-6 text-xl font-black">{title}</h3><p className="mt-3 text-sm leading-7 text-white/70">{body}</p></article>)}</div></div></section>
+      <section className="bg-[#264653] px-5 py-20 text-[#F5FFFE] sm:px-8 lg:py-24">
+        <div className="mx-auto max-w-7xl">
+          <div className="grid gap-6 border-b border-white/20 pb-9 lg:grid-cols-[.8fr_1.2fr] lg:items-end">
+            <p className="text-xs font-black uppercase tracking-[.2em] text-[#74D3CE]">{c.stepsEyebrow}</p>
+            <h2 className="max-w-3xl text-3xl font-black leading-tight tracking-tight sm:text-4xl">{c.stepsTitle}</h2>
+          </div>
+          <div className="grid gap-0 md:grid-cols-3">
+            {c.steps.map(([title,body],i)=><article key={title} className="border-b border-white/20 py-8 last:border-b-0 md:border-b-0 md:border-r md:px-7 md:first:pl-0 md:last:border-r-0 md:last:pr-0">
+              <span className="text-sm font-black tracking-[.18em] text-[#74D3CE]">0{i+1}</span>
+              <h3 className="mt-5 text-xl font-black">{title}</h3>
+              <p className="mt-3 max-w-sm text-sm leading-7 text-[#D1F4F2]">{body}</p>
+            </article>)}
+          </div>
+        </div>
+      </section>
 
-      <section className="mx-auto max-w-4xl px-5 py-20 sm:px-8"><div className="mb-9 text-center"><p className="text-xs font-black uppercase tracking-[.2em] text-[#2A9D8F]">{c.faq}</p><h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">{c.faqTitle}</h2></div><div className="space-y-3">{c.questions.map(([q,a])=><details key={q} className="group rounded-2xl border border-[#D1F4F2] bg-white p-5 open:bg-[#F5FFFE]"><summary className="cursor-pointer list-none pr-7 font-extrabold">{q}<span className="float-right text-[#2A9D8F] group-open:rotate-45 transition">＋</span></summary><p className="mt-3 text-sm leading-7 text-[#60777D]">{a}</p></details>)}</div></section>
+      <section className="bg-white px-5 py-20 sm:px-8"><div className="mx-auto max-w-5xl"><div className="mb-9 grid gap-4 border-b border-[#D1F4F2] pb-7 md:grid-cols-[.7fr_1.3fr] md:items-end"><p className="text-xs font-black uppercase tracking-[.2em] text-[#2A9D8F]">{c.faq}</p><h2 className="max-w-2xl text-3xl font-black leading-tight tracking-tight sm:text-4xl">{c.faqTitle}</h2></div><div className="divide-y divide-[#D1F4F2] border-y border-[#D1F4F2]">{c.questions.map(([q,a],i)=><details key={q} className="group py-5"><summary className="flex cursor-pointer list-none items-center justify-between gap-5 text-base font-extrabold text-[#264653] sm:text-lg"><span className="flex items-start gap-4"><span className="pt-0.5 text-xs font-black tracking-widest text-[#2A9D8F]">0{i+1}</span>{q}</span><span aria-hidden="true" className="shrink-0 text-xl font-medium text-[#2A9D8F] transition-transform group-open:rotate-45">＋</span></summary><p className="mt-4 max-w-3xl pl-9 text-sm leading-7 text-[#60777D]">{a}</p></details>)}</div></div></section>
 
-      <section className="px-5 pb-20 sm:px-8"><div className="mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-[#D1F4F2] px-7 py-12 text-center sm:px-12 sm:py-16"><span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-white text-3xl text-[#2A9D8F] shadow-sm">♡</span><h2 className="mx-auto mt-5 max-w-2xl text-3xl font-black tracking-tight sm:text-4xl">{c.ctaTitle}</h2><p className="mx-auto mt-4 max-w-xl leading-7 text-[#527078]">{c.ctaText}</p><Link href="/signup" className="mt-7 inline-flex rounded-full bg-[#264653] px-7 py-4 text-sm font-extrabold text-white shadow-lg transition hover:-translate-y-1 hover:bg-[#2A9D8F]">{c.ctaButton} →</Link></div><p className="mx-auto mt-6 max-w-4xl text-center text-xs leading-6 text-[#60777D]">{c.safety}</p></section>
+      <section className="bg-[#D1F4F2] px-5 py-16 sm:px-8 lg:py-20"><div className="mx-auto grid max-w-7xl gap-8 border-y border-[#74D3CE] py-9 lg:grid-cols-[1fr_auto] lg:items-center"><div className="max-w-3xl"><p className="text-xs font-black uppercase tracking-[.2em] text-[#2A9D8F]">{c.eyebrow}</p><h2 className="mt-3 text-3xl font-black leading-tight tracking-tight text-[#264653] sm:text-4xl">{c.ctaTitle}</h2><p className="mt-4 max-w-2xl leading-7 text-[#527078]">{c.ctaText}</p></div><Link href="/signup" className="inline-flex min-h-12 items-center justify-center gap-3 bg-[#264653] px-7 py-4 text-sm font-extrabold text-white transition-colors hover:bg-[#2A9D8F]">{c.ctaButton}<span aria-hidden="true">→</span></Link></div><p className="mx-auto mt-6 max-w-7xl text-xs leading-6 text-[#527078]">{c.safety}</p></section>
     </main>
   );
 }

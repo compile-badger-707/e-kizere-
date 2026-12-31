@@ -21,18 +21,17 @@ export default function AboutPage() {
   const c = content[lang];
   return (
     <main className="min-h-screen bg-[#F5FFFE] text-[#264653]">
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#D1F4F2] via-[#F5FFFE] to-white px-5 py-16 sm:px-8 md:py-24">
-        <div className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-[#74D3CE]/20 blur-3xl"/>
-        <div className="relative mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1fr_.9fr]">
-          <div className="animate-kizere-in"><p className="text-xs font-black uppercase tracking-[.22em] text-[#2A9D8F]">{c.eyebrow}</p><h1 className="mt-5 max-w-2xl text-4xl font-black leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">{c.title}</h1><p className="mt-6 max-w-xl text-lg leading-8 text-[#527078]">{c.intro}</p><Link href="/signup" className="mt-8 inline-flex rounded-full bg-[#264653] px-6 py-3.5 text-sm font-extrabold text-white shadow-lg transition hover:-translate-y-1 hover:bg-[#2A9D8F]">{lang==="rw"?"Tangira urugendo":lang==="fr"?"Commencer":"Get started"} →</Link></div>
+      <section className="bg-[#264653] px-5 py-16 text-[#F5FFFE] sm:px-8 md:py-20">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1fr_.9fr]">
+          <div className="animate-kizere-in"><p className="text-xs font-black uppercase tracking-[.22em] text-[#74D3CE]">{c.eyebrow}</p><h1 className="mt-5 max-w-2xl text-4xl font-black leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">{c.title}</h1><p className="mt-6 max-w-xl text-lg leading-8 text-[#D1F4F2]">{c.intro}</p><Link href="/signup" className="mt-8 inline-flex bg-[#74D3CE] px-6 py-3.5 text-sm font-extrabold text-[#173943] transition hover:bg-white">{lang==="rw"?"Tangira urugendo":lang==="fr"?"Commencer":"Get started"} →</Link></div>
           <PhotoBanner src="/images/services/friendship.jpg" alt="Young people sharing a supportive moment" className="animate-kizere-in"/>
         </div>
       </section>
       <section className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:px-8 lg:grid-cols-[.8fr_1.2fr]">
         <div><p className="text-xs font-black uppercase tracking-[.2em] text-[#2A9D8F]">{lang==="rw"?"INTEGO YACU":lang==="fr"?"NOTRE OBJECTIF":"OUR PURPOSE"}</p><h2 className="mt-4 text-3xl font-black leading-tight">{c.heading}</h2></div>
-        <div><p className="text-base leading-8 text-[#60777D]">{c.body}</p><p className="mt-5 rounded-2xl border-l-4 border-[#2A9D8F] bg-white p-5 text-sm font-semibold leading-7 text-[#45656B] shadow-sm">{c.audience}</p></div>
+        <div><p className="text-base leading-8 text-[#60777D]">{c.body}</p><p className="mt-5 border-l-4 border-[#2A9D8F] bg-white p-5 text-sm font-semibold leading-7 text-[#45656B]">{c.audience}</p></div>
       </section>
-      <section className="bg-white px-5 py-16 sm:px-8"><div className="mx-auto max-w-7xl"><p className="text-xs font-black uppercase tracking-[.2em] text-[#2A9D8F]">{lang==="rw"?"AMAHAME YACU":lang==="fr"?"NOS PRINCIPES":"OUR PRINCIPLES"}</p><div className="mt-7 grid gap-4 md:grid-cols-3">{c.values.map(([n,title,body])=><article key={n} className="kizere-card p-7"><span className="text-sm font-black tracking-widest text-[#2A9D8F]">{n}</span><h3 className="mt-5 text-xl font-black">{title}</h3><p className="mt-3 text-sm leading-7 text-[#60777D]">{body}</p></article>)}</div></div></section>
+      <section className="bg-white px-5 py-16 sm:px-8"><div className="mx-auto max-w-7xl"><p className="text-xs font-black uppercase tracking-[.2em] text-[#2A9D8F]">{lang==="rw"?"AMAHAME YACU":lang==="fr"?"NOS PRINCIPES":"OUR PRINCIPLES"}</p><div className="mt-7 grid gap-4 md:grid-cols-3">{c.values.map(([n,title,body])=><article key={n} className="border-t-2 border-[#74D3CE] px-2 py-7"><span className="text-sm font-black tracking-widest text-[#2A9D8F]">{n}</span><h3 className="mt-5 text-xl font-black">{title}</h3><p className="mt-3 text-sm leading-7 text-[#60777D]">{body}</p></article>)}</div></div></section>
       <section className="mx-auto max-w-7xl px-5 py-16 text-center sm:px-8"><h2 className="text-3xl font-black">{lang==="rw"?"Dukomeze urugendo hamwe.":lang==="fr"?"Continuons ce chemin ensemble.":"Let’s continue this journey together."}</h2><Link href="/#services" className="mt-7 inline-flex rounded-full bg-[#2A9D8F] px-7 py-3.5 text-sm font-extrabold text-white transition hover:-translate-y-1 hover:bg-[#264653]">{c.cta} →</Link></section>
     </main>
   );

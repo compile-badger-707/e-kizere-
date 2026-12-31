@@ -123,19 +123,19 @@ export default function LearningPage() {
     <main className="min-h-screen overflow-hidden bg-kizere-cream">
 
 
-      <section className="relative overflow-hidden bg-gradient-to-br from-kizere-cream via-kizere-mint to-white px-5 py-16 md:py-24">
+      <section className="bg-[#264653] px-5 py-16 text-white md:py-20">
         <div className="mx-auto max-w-5xl animate-kizere-in text-center">
           <PhotoBanner
             className="mb-8"
-            src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1600&q=85"
+            src="/images/services/learning.jpg"
             alt="Abanyeshuri bo muri Afurika bakurikiye isomo mu ishuri"
             credit="Unsplash"
             creditHref="https://unsplash.com/license"
           />
-          <p className="font-bold uppercase tracking-widest text-kizere-green">E-Kizere Learning Center</p>
-          <h1 className="mt-4 text-4xl font-black leading-tight text-kizere-forest md:text-5xl">{t("Ubumenyi ni intambwe igana ku mpinduka.","Knowledge is a step towards change.","Le savoir est un pas vers le changement.")}</h1>
-          <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-gray-600">{t("Amasomo magufi agufasha kwiyimenya, kwiyitaho, kubaka umubano mwiza no kumenya aho washakira ubufasha.","Short lessons on self-awareness, self-care, relationships and finding support.","Des leçons courtes sur la connaissance de soi, le bien-être, les relations et la recherche de soutien.")}</p>
-          <div className="mt-8 inline-flex rounded-full bg-white px-5 py-3 text-sm font-bold text-kizere-forest shadow-sm">
+          <p className="font-bold uppercase tracking-widest text-[#74D3CE]">E-Kizere Learning Center</p>
+          <h1 className="mt-4 text-4xl font-black leading-tight text-white md:text-5xl">{t("Ubumenyi ni intambwe igana ku mpinduka.","Knowledge is a step towards change.","Le savoir est un pas vers le changement.")}</h1>
+          <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-[#D1F4F2]">{t("Amasomo magufi agufasha kwiyimenya, kwiyitaho, kubaka umubano mwiza no kumenya aho washakira ubufasha.","Short lessons on self-awareness, self-care, relationships and finding support.","Des leçons courtes sur la connaissance de soi, le bien-être, les relations et la recherche de soutien.")}</p>
+          <div className="mt-8 inline-flex border border-white/30 px-5 py-3 text-sm font-bold text-white">
             {t("Amasomo warangije","Lessons completed","Leçons terminées")}: {completed.length} / {lessons.length}
           </div>
         </div>
@@ -161,21 +161,21 @@ export default function LearningPage() {
             const isOpen = openLesson === lesson.id;
             const isCompleted = completed.includes(lesson.id);
             return (
-              <article key={lesson.id} className="kizere-card overflow-hidden rounded-2xl border border-kizere-mint/80 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+              <article key={lesson.id} className="overflow-hidden border border-[#D1F4F2] bg-white transition-colors hover:bg-[#F5FFFE]">
                 <div className="p-6">
                   <div className="flex items-start justify-between gap-3">
-                    <span className="text-4xl" aria-hidden="true">{lesson.icon}</span>
+                    <span className="text-sm font-black tracking-[.2em] text-[#2A9D8F]" aria-hidden="true">0{lessons.findIndex((item) => item.id === lesson.id) + 1}</span>
                     {isCompleted && <span className="rounded-full bg-green-100 px-3 py-1 text-xs font-bold text-green-800">{t("✓ Warangije","✓ Completed","✓ Terminé")}</span>}
                   </div>
                   <p className="mt-4 text-xs font-bold uppercase tracking-wide text-kizere-green">{tr(labels[lesson.category], lesson.category)} · {lang === "rw" ? lesson.duration : lang === "en" ? lesson.duration.replace("Iminota","Minutes") : lesson.duration.replace("Iminota","Minutes")}</p>
                   <h3 className="mt-2 text-xl font-extrabold text-kizere-forest">{lesson.title}</h3>
                   <p className="mt-3 leading-7 text-gray-600">{lesson.summary}</p>
-                  <button onClick={() => setOpenLesson(isOpen ? null : lesson.id)} aria-expanded={isOpen} className="mt-5 w-full rounded-xl bg-kizere-forest px-5 py-3 font-bold text-white hover:bg-kizere-green">
+                  <button onClick={() => setOpenLesson(isOpen ? null : lesson.id)} aria-expanded={isOpen} className="mt-5 w-full bg-[#264653] px-5 py-3 font-bold text-white transition hover:bg-[#2A9D8F]">
                     {isOpen ? t("Funga isomo","Close lesson","Fermer la leçon") : t("Soma isomo","Read lesson","Lire la leçon")}
                   </button>
                 </div>
                 {isOpen && (
-                  <div className="border-t border-gray-100 bg-kizere-cream/60 p-6">
+                  <div className="border-t border-[#D1F4F2] bg-[#F5FFFE] p-6">
                     <div className="space-y-5">
                       {lesson.sections.map((section) => (
                         <div key={section.heading}>
@@ -184,7 +184,7 @@ export default function LearningPage() {
                         </div>
                       ))}
                     </div>
-                    <div className="mt-6 rounded-xl border border-kizere-mint bg-white p-4">
+                    <div className="mt-6 border-l-4 border-[#2A9D8F] bg-white p-4">
                       <h4 className="font-extrabold text-kizere-forest">{t("Tekereza kuri ibi","Reflect on this","Réfléchissez à ceci")}</h4>
                       <p className="mt-2 text-sm leading-6 text-gray-700">{lesson.activity}</p>
                       <p className="mt-2 text-xs text-gray-500">{t("Ntugomba kwandika cyangwa gusangiza igisubizo cyawe. Ushobora kugitekerezaho wenyine.","You do not need to write or share your answer. You can reflect privately.","Vous n’avez pas à écrire ni à partager votre réponse. Vous pouvez y réfléchir en privé.")}</p>
@@ -208,12 +208,11 @@ export default function LearningPage() {
         )}
       </section>
 
-      <section className="bg-kizere-mint px-5 py-14">
+      <section className="bg-[#D1F4F2] px-5 py-14">
         <div className="mx-auto max-w-4xl">
           <h2 className="text-2xl font-extrabold text-kizere-forest">{t("Ukeneye ubufasha burenze aya masomo?","Need more support?","Besoin de plus de soutien ?")}</h2>
           <p className="mt-4 leading-7 text-gray-700">{t("Izi nyigisho zitanga amakuru rusange gusa. Ntizisuzuma indwara, ntizivura kandi ntizisimbura ubufasha bw'inzobere. Ushobora kureba amakuru y'ubufasha kuri E-Kizere HER, Help Map cyangwa Professional Support. Ku makuru y'ibigo, aho biherereye n'uburyo bwo kubigeraho, reba amakuru yemewe kuri buri gice.","These lessons provide general information, not diagnosis or treatment, and do not replace professional support. Explore HER, Help Map or Professional Support for further resources.","Ces leçons donnent des informations générales, sans diagnostic ni traitement, et ne remplacent pas un professionnel. Consultez HER, la carte ou le soutien professionnel.")}</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <a href="/her" className="rounded-xl bg-kizere-forest px-5 py-3 font-bold text-white">E-Kizere HER</a>
             <a href="/help-map" className="rounded-xl border border-kizere-forest bg-white px-5 py-3 font-bold text-kizere-forest">Help Map</a>
             <a href="/professional-support" className="rounded-xl border border-kizere-forest bg-white px-5 py-3 font-bold text-kizere-forest">Professional Support</a>
           </div>
@@ -221,7 +220,6 @@ export default function LearningPage() {
         </div>
       </section>
 
-      <footer className="bg-kizere-forest px-5 py-8 text-center text-sm text-white">© {new Date().getFullYear()} E-Kizere. {t("Icyizere gitangirira hano.","Hope starts here.","L’espoir commence ici.")}</footer>
     </main>
   );
 }

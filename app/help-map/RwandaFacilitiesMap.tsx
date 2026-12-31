@@ -145,9 +145,10 @@ export default function RwandaFacilitiesMap() {
       const matchesDistrict = !district || itemDistrict === selectedDistrict ||
         itemDistrict.includes(selectedDistrict) || (itemDistrict.length > 2 && selectedDistrict.includes(itemDistrict));
       const category = normalizeText(item.category || item.type || "");
+      const facilityTerms = normalizeText([item.name, item.category, item.type, ...(item.services || [])].join(" "));
       const matchesKind = facilityKind === "Byose" ||
         (facilityKind === "district-hospitals" && (category.includes("district hospital") || category.includes("ibitaro by akarere"))) ||
-        (facilityKind === "mental-health" && (category.includes("mental health") || category.includes("psychiatric") || category.includes("neuropsychiatric"))) ||
+        (facilityKind === "mental-health" && (facilityTerms.includes("mental health") || facilityTerms.includes("psychiatric") || facilityTerms.includes("neuropsychiatric"))) ||
         (facilityKind === "health-centres" && (category.includes("ikigo nderabuzima") || category.includes("health centre") || category.includes("health center")));
       const searchable = normalizeText([item.name, item.type, item.category, item.district, item.province, item.sector, item.cell].join(" "));
       return matchesDistrict && matchesKind && (!term || searchable.includes(term));
@@ -195,7 +196,8 @@ export default function RwandaFacilitiesMap() {
     const L = window.L;
     filtered.forEach((item) => {
       const category = normalizeText(item.category || item.type || "");
-      const specialist = category.includes("mental health") || category.includes("psychiatric") || category.includes("neuropsychiatric");
+      const facilityTerms = normalizeText([item.name, item.category, item.type, ...(item.services || [])].join(" "));
+      const specialist = facilityTerms.includes("mental health") || facilityTerms.includes("psychiatric") || facilityTerms.includes("neuropsychiatric");
       const districtHospital = category.includes("district hospital") || category.includes("ibitaro by akarere");
       const isSelected = selected?.id === item.id;
       const marker = L.circleMarker([item.latitude, item.longitude], {

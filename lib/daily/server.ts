@@ -11,7 +11,7 @@ function dailyHeaders() {
   };
 }
 
-export async function createPrivateDailyRoom(expiresAt: number) {
+export async function createPrivateDailyRoom(expiresAt: number, callType: "voice" | "video") {
   const response = await fetch(`${DAILY_API_BASE}/rooms`, {
     method: "POST",
     headers: dailyHeaders(),
@@ -20,6 +20,7 @@ export async function createPrivateDailyRoom(expiresAt: number) {
       properties: {
         exp: expiresAt,
         max_participants: 2,
+        enable_video: callType === "video",
         start_video_off: true,
         start_audio_off: false,
         enable_recording: false,

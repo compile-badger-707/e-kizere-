@@ -128,6 +128,7 @@ async function fetchLayer(config: LayerConfig) {
       id: `${config.id}-${String(p.OBJECTID ?? name)}`,
       name,
       type: rawType || category,
+      photoUrl: String(readAttribute(p, ["Photo_URL", "PhotoUrl", "Image_URL", "ImageUrl", "Facility_Photo", "Photo"]) || "").trim() || undefined,
       district: String(readAttribute(p, [
         "District", "District_Name", "DistrictName", "District Name", "DISTRICT",
         "ADM2_EN", "ADM2", "Admin2", "Admin_District", "District_1",

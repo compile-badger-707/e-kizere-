@@ -29,6 +29,9 @@ export default function SpecialistDashboard() {
   const [start, setStart] = useState("");
   const [end, setEnd] = useState("");
   const [error, setError] = useState("");
+  const [activeCallId, setActiveCallId] = useState("");
+  const callContainer = useRef<HTMLDivElement>(null);
+  const callFrame = useRef<DailyFrame | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true); setError("");

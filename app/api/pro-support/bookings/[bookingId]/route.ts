@@ -22,5 +22,6 @@ export async function GET(_request: NextRequest, context: { params: Promise<{ bo
     .select("status")
     .eq("booking_id", bookingId)
     .maybeSingle();
-  return NextResponse.json({ booking: data, callSession: session ?? null }, { headers: { "Cache-Control": "no-store" } });
+  const specialist = Array.isArray(data.support_specialists) ? data.support_specialists[0] : data.support_specialists;
+  return NextResponse.json({ booking: { ...data, support_specialists: specialist ?? null }, callSession: session ?? null }, { headers: { "Cache-Control": "no-store" } });
 }

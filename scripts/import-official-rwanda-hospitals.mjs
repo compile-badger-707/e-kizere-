@@ -117,16 +117,16 @@ const NISR_ALIASES = {
 };
 
 function norm(v) {
-  return String(v || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
+  return String(v || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 }
 function slug(v) {
-  return norm(v).replace(/\\s+/g, "-");
+  return norm(v).replace(/\s+/g, "-");
 }
 function env(name, fallback) {
   const value = process.env[name] || fallback;
   if (!value) throw new Error("Missing environment variable: " + name);
-  return value.replace(/\\/$/, "");
+  return value.replace(/\/$/, "");
 }
 function key(name, district, sector) {
   return [norm(name), norm(district), norm(sector)].join("|");

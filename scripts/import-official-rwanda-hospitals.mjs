@@ -78,9 +78,10 @@ async function main() {
   for (const [name,type,district,sector,cell] of hospitals) {
     const a=index.get([norm(name),norm(district),norm(sector)].join("|"));
     if(!a) { skipped.push(name+" — "+district+" / "+sector); continue; }
+    if (!a.objectid_1 && !a.objectid) { skipped.push(name+" — NISR record has no stable ID"); continue; }
     const lat=Number(a.latitude), lng=Number(a.longitude);
     if(lat < -2.9 || lat > -1.1 || lng < 28.7 || lng > 30.9) { skipped.push(name+" — coordinates outside Rwanda"); continue; }
-    rows.push({name,description:type+" — "+district+" District, Rwanda.",district,province:a.province||"",sector,cell,latitude:lat,longitude:lng,facility_type:type,ownership:"Public",services:[],description_rw:"",description_en:"",description_fr:"",source_name:"Rwanda Ministry of Health public hospital directory + NISR Health Establishments GIS",source_url:MOH_URL+" | "+NISR_URL,source_verified_at:new Date().toISOString(),facility_code:"NISR-HOSP-"+String(a.objectid_1 || a.objectid),is_verified:true,is_published:true});
+    rows.push({name,description:type+" — "+district+" District, Rwanda.",district,province:a.province||"",sector,cell,latitude:lat,longitude:lng,facility_type:type,services:[],description_rw:"",description_en:"",description_fr:"",source_name:"Rwanda Ministry of Health public hospital directory + NISR Health Establishments GIS",source_url:MOH_URL+" | "+NISR_URL,source_verified_at:new Date().toISOString(),facility_code:"NISR-HOSP-"+String(a.objectid_1 || a.objectid),is_verified:true,is_published:true});
   }
   console.log("NISR records: "+(payload.features||[]).length+"; exact MOH matches: "+rows.length+"; skipped: "+skipped.length);
   for(const row of rows) console.log("MATCH "+row.name+" | "+row.district+" | "+row.latitude+", "+row.longitude);

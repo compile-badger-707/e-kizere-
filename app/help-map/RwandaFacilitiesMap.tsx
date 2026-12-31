@@ -150,9 +150,17 @@ export default function RwandaFacilitiesMap() {
   }, [facilities, query, district, facilityKind]);
 
   useEffect(() => {
-    if (!mapReady || !district || filtered.length === 0 || !mapInstance.current || !window.L) return;
+    if (!mapReady || !district || !mapInstance.current || !window.L) return;
+    const selectedDistrict = normalizeText(district);
+    const districtFacilities = facilities.filter((item) => {
+      const itemDistrict = normalizeText(item.district || "");
+      return itemDistrict === selectedDistrict ||
+        itemDistrict.includes(selectedDistrict) ||
+        (itemDistrict.length > 2 && selectedDistrict.includes(itemDistrict));
+    });
+    if (districtFacilities.length === 0) return;
     const bounds = window.L.latLngBounds(
-      filtered.map((item) => [item.latitude, item.longitude])
+      districtFacilities.map((item) => [item.latitude, item.longitude])
     );
     if (bounds.isValid()) {
       mapInstance.current.flyToBounds(bounds, {
@@ -161,7 +169,7 @@ export default function RwandaFacilitiesMap() {
         maxZoom: 12,
       });
     }
-  }, [district, filtered, mapReady]);
+  }, [district, facilities, mapReady]);
 
   const suggestions = useMemo(() => query.trim() ? filtered.slice(0, 7) : [], [filtered, query]);
 

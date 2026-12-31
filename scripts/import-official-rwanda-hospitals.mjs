@@ -63,8 +63,8 @@ const hospitals = [
 ["Mibilizi District Hospital","District Hospital","Rusizi","Gashongo","Karemereye"],
 ["Murunda District Hospital","District Hospital","Rutsiro","Murunda","Mburamazi"]
 ];
-function norm(v) { return String(v || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim(); }
-function env(name, fallback) { const v = process.env[name] || fallback; if (!v) throw new Error("Missing environment variable: " + name); return v.replace(/\\/$/,""); }
+function norm(v) { return String(v || "").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim(); }
+function env(name, fallback) { const v = process.env[name] || fallback; if (!v) throw new Error("Missing environment variable: " + name); return v.replace(/\/$/,""); }
 async function main() {
   const apply = process.argv.includes("--apply");
   const base = env("NEXT_PUBLIC_SUPABASE_URL", process.env.SUPABASE_URL);

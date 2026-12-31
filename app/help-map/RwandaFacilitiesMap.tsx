@@ -24,6 +24,23 @@ function normalizeText(value: string) {
     .replace(/\bdistrict\b/g, "").replace(/\bakarere\b/g, "").replace(/\bof\b/g, "").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
 }
 
+function facilityDescription(item: Facility, lang: string) {
+  const category = normalizeText(item.category || item.type || "");
+  if (category.includes("mental health")) {
+    return lang === "en" ? "Mental health support facility. Contact the facility to confirm available services."
+      : lang === "fr" ? "Établissement de soutien en santé mentale. Contactez-le pour confirmer les services disponibles."
+      : "Ikigo gitanga ubufasha bujyanye n'ubuzima bwo mu mutwe. Hamagara wemeze serivisi zihari.";
+  }
+  if (category.includes("hospital") || category.includes("ibitaro")) {
+    return lang === "en" ? "Hospital serving this area. Contact the hospital to confirm departments and opening hours."
+      : lang === "fr" ? "Hôpital desservant cette zone. Contactez-le pour confirmer les services et les horaires."
+      : "Ibitaro bitanga ubuvuzi muri aka karere. Hamagara wemeze serivisi n'amasaha.";
+  }
+  return lang === "en" ? "Registered health facility in this area. Contact the facility to confirm available services."
+    : lang === "fr" ? "Établissement de santé enregistré dans cette zone. Contactez-le pour confirmer les services disponibles."
+    : "Ikigo cy'ubuzima kiri muri aka karere. Hamagara wemeze serivisi zitangwa.";
+}
+
 export default function RwandaFacilitiesMap() {
   const { lang } = useLanguage();
   const t = (rw: string, en: string, fr: string) => lang === "en" ? en : lang === "fr" ? fr : rw;
@@ -260,7 +277,7 @@ export default function RwandaFacilitiesMap() {
                     <p className="text-xs font-bold uppercase tracking-wide text-[#2A9D8F]">{item.category}</p>
                     <h4 className="mt-1 text-lg font-black text-[#264653]">{item.name}</h4>
                     <p className="mt-1 text-xs text-[#60777D]">{item.sector || ""} · {item.district} · {item.province}</p>
-                    <p className="mt-3 text-sm leading-6 text-[#45656B]">{item.mentalHealthStatus || item.type}</p>
+                    <p className="mt-3 text-sm leading-6 text-[#45656B]">{facilityDescription(item, lang)}</p>
                     <button type="button" onClick={() => focusFacility(item)} className="mt-4 border border-[#2A9D8F] px-4 py-2 text-sm font-bold text-[#264653] hover:bg-[#D1F4F2]">
                       {t("Reba aho giherereye", "View location", "Voir l’emplacement")}
                     </button>

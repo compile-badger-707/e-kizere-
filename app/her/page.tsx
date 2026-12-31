@@ -139,7 +139,7 @@ export default function HerPage() {
 
   if (accessStatus !== "allowed") {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-gradient-to-br from-[#264653] via-[#1d3d49] to-[#172c3b] px-5 py-12 text-white">
+      <main className="flex min-h-screen items-center justify-center bg-[#264653] px-5 py-12 text-white">
         <section className="w-full max-w-xl rounded-[2rem] border border-[#74D3CE]/30 bg-white p-8 text-center text-[#264653] shadow-2xl md:p-12" aria-labelledby="her-access-title">
           <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-[#D1F4F2] text-3xl" aria-hidden="true">💜</div>
           <p className="mt-6 text-xs font-black uppercase tracking-[.22em] text-[#2A9D8F]">E-Kizere HER · Women &amp; Girls Only</p>
@@ -226,7 +226,7 @@ export default function HerPage() {
           {filteredResources.map((resource) => {
             const isOpen = openId === resource.id;
             return (
-              <article key={resource.id} className="kizere-card overflow-hidden rounded-2xl border border-kizere-mint/80 bg-white shadow-sm transition duration-300 hover:-translate-y-0.5 hover:shadow-sm">
+              <article key={resource.id} className="kizere-card overflow-hidden rounded-2xl border border-kizere-mint/80 bg-white shadow-sm transition duration-300 hover:border-[#2A9D8F]">
                 <button
                   type="button"
                   onClick={() => setOpenId(isOpen ? null : resource.id)}

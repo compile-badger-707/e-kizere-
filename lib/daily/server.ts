@@ -21,7 +21,9 @@ export async function createPrivateDailyRoom(expiresAt: number, callType: "voice
         exp: expiresAt,
         eject_at_room_exp: true,
         max_participants: 2,
-        enable_video: callType === "video",
+        permissions: {
+          canSend: callType === "voice" ? ["audio"] : ["audio", "video"],
+        },
         start_video_off: true,
         start_audio_off: false,
         enable_recording: false,

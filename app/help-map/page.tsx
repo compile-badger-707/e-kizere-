@@ -40,7 +40,6 @@ export default function HelpMapPage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#ikarita" className="inline-flex items-center bg-[#74D3CE] px-5 py-3.5 font-bold text-[#264653] transition hover:bg-white">{t("Shakisha ku ikarita", "Explore the map", "Explorer la carte")} <span className="ml-2">↓</span></a>
             </div>
-            <p className="mt-5 text-xs font-medium leading-5 text-[#D1F4F2]/80">{t("Ikarita ikoresha amakuru y'ibigo by'ubuzima n'amasoko ya Leta; hamagara ikigo mbere yo kugisura wemeze serivisi zihari.", "The map uses health-facility and government data. Contact a facility before visiting to confirm available services.", "La carte utilise les données des établissements de santé et des sources gouvernementales. Contactez l’établissement avant votre visite pour confirmer les services disponibles.")}</p>
           </div>
           <div className="overflow-hidden border border-white/20">
             <img src="/images/services/help-map.jpg" alt={t("Umujyi wa Kigali mu Rwanda", "Kigali city in Rwanda", "La ville de Kigali au Rwanda")} className="h-[220px] w-full object-cover sm:h-[260px] lg:h-[300px]" />
@@ -89,9 +88,6 @@ export default function HelpMapPage() {
           </section>
         </details>
 
-        <div className="mt-9 border-l-4 border-[#2A9D8F] bg-white p-5 text-sm leading-6 text-gray-600">
-          <strong className="text-[#264653]">{t("Icyitonderwa:", "Important:", "Remarque :")}</strong> {t("Amakuru y'ibigo ashobora guhinduka. Hamagara ikigo mbere yo kujyayo kugira ngo wemeze aho giherereye, amasaha n'ubwoko bwa serivisi gitanga. Kugaragara ku ikarita ntibivuze ko ikigo gifitanye ubufatanye na E-Kizere.", "Facility information may change. Contact each facility before visiting to confirm its location, hours and services. Appearing on the map does not mean the facility partners with E-Kizere.", "Les informations sur les établissements peuvent changer. Contactez chaque établissement avant votre visite pour confirmer son emplacement, ses horaires et ses services. Sa présence sur la carte ne signifie pas qu’il est partenaire d’E-Kizere.")}
-        </div>
       </section>
     </main>
   );

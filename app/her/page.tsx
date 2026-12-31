@@ -167,7 +167,7 @@ export default function HerPage() {
     <main className="min-h-screen overflow-hidden bg-kizere-cream">
 
 
-      <section className="relative overflow-hidden bg-gradient-to-br from-kizere-cream via-kizere-mint to-white px-5 py-16 md:py-24">
+      <section className="relative overflow-hidden bg-[#F5FFFE] px-5 py-16 md:py-24">
         <div className="mx-auto grid max-w-6xl animate-kizere-in gap-10 md:grid-cols-2 md:items-center">
           <div>
             <span className="inline-flex rounded-full bg-white px-4 py-2 text-sm font-bold text-kizere-green">{t("E-Kizere HER · Inkingi ya kabiri","E-Kizere HER · Pillar two","E-Kizere HER · Deuxième pilier")}</span>
@@ -226,7 +226,7 @@ export default function HerPage() {
           {filteredResources.map((resource) => {
             const isOpen = openId === resource.id;
             return (
-              <article key={resource.id} className="kizere-card overflow-hidden rounded-2xl border border-kizere-mint/80 bg-white shadow-sm transition duration-300 hover:-translate-y-0.5 hover:shadow-lg">
+              <article key={resource.id} className="kizere-card overflow-hidden rounded-2xl border border-kizere-mint/80 bg-white shadow-sm transition duration-300 hover:-translate-y-0.5 hover:shadow-sm">
                 <button
                   type="button"
                   onClick={() => setOpenId(isOpen ? null : resource.id)}
@@ -270,7 +270,7 @@ export default function HerPage() {
             <p className="mt-4 leading-7 text-gray-600">{t("Ntugomba gusobanura ibyakubayeho byose icyarimwe. Ushobora gutangira n'intambwe nto, wihitiyemo umuntu wizeye n'igihe cyakubera gitekanye.","You do not need to explain everything at once. Start with a small step, choosing someone you trust and a safe time.","Vous n’avez pas à tout expliquer d’un coup. Commencez par un petit pas, avec une personne de confiance et au moment qui vous semble sûr.")}</p>
           </div>
 
-          <div className="mt-7 rounded-3xl border border-kizere-mint bg-white p-6 shadow-sm md:p-8">
+          <div className="mt-7 rounded-xl border border-kizere-mint bg-white p-6 shadow-sm md:p-8">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <span className="text-2xl" aria-hidden="true">🤍</span>
             </div>
@@ -349,7 +349,7 @@ export default function HerPage() {
       </section>
 
       <section className="bg-white px-5 py-14">
-        <div className="mx-auto max-w-5xl rounded-3xl border border-kizere-mint bg-kizere-cream p-7 md:p-10">
+        <div className="mx-auto max-w-5xl rounded-xl border border-kizere-mint bg-kizere-cream p-7 md:p-10">
           <h2 className="text-2xl font-extrabold text-kizere-forest">{t("Umutekano wawe ni ingenzi","Your safety matters","Votre sécurité compte")}</h2>
           <ul className="mt-5 list-disc space-y-3 pl-5 leading-7 text-gray-700">
             <li>{t("Ntugasangize amakuru akuranga, aho uba cyangwa ijambo ry'ibanga ku mugaragaro.","Do not publicly share identifying details, your address or passwords.","Ne partagez pas publiquement votre identité, votre adresse ou vos mots de passe.")}</li>

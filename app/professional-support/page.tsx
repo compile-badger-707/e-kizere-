@@ -51,10 +51,10 @@ export default function ProfessionalSupportPage() {
         </div>
         <div className="mt-7 border border-[#74D3CE] bg-[#D1F4F2] p-6 md:flex md:items-center md:justify-between md:gap-6">
           <div>
-            <h2 className="text-xl font-black text-[#264653]">{t("Gerageza uburyo bwo gufata gahunda", "Explore the appointment demo", "Découvrir la démonstration de rendez-vous")}</h2>
-            <p className="mt-2 text-sm leading-6 text-[#45656B]">{t("Reba uko guhitamo inzobere, igihe n'uburyo bwo kuganira byakora. Iyi ni demo gusa.", "Preview specialist selection, scheduling and the call journey. This is a demo only.", "Découvrez le choix du spécialiste, du créneau et le parcours d’appel. Ceci est une démonstration uniquement.")}</p>
+            <h2 className="text-xl font-black text-[#264653]">{t("Vugana n'inzobere", "Talk to a specialist", "Parler à un spécialiste")}</h2>
+            <p className="mt-2 text-sm leading-6 text-[#45656B]">{t("Hitamo inzobere yemejwe, ufate igihe kiboneka, hanyuma muganire mu ijwi cyangwa kuri video nyuma yo kwemeza gahunda.", "Choose a verified specialist, book an available time, then talk by voice or video after the specialist accepts.", "Choisissez un spécialiste vérifié, réservez un créneau disponible, puis échangez par audio ou vidéo après son acceptation.")}</p>
           </div>
-          <Link href="/professional-support/demo" className="mt-4 inline-flex shrink-0 bg-[#264653] px-5 py-3 font-bold text-white hover:bg-[#2A9D8F] md:mt-0">{t("Fungura demo →", "Open demo →", "Ouvrir la démo →")}</Link>
+          <Link href="/professional-support/appointments" className="mt-4 inline-flex shrink-0 bg-[#264653] px-5 py-3 font-bold text-white hover:bg-[#2A9D8F] md:mt-0">{t("Fata gahunda →", "Book an appointment →", "Prendre rendez-vous →")}</Link>
         </div>
         <div className="mt-7 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {organizations.map((item, index) => (

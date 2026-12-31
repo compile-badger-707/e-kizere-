@@ -10,15 +10,12 @@ type Facility = {
 
 declare global { interface Window { L?: any; } }
 
-const districts = [
-  "Bugesera","Burera","Gakenke","Gasabo","Gatsibo","Gicumbi","Gisagara","Huye","Kamonyi","Karongi",
-  "Kayonza","Kicukiro","Kirehe","Muhanga","Musanze","Ngoma","Ngororero","Nyabihu","Nyagatare",
-  "Nyamagabe","Nyamasheke","Nyanza","Nyarugenge","Nyaruguru","Rubavu","Ruhango","Rulindo","Rusizi","Rutsiro","Rwamagana"
-];
+// Initial verified rollout is intentionally limited to these three districts.
+const districts = ["Gasabo", "Bugesera", "Huye"];
 
 function normalizeText(value: string) {
   return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase()
-    .replace(/\bdistrict\b/g, "").replace(/\bakarere ka\b/g, "").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+    .replace(/\bdistrict\b/g, "").replace(/\bakarere\b/g, "").replace(/\bof\b/g, "").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
 }
 
 export default function RwandaFacilitiesMap() {
@@ -27,9 +24,6 @@ export default function RwandaFacilitiesMap() {
   const mapElement = useRef<HTMLDivElement>(null);
   const mapInstance = useRef<any>(null);
   const markersLayer = useRef<any>(null);
-  const streetLayer = useRef<any>(null);
-  const satelliteLayer = useRef<any>(null);
-  const layerControl = useRef<any>(null);
   const markerRefs = useRef<Map<string, any>>(new Map());
   const [facilities, setFacilities] = useState<Facility[]>([]);
   const [query, setQuery] = useState("");
@@ -90,16 +84,7 @@ export default function RwandaFacilitiesMap() {
       const satellite = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
         attribution: "Tiles &copy; Esri — Source: Esri, Maxar, Earthstar Geographics", maxZoom: 19,
       });
-      const street = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
-        attribution: "Tiles &copy; Esri — Sources: Esri, HERE, Garmin, USGS, Intermap, INCREMENT P, NRCAN, Esri Japan, METI, and the GIS User Community",
-        maxZoom: 19,
-        updateWhenIdle: true,
-        updateWhenZooming: false,
-        keepBuffer: 2,
-      });
-      streetLayer.current = street;
-      satelliteLayer.current = satellite;
-      street.addTo(map);
+      satellite.addTo(map);
       L.control.scale({ metric: true, imperial: false, position: "bottomleft" }).addTo(map);
       mapInstance.current = map;
       markersLayer.current = L.layerGroup().addTo(map);
@@ -123,15 +108,6 @@ export default function RwandaFacilitiesMap() {
     return () => { cancelled = true; };
   }, []);
 
-
-  useEffect(() => {
-    if (!mapReady || !window.L || !mapInstance.current || !streetLayer.current || !satelliteLayer.current) return;
-    layerControl.current?.remove();
-    layerControl.current = window.L.control.layers({
-      [t("Ikarita isanzwe", "Street map", "Carte routière")]: streetLayer.current,
-      [t("Ifoto yo mu kirere", "Satellite imagery", "Vue satellite")]: satelliteLayer.current,
-    }, undefined, { position: "topright" }).addTo(mapInstance.current);
-  }, [lang, mapReady]);
 
   const filtered = useMemo(() => {
     const term = normalizeText(query);

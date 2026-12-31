@@ -98,10 +98,6 @@ export default function HomePage() {
               className="aspect-[4/3] w-full border border-[#74D3CE] object-cover"
               fetchPriority="high"
             />
-            <div className="mt-5 border-l-4 border-[#74D3CE] pl-4">
-              <p className="text-sm font-extrabold text-[#F5FFFE]">{c.photoLabel}</p>
-              <p className="mt-2 text-sm leading-7 text-[#D1F4F2]">{c.photoText}</p>
-            </div>
           </div>
         </div>
       </section>
@@ -114,7 +110,6 @@ export default function HomePage() {
               <h2 className="mt-3 max-w-2xl text-3xl font-black leading-tight tracking-tight sm:text-4xl">{c.servicesTitle}</h2>
               <p className="mt-3 max-w-2xl leading-7 text-[#60777D]">{c.servicesIntro}</p>
             </div>
-            <span className="text-sm font-bold text-[#527078]">{String(pillars.filter((item) => item.href !== "/her" || accountGender === "female" || accountGender === "anonymous").length).padStart(2, "0")} / E-Kizere</span>
           </div>
           <div className="grid grid-cols-1 gap-x-7 gap-y-10 sm:grid-cols-6 xl:gap-x-8 xl:gap-y-12 sm:[&>a]:col-span-2 sm:[&>a:nth-child(4):nth-last-child(2)]:col-start-2 sm:[&>a:nth-child(5):last-child]:col-start-4">
             {pillars.filter((item) => item.href !== "/her" || accountGender === "female" || accountGender === "anonymous").map((item) => (
@@ -144,16 +139,14 @@ export default function HomePage() {
       <section className="bg-white px-5 py-20 sm:px-8 lg:py-24">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-4xl">
-              <p className="text-xs font-black uppercase tracking-[.2em] text-[#2A9D8F]">{c.aboutEyebrow}</p>
-              <h2 className="mt-4 max-w-xl text-3xl font-black leading-tight tracking-tight sm:text-4xl">{c.aboutTitle}</h2>
-              <p className="mt-5 max-w-2xl text-base leading-8 text-[#45656B]">{c.aboutText}</p>
-              <Link href="/privacy" className="mt-7 inline-flex items-center gap-2 border-b-2 border-[#2A9D8F] pb-2 text-sm font-extrabold text-[#2A9D8F] transition-colors hover:text-[#264653]">{lang==="rw"?"Soma ibijyanye n'ibanga":lang==="fr"?"Lire notre politique de confidentialité":"Read our privacy approach"} →</Link>
-            </div>
+            <p className="text-sm font-black uppercase tracking-[.16em] text-[#2A9D8F]">{c.aboutEyebrow}</p>
+            <h2 className="mt-4 max-w-2xl text-3xl font-black leading-tight tracking-tight sm:text-4xl">{c.aboutTitle}</h2>
+            <p className="mt-5 max-w-3xl text-base leading-8 text-[#45656B]">{c.aboutText}</p>
+            <Link href="/privacy" className="mt-7 inline-flex items-center gap-2 border-b-2 border-[#2A9D8F] pb-2 text-sm font-extrabold text-[#2A9D8F] transition-colors hover:text-[#264653]">{lang==="rw"?"Soma ibijyanye n'ibanga":lang==="fr"?"Lire notre politique de confidentialité":"Read our privacy approach"} →</Link>
           </div>
           <div className="mt-12 grid border-y border-[#D1F4F2] sm:grid-cols-3">
             {c.values.map(([n,title,body])=><article key={n} className="border-b border-[#D1F4F2] px-5 py-7 last:border-b-0 sm:border-b-0 sm:border-r sm:px-7 sm:last:border-r-0">
-              <span className="text-xs font-black tracking-widest text-[#2A9D8F]">{n}</span>
-              <h3 className="mt-3 text-lg font-black text-[#264653]">{title}</h3>
+              <h3 className="text-lg font-black text-[#264653]">{title}</h3>
               <p className="mt-2 text-base leading-7 text-[#45656B]">{body}</p>
             </article>)}
           </div>

@@ -9,6 +9,10 @@ export async function POST(_request: Request, context: { params: Promise<{ booki
   const { bookingId } = await context.params;
   if (!/^[0-9a-f-]{36}$/i.test(bookingId)) return NextResponse.json({ error: "Invalid booking." }, { status: 400 });
 
+  if (!process.env.DAILY_API_KEY) {
+    return NextResponse.json({ error: "Professional Support calling is not configured yet." }, { status: 503 });
+  }
+
   const userClient = await createClient();
   const { data: auth } = await userClient.auth.getUser();
   if (!auth.user) return NextResponse.json({ error: "Sign in required." }, { status: 401 });
@@ -46,6 +50,13 @@ export async function POST(_request: Request, context: { params: Promise<{ booki
     return NextResponse.json({ accepted: true });
   } catch (error) {
     console.error("Professional Support call room provisioning failed:", error);
-    return NextResponse.json({ error: "The booking was accepted, but the private call room could not be prepared. Please contact E-Kizere support." }, { status: 503 });
+    try {
+      const admin = createAdminClient();
+      await admin.from("support_bookings").update({ status: "pending", updated_at: new Date().toISOString() })
+        .eq("id", bookingId).eq("status", "accepted");
+    } catch (rollbackError) {
+      console.error("Could not restore pending booking after Daily failure:", rollbackError);
+    }
+    return NextResponse.json({ error: "The private call room could not be prepared. The appointment remains pending; please retry." }, { status: 503 });
   }
 }

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useLanguage } from "@/components/Language";
+import { useLanguage } from "../../components/Language";
 
 type Step = 1 | 2 | 3 | 4 | 5 | 6;
 type CallType = "voice" | "video";

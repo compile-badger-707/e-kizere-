@@ -54,6 +54,7 @@ export async function POST(_request: Request, context: { params: Promise<{ booki
       expiresAt,
       isOwner: isSpecialist,
     });
+    await admin.from("call_sessions").update({ status: "active" }).eq("booking_id", bookingId);
     return NextResponse.json({
       roomUrl: session.daily_room_url,
       token,

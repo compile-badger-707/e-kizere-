@@ -15,7 +15,7 @@ export async function POST(_request: Request, context: { params: Promise<{ booki
 
   const { data: booking, error } = await supabase
     .from("support_bookings")
-    .select("id,member_id,specialist_id,status,scheduled_end,support_specialists(profile_id,display_name)")
+    .select("id,member_id,specialist_id,status,scheduled_start,scheduled_end,support_specialists(profile_id,display_name)")
     .eq("id", bookingId)
     .maybeSingle();
   if (error || !booking || booking.status !== "accepted") {
@@ -24,6 +24,14 @@ export async function POST(_request: Request, context: { params: Promise<{ booki
 
   const specialist = Array.isArray(booking.support_specialists)
     ? booking.support_specialists[0] : booking.support_specialists;
+  const scheduledStart = new Date(booking.scheduled_start).getTime();
+  const scheduledEnd = new Date(booking.scheduled_end).getTime();
+  if (Date.now() < scheduledStart - 15 * 60 * 1000) {
+    return NextResponse.json({ error: "The waiting room opens 15 minutes before the appointment." }, { status: 403 });
+  }
+  if (Date.now() > scheduledEnd + 60 * 60 * 1000) {
+    return NextResponse.json({ error: "This appointment has expired." }, { status: 410 });
+  }
   const isSpecialist = specialist?.profile_id === auth.user.id;
   const isMember = booking.member_id === auth.user.id;
   if (!isSpecialist && !isMember) return NextResponse.json({ error: "You are not a participant in this call." }, { status: 403 });

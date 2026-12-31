@@ -133,7 +133,15 @@ export default function RwandaFacilitiesMap() {
         document.body.appendChild(script);
       }
     }
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+      if (mapInstance.current) {
+        mapInstance.current.remove();
+        mapInstance.current = null;
+        markersLayer.current = null;
+        markerRefs.current.clear();
+      }
+    };
   }, []);
 
 
@@ -150,7 +158,7 @@ export default function RwandaFacilitiesMap() {
         (facilityKind === "district-hospitals" && (category.includes("district hospital") || category.includes("ibitaro by akarere"))) ||
         (facilityKind === "mental-health" && (facilityTerms.includes("mental health") || facilityTerms.includes("psychiatric") || facilityTerms.includes("neuropsychiatric"))) ||
         (facilityKind === "health-centres" && (category.includes("ikigo nderabuzima") || category.includes("health centre") || category.includes("health center")));
-      const searchable = normalizeText([item.name, item.type, item.category, item.district, item.province, item.sector, item.cell].join(" "));
+      const searchable = normalizeText([item.name, item.type, item.category, item.district, item.province, item.sector, item.cell, ...(item.services || [])].join(" "));
       return matchesDistrict && matchesKind && (!term || searchable.includes(term));
     });
   }, [facilities, query, district, facilityKind]);
@@ -303,7 +311,9 @@ export default function RwandaFacilitiesMap() {
           <h3 className="mb-4 text-xl font-black text-[#264653]">
             {district ? t("Ibigo byo mu karere ka ", "Facilities in ", "Établissements dans le district de ") + district : t("Ibigo by'ubuzima", "Health facilities", "Établissements de santé")}
           </h3>
-          {loading ? <p className="text-sm text-[#45656B]">{t("Turimo kuzana amakuru...", "Loading facilities...", "Chargement des établissements...")}</p> : (
+          {loading ? <p className="text-sm text-[#45656B]">{t("Turimo kuzana amakuru...", "Loading facilities...", "Chargement des établissements...")}</p> : filtered.length === 0 ? (
+            <p className="border border-[#D1F4F2] bg-[#F5FFFE] p-5 text-sm leading-6 text-[#45656B]">{facilities.length === 0 ? t("Nta bigo birashyirwa ku ikarita. Turimo gutegura urutonde rw’ibigo rwemejwe n’amakuru y’aho biherereye.", "No facilities have been added to the map yet. The verified facility list and locations are being prepared.", "Aucun établissement n’a encore été ajouté à la carte. La liste vérifiée et les emplacements sont en préparation.") : t("Nta kigo gihuye n'ibyo washakishije. Gerageza guhindura izina, akarere cyangwa ubwoko bw'ikigo.", "No facilities match your search. Try a different name, district or facility type.", "Aucun établissement ne correspond à votre recherche. Essayez un autre nom, district ou type.")}</p>
+          ) : (
             <div className="grid max-h-[720px] gap-4 overflow-y-auto pr-1 sm:grid-cols-2 xl:grid-cols-3">
               {filtered.map((item) => (
                 <article key={item.id} className="overflow-hidden border border-[#D1F4F2] bg-white">

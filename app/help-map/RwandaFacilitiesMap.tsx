@@ -39,6 +39,7 @@ type LeafletMarker = {
   on(event: string, handler: () => void): LeafletMarker;
   bindTooltip(content: string, options?: { direction?: string; offset?: [number, number] }): LeafletMarker;
   addTo(layer: LeafletLayerGroup): LeafletMarker;
+  bindPopup(content: HTMLElement, options?: Record<string, unknown>): LeafletMarker;
   openPopup(): void;
 };
 type LeafletNamespace = {

@@ -109,11 +109,10 @@ export async function GET() {
       longitude,
       category: classify(type, services),
       mentalHealthStatus: services.length ? services.join(" · ") : "Baza ikigo wemeze serivisi zihari.",
-      source: item.source_name ?? "E-Kizere verified facility",
+      source: item.source_name ?? "E-Kizere database",
       sourceUrl: item.source_url ?? "",
       sourceVerifiedAt: item.source_verified_at,
       facilityCode: item.facility_code ?? "",
-      curated: true,
     }];
   });
 

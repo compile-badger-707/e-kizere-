@@ -80,6 +80,7 @@ export default function RwandaFacilitiesMap() {
   const [facilityKind, setFacilityKind] = useState("Byose");
   const [selected, setSelected] = useState<Facility | null>(null);
   const [loading, setLoading] = useState(true);
+  const [reloadKey, setReloadKey] = useState(0);
   const [mapReady, setMapReady] = useState(false);
   const [error, setError] = useState("");
   const [warning, setWarning] = useState("");
@@ -98,7 +99,7 @@ export default function RwandaFacilitiesMap() {
 
   useEffect(() => {
     let cancelled = false;
-    fetch("/api/health-facilities")
+    fetch("/api/health-facilities", { cache: "no-store" })
       .then(async (response) => {
         let data: FacilityApiResponse;
         try {
@@ -119,7 +120,7 @@ export default function RwandaFacilitiesMap() {
       })
       .finally(() => { if (!cancelled) setLoading(false); });
     return () => { cancelled = true; };
-  }, []);
+  }, [reloadKey]);
 
   useEffect(() => {
     if (!mapElement.current) return;
@@ -301,7 +302,7 @@ export default function RwandaFacilitiesMap() {
           )}
         </p>
       )}
-      {error && <p role="alert" className="mt-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-950">{error}</p>}
+      {error && <div role="alert" className="mt-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-950">{error} <button type="button" onClick={() => setReloadKey((value) => value + 1)} className="ml-3 rounded-lg border border-amber-800 px-3 py-2 font-bold">{t("Ongera ugerageze","Try again","Réessayer")}</button></div>}
       {warning && !error && <p role="status" className="mt-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950">{warning} {t("Amakuru aboneka aracyagaragara ku ikarita.","Available facility data is still shown on the map.","Les données disponibles restent visibles sur la carte.")}</p>}
       <div className="kizere-photo mt-4 overflow-hidden rounded-2xl border border-[#D1F4F2] bg-white shadow-xl shadow-[#264653]/10">
         <div className="flex flex-wrap items-center justify-between gap-2 bg-[#264653] px-4 py-3 text-sm font-bold text-white">

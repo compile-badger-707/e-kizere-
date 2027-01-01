@@ -121,8 +121,13 @@ export default function RwandaFacilitiesMap() {
         updateWhenZooming: false,
         keepBuffer: 2,
       });
-      street.addTo(map);
-      L.control.layers({ "Ikarita isanzwe": street, "Ifoto yo mu kirere": satellite }, undefined, { position: "topright" }).addTo(map);
+      // Start with aerial imagery so users get a real-world overview of Rwanda.
+      satellite.addTo(map);
+      L.control.layers(
+        { "Ifoto yo mu kirere": satellite, "Ikarita isanzwe": street },
+        undefined,
+        { position: "topright", collapsed: false }
+      ).addTo(map);
       L.control.scale({ metric: true, imperial: false, position: "bottomleft" }).addTo(map);
       mapInstance.current = map;
       markersLayer.current = L.layerGroup().addTo(map);

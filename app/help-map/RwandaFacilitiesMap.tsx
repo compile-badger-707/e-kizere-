@@ -101,6 +101,8 @@ export default function RwandaFacilitiesMap() {
 
   useEffect(() => {
     let cancelled = false;
+    setLoading(true);
+    setError("");
     fetch("/api/health-facilities", { cache: "no-store" })
       .then(async (response) => {
         let data: FacilityApiResponse;

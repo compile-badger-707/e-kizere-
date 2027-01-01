@@ -230,8 +230,21 @@ export default function RwandaFacilitiesMap() {
         fillColor: isSelected ? "#F4A261" : specialist ? "#E07A5F" : districtHospital ? "#2A9D8F" : "#74D3CE",
         fillOpacity: 0.96,
       });
-      marker.on("click", () => setSelected(item));
+      marker.on("click", () => {
+        setSelected(item);
+        setShowDetails(false);
+      });
       marker.bindTooltip(item.name, { direction: "top", offset: [0, -8] });
+      const popup = document.createElement("div");
+      popup.className = "min-w-40";
+      const popupTitle = document.createElement("strong");
+      popupTitle.className = "block text-sm";
+      popupTitle.textContent = item.name;
+      const popupMeta = document.createElement("span");
+      popupMeta.className = "mt-1 block text-xs text-slate-600";
+      popupMeta.textContent = [item.district, item.category].filter(Boolean).join(" · ");
+      popup.append(popupTitle, popupMeta);
+      marker.bindPopup(popup, { closeButton: true, autoPan: true });
       marker.addTo(layer);
       markerRefs.current.set(item.id, marker);
     });

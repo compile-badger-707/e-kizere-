@@ -58,7 +58,7 @@ export default function RwandaFacilitiesMap() {
   const [mapReady, setMapReady] = useState(false);
   const [error, setError] = useState("");
   const [warning, setWarning] = useState("");
-  const [coordinatesCopied, setCoordinatesCopied] = useState(false);
+  
   const [showDetails, setShowDetails] = useState(false);
 
   const selectedPanel = useRef<HTMLElement>(null);
@@ -158,7 +158,11 @@ export default function RwandaFacilitiesMap() {
         (facilityKind === "Ibitaro by'Akarere" && category.includes("ibitaro by akarere")) ||
         (facilityKind === "Ibigo bifite serivisi za mental health" && category.includes("mental health")) ||
         (facilityKind === "Ibigo nderabuzima" && (category.includes("ikigo nderabuzima") || category.includes("health centre") || category.includes("health center")));
-      const searchable = normalizeText([item.name, item.type, item.category, item.district, item.province, item.sector, item.cell].join(" "));
+      const searchable = normalizeText([
+        item.name, item.type, item.category, item.district, item.province,
+        item.sector, item.cell, item.address, ...(item.services ?? []),
+        item.description, item.description_rw, item.description_en, item.description_fr,
+      ].join(" "));
       return matchesDistrict && matchesKind && (!term || searchable.includes(term));
     });
   }, [facilities, query, district, facilityKind]);
@@ -302,7 +306,7 @@ export default function RwandaFacilitiesMap() {
       {!loading && !error && !filtered.length && (query.trim() || district !== "Akarere kose" || facilityKind !== "Byose") && (
         <p className="mt-4 rounded-xl bg-[#F5FFFE] p-4 text-center text-sm text-gray-600">{t("Nta kigo gihuye n'ibyo wahisemo. Gerageza izina cyangwa uhitemo akarere kose.","No matching facility. Try another name or select all districts.","Aucun établissement correspondant. Essayez un autre nom ou sélectionnez tous les districts.")}</p>
       )}
-      <p className="mt-4 text-xs leading-5 text-gray-500">Amakuru y'ibigo akomoka kuri Rwanda Health Facilities GIS / Ministry of Health. Registry itanga ahantu n'ibyiciro by'ibigo, ariko ntitanga buri gihe amafoto, nimero za telefoni cyangwa serivisi zose. Hamagara ikigo cyangwa ubuyobozi bw'ubuzima mbere yo kugisura.</p>
+      <p className="mt-4 text-xs leading-5 text-gray-500">{t("Amakuru agaragara hano ava muri database ya E-Kizere. Hagaragara gusa ibigo byagenzuwe kandi byatangajwe. Hamagara ikigo wemeze ko serivisi zikiboneka mbere yo kugisura.", "Information shown here comes from the E-Kizere database. Only verified and published facilities are displayed. Contact a facility to confirm services before visiting.", "Les informations affichées proviennent de la base de données E-Kizere. Seuls les établissements vérifiés et publiés sont affichés. Contactez l’établissement pour confirmer les services avant de vous déplacer.")}</p>
     </div>
   );
 }

@@ -7,25 +7,25 @@ export const revalidate = 0;
 type FacilityRow = {
   id: string;
   name: string;
-  description: string | null;
+  description?: string | null;
   district: string;
-  address: string | null;
+  address?: string | null;
   latitude: number | null;
   longitude: number | null;
-  phone: string | null;
-  website: string | null;
-  province: string | null;
-  sector: string | null;
-  cell: string | null;
-  facility_type: string | null;
-  services: string[] | null;
-  description_rw: string | null;
-  description_en: string | null;
-  description_fr: string | null;
-  source_name: string | null;
-  source_url: string | null;
-  source_verified_at: string | null;
-  facility_code: string | null;
+  phone?: string | null;
+  website?: string | null;
+  province?: string | null;
+  sector?: string | null;
+  cell?: string | null;
+  facility_type?: string | null;
+  services?: string[] | null;
+  description_rw?: string | null;
+  description_en?: string | null;
+  description_fr?: string | null;
+  source_name?: string | null;
+  source_url?: string | null;
+  source_verified_at?: string | null;
+  facility_code?: string | null;
 };
 
 function validCoordinates(latitude: number, longitude: number) {
@@ -63,9 +63,7 @@ export async function GET() {
 
   const { data, error } = await supabase
     .from("support_locations")
-    .select(
-      "id,name,description,district,address,latitude,longitude,phone,website,province,sector,cell,facility_type,services,description_rw,description_en,description_fr,source_name,source_url,source_verified_at,facility_code"
-    )
+    .select("*")
     .eq("is_verified", true)
     .eq("is_published", true)
     .not("latitude", "is", null)

@@ -38,7 +38,7 @@ export default function HelpMapPage() {
               <a href="#ikarita" className="inline-flex items-center rounded-xl bg-[#264653] px-5 py-3.5 font-bold text-white shadow-sm shadow-[#264653]/15 transition hover:-translate-y-0.5 hover:bg-[#2A9D8F]">Shakisha ku ikarita <span className="ml-2">↓</span></a>
               <a href="https://www.moh.gov.rw/affiliates-teaching-hospitals/hospitals" target="_blank" rel="noopener noreferrer" className="inline-flex items-center rounded-xl border border-[#74D3CE] bg-white px-5 py-3.5 font-bold text-[#264653] transition hover:bg-[#D1F4F2]">Ibitaro byemewe ↗</a>
             </div>
-            <p className="mt-5 text-xs font-medium leading-5 text-[#60777D]">Ikarita ikoresha amakuru y'ibigo by'ubuzima n'amasoko ya Leta; hamagara ikigo mbere yo kugisura wemeze serivisi zihari.</p>
+            <p className="mt-5 text-xs font-medium leading-5 text-[#60777D]">Ikarita ikoresha amakuru yemejwe kandi yatangajwe muri database ya E-Kizere. Hamagara ikigo mbere yo kugisura wemeze serivisi zihari.</p>
           </div>
           <div className="relative">
             <div className="absolute -inset-3 rounded-[2rem] bg-[#D1F4F2] " />
@@ -68,10 +68,10 @@ export default function HelpMapPage() {
           <div className="border-b border-[#D1F4F2] bg-white p-5 sm:p-7">
             <p className="text-xs font-extrabold uppercase tracking-widest text-[#2A9D8F]">Ikarita y'u Rwanda</p>
             <h2 className="mt-2 text-2xl font-black md:text-3xl">Shaka ubufasha bwa mental health mu Rwanda</h2>
-            <p className="mt-2 max-w-3xl text-sm leading-6 text-gray-600">Ikarita ihuza ibitaro by'Akarere, ibigo by'icyitegererezo, ibigo byihariye bya mental health n'ibigo nderabuzima. Shakisha izina, hitamo Akarere cyangwa ubwoko bw'ikigo, hanyuma ukande ku kadomo urebe aho giherereye n'icyerekezo.</p>
+            <p className="mt-2 max-w-3xl text-sm leading-6 text-gray-600">Ikarita yerekana ibigo biri muri database ya E-Kizere byagenzuwe kandi byatangajwe. Shakisha izina ry'ikigo cyangwa serivisi gitanga, hitamo Akarere cyangwa ubwoko bw'ikigo, hanyuma ukande ku kadomo urebe amakuru n'aho giherereye.</p>
           </div>
           <div className="p-4 sm:p-6"><RwandaFacilitiesMap /></div>
-          <div className="border-t border-[#D1F4F2] bg-[#F5FFFE] p-4 text-xs leading-5 text-gray-600">Inkomoko: <a className="font-bold underline" href="https://facilities.moh.gov.rw/facilities" target="_blank" rel="noopener noreferrer">Rwanda Master Health Facility Registry</a>, <a className="font-bold underline" href="https://www.rbc.gov.rw/locate-our-services" target="_blank" rel="noopener noreferrer">RBC — Locate our services</a> na Rwanda Health Facilities GIS. Amakuru y'ubwoko bwa serivisi ashobora guhinduka; hamagara ikigo mbere yo kugisura.</div>
+          <div className="border-t border-[#D1F4F2] bg-[#F5FFFE] p-4 text-xs leading-5 text-gray-600">Inkomoko: database ya E-Kizere. Ikarita yerekana gusa ibigo byagenzuwe kandi byatangajwe; amakuru ashobora guhinduka, bityo hamagara ikigo mbere yo kugisura.</div>
         </section>
 
         <details className="mt-8 rounded-2xl border border-[#D1F4F2] bg-white p-4">

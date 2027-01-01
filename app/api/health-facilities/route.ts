@@ -35,7 +35,8 @@ function validCoordinates(latitude: number, longitude: number) {
 }
 
 function classify(type: string, services: string[]) {
-  if (services.some((service) => /mental health|psych|ubuzima bwo mu mutwe/i.test(service))) {
+  if (/mental health|psych|ubuzima bwo mu mutwe/i.test(type) ||
+      services.some((service) => /mental health|psych|ubuzima bwo mu mutwe/i.test(service))) {
     return "Ikigo gitanga serivisi za mental health";
   }
   if (/district/i.test(type)) return "Ibitaro by'Akarere";

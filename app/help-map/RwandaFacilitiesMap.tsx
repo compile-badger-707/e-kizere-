@@ -32,6 +32,8 @@ type Facility = {
 type LeafletMap = {
   setView(center: [number, number], zoom: number): LeafletMap;
   flyTo(center: [number, number], zoom: number, options?: { duration?: number }): LeafletMap;
+  invalidateSize(options?: { pan?: boolean }): LeafletMap;
+  remove(): void;
 };
 type LeafletLayer = { addTo(map: LeafletMap): LeafletLayer };
 type LeafletLayerGroup = { addTo(map: LeafletMap): LeafletLayerGroup; clearLayers(): void };
@@ -157,6 +159,7 @@ export default function RwandaFacilitiesMap() {
       L.control.scale({ metric: true, imperial: false, position: "bottomleft" }).addTo(map);
       mapInstance.current = map;
       markersLayer.current = L.layerGroup().addTo(map);
+      window.setTimeout(() => map.invalidateSize({ pan: false }), 150);
       setMapReady(true);
     };
     addCss();
@@ -174,7 +177,13 @@ export default function RwandaFacilitiesMap() {
         document.body.appendChild(script);
       }
     }
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+      mapInstance.current?.remove();
+      mapInstance.current = null;
+      markersLayer.current = null;
+      markerRefs.current.clear();
+    };
   }, []);
 
   const availableDistricts = useMemo(

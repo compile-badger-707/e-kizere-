@@ -141,7 +141,7 @@ export default function RwandaFacilitiesMap() {
       const L = window.L;
       const map = L.map(mapElement.current, { scrollWheelZoom: true, zoomControl: true, preferCanvas: true }).setView([-1.94, 29.87], 8);
       const satellite = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
-        attribution: "Tiles &copy; Esri — Source: Esri, Maxar, Earthstar Geographics", maxZoom: 19,
+        attribution: "Tiles &copy; Esri — Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community", maxZoom: 19,
       });
       const street = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
         attribution: "Tiles &copy; Esri — Sources: Esri, HERE, Garmin, USGS, Intermap, INCREMENT P, NRCAN, Esri Japan, METI, and the GIS User Community",
@@ -153,7 +153,7 @@ export default function RwandaFacilitiesMap() {
       // Start with aerial imagery so users get a real-world overview of Rwanda.
       satellite.addTo(map);
       L.control.layers(
-        { "Ifoto yo mu kirere": satellite, "Ikarita isanzwe": street },
+        { "Satellite / Ifoto yo mu kirere / Vue satellite": satellite, "Street map / Ikarita isanzwe / Carte": street },
         undefined,
         { position: "topright", collapsed: false }
       ).addTo(map);

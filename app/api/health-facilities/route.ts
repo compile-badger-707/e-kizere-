@@ -43,7 +43,7 @@ function classify(type: string, services: string[]) {
     return "Ibitaro by'icyitegererezo / ibyoherezwa";
   }
   if (/hospital/i.test(type)) return "Ibitaro";
-  return "Ikigo nderabuzima";
+  return "Ikigo cy'ubuzima";
 }
 
 export async function GET() {
@@ -86,7 +86,7 @@ export async function GET() {
     if (!item.name?.trim() || !item.district?.trim() || !validCoordinates(latitude, longitude)) return [];
 
     const services = Array.isArray(item.services) ? item.services.filter((value) => typeof value === "string") : [];
-    const type = item.facility_type?.trim() || "Health facility";
+    const type = item.facility_type?.trim() || "Ikigo cy'ubuzima";
 
     return [{
       id: item.id,

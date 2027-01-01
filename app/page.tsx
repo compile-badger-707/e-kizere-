@@ -41,14 +41,38 @@ export default function HomePage() {
         {menuOpen && <nav className="mx-auto mt-2 grid max-w-7xl gap-1 rounded-2xl border border-[#D1F4F2] bg-white p-3 shadow-xl sm:hidden">{[...nav,["/professional-support","Support"],["/companion","AI Companion"],["/login","Log in"],["/signup","Sign up"]].map(([href,label])=><Link key={href} href={href} onClick={()=>setMenuOpen(false)} className="rounded-xl px-4 py-3 text-sm font-bold hover:bg-[#F5FFFE]">{label} →</Link>)}</nav>}
       </header>
 
-      <section className="relative isolate flex min-h-[760px] items-center overflow-hidden bg-[#264653] pb-20 pt-36 text-white md:min-h-[800px]">
-        <div className="absolute inset-0 -z-10"><img src="/images/services/friendship.jpg" alt="Young people sharing a supportive moment" className="h-full w-full object-cover object-center" fetchPriority="high"/><div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(19,53,61,.96)_0%,rgba(26,78,80,.88)_38%,rgba(38,70,83,.42)_72%,rgba(15,35,42,.2)_100%)]"/><div className="absolute inset-0 bg-gradient-to-t from-[#173943]/70 via-transparent to-[#173943]/20"/></div>
-        <div className="pointer-events-none absolute -right-24 top-36 h-80 w-80 rounded-full border border-white/15 animate-kizere-float"/><div className="pointer-events-none absolute right-[18%] top-48 h-40 w-40 rounded-full bg-[#74D3CE]/15 blur-3xl"/>
-        <div className="mx-auto grid w-full max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.15fr_.85fr]">
-          <div className="animate-kizere-in"><span className="inline-flex rounded-full border border-white/30 bg-white/10 px-4 py-2 text-[10px] font-extrabold uppercase tracking-[.2em] text-[#D1F4F2] backdrop-blur-md">{c.eyebrow}</span><h1 className="mt-7 max-w-3xl text-5xl font-black leading-[1.06] tracking-[-.045em] sm:text-6xl lg:text-7xl">{c.headline}</h1><p className="mt-6 max-w-2xl text-base leading-8 text-white/85 sm:text-lg">{c.intro}</p><div className="mt-9 flex flex-wrap gap-3"><a href="#services" className="rounded-full bg-[#74D3CE] px-7 py-4 text-sm font-extrabold text-[#173943] shadow-xl shadow-black/15 transition hover:-translate-y-1 hover:bg-white">{c.primary} <span aria-hidden="true">↗</span></a><Link href="/help-map" className="rounded-full border border-white/45 bg-white/10 px-7 py-4 text-sm font-bold text-white backdrop-blur-md transition hover:bg-white/20">{c.secondary}</Link></div><div className="mt-10 flex items-center gap-3 text-xs font-semibold text-white/80"><span className="grid h-9 w-9 place-items-center rounded-full bg-white/15 text-lg">♡</span>{c.trust}</div></div>
-          <div className="hidden lg:block"><div className="kizere-glass animate-kizere-float ml-auto max-w-sm rounded-[2rem] p-6 text-[#264653]"><div className="flex items-center gap-3"><span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#D1F4F2] text-2xl text-[#2A9D8F]">✦</span><div><p className="text-sm font-black">{c.photoLabel}</p><p className="mt-1 text-xs text-[#60777D]">E-Kizere · Rwanda</p></div></div><p className="mt-5 text-sm leading-7 text-[#45656B]">{c.photoText}</p><div className="mt-5 h-1.5 overflow-hidden rounded-full bg-[#D1F4F2]"><div className="h-full w-2/3 rounded-full bg-[#2A9D8F]"/></div></div></div>
+      <section className="bg-[#264653] px-5 pb-16 pt-32 text-[#F5FFFE] sm:px-8 lg:pb-20 lg:pt-40">
+        <div className="mx-auto grid w-full max-w-7xl items-center gap-10 lg:grid-cols-[1.05fr_.95fr] lg:gap-14">
+          <div className="max-w-3xl">
+            <p className="text-xs font-extrabold uppercase tracking-[.2em] text-[#74D3CE]">{c.eyebrow}</p>
+            <h1 className="mt-6 text-4xl font-black leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">{c.headline}</h1>
+            <p className="mt-6 max-w-2xl text-base leading-8 text-[#F5FFFE] sm:text-lg">{c.intro}</p>
+            <div className="mt-8 flex flex-col gap-3 min-[420px]:flex-row">
+              <a href="#services" className="inline-flex min-h-12 items-center justify-center rounded-lg bg-[#74D3CE] px-6 py-3 text-sm font-extrabold text-[#264653] transition-colors hover:bg-[#D1F4F2]">
+                {c.primary} <span aria-hidden="true" className="ml-2">→</span>
+              </a>
+              <Link href="/help-map" className="inline-flex min-h-12 items-center justify-center rounded-lg border border-[#74D3CE] px-6 py-3 text-sm font-bold text-[#F5FFFE] transition-colors hover:bg-[#2A9D8F]">
+                {c.secondary}
+              </Link>
+            </div>
+            <p className="mt-8 flex items-center gap-3 text-sm font-semibold text-[#D1F4F2]">
+              <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#74D3CE]" />
+              {c.trust}
+            </p>
+          </div>
+          <div>
+            <img
+              src="/images/services/friendship.jpg"
+              alt="Young people sharing a supportive moment"
+              className="aspect-[4/3] w-full border border-[#74D3CE] object-cover"
+              fetchPriority="high"
+            />
+            <div className="mt-5 border-l-4 border-[#74D3CE] pl-4">
+              <p className="text-sm font-extrabold text-[#F5FFFE]">{c.photoLabel}</p>
+              <p className="mt-2 text-sm leading-7 text-[#D1F4F2]">{c.photoText}</p>
+            </div>
+          </div>
         </div>
-        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-[#F5FFFE] to-transparent"/>
       </section>
 
       <section id="services" className="relative z-10 mx-auto -mt-5 max-w-7xl px-5 pb-20 sm:px-8">

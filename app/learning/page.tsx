@@ -123,7 +123,7 @@ export default function LearningPage() {
     <main className="min-h-screen overflow-hidden bg-kizere-cream">
 
 
-      <section className="relative overflow-hidden bg-gradient-to-br from-kizere-cream via-kizere-mint to-white px-5 py-16 md:py-24">
+      <section className="relative overflow-hidden bg-[#F5FFFE] px-5 py-16 md:py-24">
         <div className="mx-auto max-w-5xl animate-kizere-in text-center">
           <PhotoBanner
             className="mb-8"
@@ -161,7 +161,7 @@ export default function LearningPage() {
             const isOpen = openLesson === lesson.id;
             const isCompleted = completed.includes(lesson.id);
             return (
-              <article key={lesson.id} className="kizere-card overflow-hidden rounded-2xl border border-kizere-mint/80 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+              <article key={lesson.id} className="kizere-card overflow-hidden rounded-2xl border border-kizere-mint/80 bg-white shadow-sm transition duration-300  hover:shadow-sm">
                 <div className="p-6">
                   <div className="flex items-start justify-between gap-3">
                     <span className="text-4xl" aria-hidden="true">{lesson.icon}</span>

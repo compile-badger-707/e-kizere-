@@ -51,23 +51,19 @@ button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
 .animate-kizere-in { animation: kizere-fade-up .7s cubic-bezier(.2,.7,.2,1) both; }
 .animate-kizere-float { animation: kizere-float 6s ease-in-out infinite; }
 .kizere-glass {
-  background: rgba(255,255,255,.78);
-  border: 1px solid rgba(255,255,255,.72);
-  box-shadow: var(--kizere-shadow);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: #FFFFFF;
+  border: 1px solid var(--kizere-border);
+  box-shadow: 0 4px 14px rgba(38, 70, 83, .04);
 }
 .kizere-card {
   border: 1px solid var(--kizere-border);
-  border-radius: 1.5rem;
-  background: rgba(255,255,255,.92);
-  box-shadow: 0 8px 28px rgba(38,70,83,.045);
-  transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+  border-radius: .75rem;
+  background: #FFFFFF;
+  box-shadow: 0 2px 10px rgba(38,70,83,.035);
+  transition: border-color .2s ease;
 }
 .kizere-card:hover {
-  transform: translateY(-5px);
   border-color: rgba(42,157,143,.38);
-  box-shadow: 0 20px 45px rgba(38,70,83,.11);
 }
 .kizere-photo {
   overflow: hidden;

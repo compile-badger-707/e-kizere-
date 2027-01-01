@@ -46,7 +46,7 @@ export default function CommunityPage() {
 
   return (
     <main className="min-h-screen overflow-hidden bg-[#F5FFFE] text-[#264653]">
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#D1F4F2] via-[#F5FFFE] to-white px-5 py-16 md:py-24">
+      <section className="relative overflow-hidden bg-[#F5FFFE] px-5 py-16 md:py-24">
         <div className="relative mx-auto max-w-6xl animate-kizere-in">
           <p className="text-sm font-extrabold uppercase tracking-widest text-[#2A9D8F]">{t("Inkingi ya mbere · E-Kizere", "First pillar · E-Kizere", "Premier pilier · E-Kizere")}</p>
           <h1 className="mt-4 max-w-3xl text-4xl font-black tracking-tight md:text-6xl">E-Kizere Community</h1>
@@ -63,7 +63,7 @@ export default function CommunityPage() {
         </div>
         <div className="mt-7 grid gap-4 sm:grid-cols-2">
           {principles.map((item, index) => (
-            <article key={item.title[0]} className="kizere-card rounded-2xl border border-[#D1F4F2] bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg md:p-7">
+            <article key={item.title[0]} className="kizere-card rounded-2xl border border-[#D1F4F2] bg-white p-6 shadow-sm transition duration-300  hover:shadow-sm md:p-7">
               <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#D1F4F2] text-sm font-black text-[#176E67]">0{index + 1}</span>
               <h3 className="mt-4 text-lg font-extrabold">{item.title[lang === "en" ? 1 : lang === "fr" ? 2 : 0]}</h3>
               <p className="mt-3 leading-7 text-[#60777D]">{item.body[lang === "en" ? 1 : lang === "fr" ? 2 : 0]}</p>
@@ -73,12 +73,12 @@ export default function CommunityPage() {
 
         <CommunityFeed />
 
-        <div className="kizere-glass mt-12 rounded-3xl bg-[#264653] p-7 text-white shadow-xl md:p-10">
+        <div className="kizere-glass mt-12 rounded-xl bg-[#264653] p-7 text-white shadow-sm md:p-10">
           <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#74D3CE]">{t("Nturi wenyine", "You are not alone", "Vous n’êtes pas seul")}</p>
           <h2 className="mt-2 text-2xl font-black">{t("Hari intambwe ushobora gutera uyu munsi.", "There is a step you can take today.", "Vous pouvez faire un premier pas aujourd’hui.")}</h2>
           <p className="mt-3 max-w-2xl leading-7 text-[#D1F4F2]">{t("Niba ukeneye kuvuga ku kibazo kigukomereye, ushobora gusoma amakuru ya E-Kizere HER, kuganira na AI Companion cyangwa gushaka ikigo cy'ubufasha kiri hafi yawe.", "If something is weighing on you, explore E-Kizere HER, use the AI Companion or look for a support facility near you.", "Si quelque chose vous pèse, découvrez E-Kizere HER, utilisez l’assistant IA ou recherchez un établissement de soutien près de chez vous.")}</p>
           <div className="mt-5 flex flex-wrap gap-3">
-            <Link href="/her" className="rounded-xl bg-white px-5 py-3 text-sm font-bold text-[#264653] transition hover:-translate-y-0.5 hover:bg-[#D1F4F2]">E-Kizere HER</Link>
+            <Link href="/her" className="rounded-xl bg-white px-5 py-3 text-sm font-bold text-[#264653] transition hover:bg-[#D1F4F2]">E-Kizere HER</Link>
             <Link href="/companion" className="rounded-xl border border-white/50 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/10">AI Companion</Link>
             <Link href="/help-map" className="rounded-xl border border-white/50 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/10">Help Map</Link>
           </div>

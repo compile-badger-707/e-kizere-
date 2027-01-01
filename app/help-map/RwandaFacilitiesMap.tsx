@@ -29,7 +29,31 @@ type Facility = {
   curated?: boolean;
 };
 
-declare global { interface Window { L?: any; } }
+type LeafletMap = {
+  setView(center: [number, number], zoom: number): LeafletMap;
+  flyTo(center: [number, number], zoom: number, options?: { duration?: number }): LeafletMap;
+};
+type LeafletLayer = { addTo(map: LeafletMap): LeafletLayer };
+type LeafletLayerGroup = { addTo(map: LeafletMap): LeafletLayerGroup; clearLayers(): void };
+type LeafletMarker = {
+  on(event: string, handler: () => void): LeafletMarker;
+  bindTooltip(content: string, options?: { direction?: string; offset?: [number, number] }): LeafletMarker;
+  addTo(layer: LeafletLayerGroup): LeafletMarker;
+  openPopup(): void;
+};
+type LeafletNamespace = {
+  map(element: HTMLElement, options?: Record<string, unknown>): LeafletMap;
+  tileLayer(url: string, options?: Record<string, unknown>): LeafletLayer;
+  control: {
+    layers(baseLayers: Record<string, LeafletLayer>, overlays?: undefined, options?: Record<string, unknown>): { addTo(map: LeafletMap): void };
+    scale(options?: Record<string, unknown>): { addTo(map: LeafletMap): void };
+  };
+  layerGroup(): LeafletLayerGroup;
+  circleMarker(center: [number, number], options?: Record<string, unknown>): LeafletMarker;
+};
+type FacilityApiResponse = { facilities?: Facility[]; warning?: string | null; error?: string };
+
+declare global { interface Window { L?: LeafletNamespace; } }
 
 const districts = [
   "Bugesera","Burera","Gakenke","Gasabo","Gatsibo","Gicumbi","Gisagara","Huye","Kamonyi","Karongi",
@@ -46,9 +70,9 @@ export default function RwandaFacilitiesMap() {
   const { lang } = useLanguage();
   const t = (rw: string, en: string, fr: string) => lang === "en" ? en : lang === "fr" ? fr : rw;
   const mapElement = useRef<HTMLDivElement>(null);
-  const mapInstance = useRef<any>(null);
-  const markersLayer = useRef<any>(null);
-  const markerRefs = useRef<Map<string, any>>(new Map());
+  const mapInstance = useRef<LeafletMap | null>(null);
+  const markersLayer = useRef<LeafletLayerGroup | null>(null);
+  const markerRefs = useRef<Map<string, LeafletMarker>>(new Map());
   const [facilities, setFacilities] = useState<Facility[]>([]);
   const [query, setQuery] = useState("");
   const [district, setDistrict] = useState("Akarere kose");
@@ -75,9 +99,9 @@ export default function RwandaFacilitiesMap() {
     let cancelled = false;
     fetch("/api/health-facilities")
       .then(async (response) => {
-        let data: any;
+        let data: FacilityApiResponse;
         try {
-          data = await response.json();
+          data = (await response.json()) as FacilityApiResponse;
         } catch {
           throw new Error("Seriveri ntiyagaruye amakuru asomeka. Ongera ugerageze nyuma.");
         }
@@ -150,6 +174,12 @@ export default function RwandaFacilitiesMap() {
     }
     return () => { cancelled = true; };
   }, []);
+
+  const availableDistricts = useMemo(
+    () => [...new Set([...districts, ...facilities.map((item) => item.district?.trim()).filter((value): value is string => Boolean(value))])]
+      .sort((a, b) => a.localeCompare(b)),
+    [facilities]
+  );
 
   const filtered = useMemo(() => {
     const term = normalizeText(query);
@@ -235,7 +265,7 @@ export default function RwandaFacilitiesMap() {
         </div>
         <label className="text-sm font-bold text-[#264653]">{t("Akarere", "District", "District")}
           <select value={district} onChange={(e) => { setDistrict(e.target.value); setSelected(null); }} className="mt-2 w-full rounded-xl border border-[#D1F4F2] bg-white px-4 py-3 text-[#264653] shadow-sm outline-none transition focus:border-[#2A9D8F] focus:ring-4 focus:ring-[#74D3CE]/15">
-            <option value={"Akarere kose"}>{t("Akarere kose","All districts","Tous les districts")}</option>{districts.map((name) => <option key={name}>{name}</option>)}
+            <option value={"Akarere kose"}>{t("Akarere kose","All districts","Tous les districts")}</option>{availableDistricts.map((name) => <option key={name}>{name}</option>)}
           </select>
         </label>
         <label className="text-sm font-bold text-[#264653]">{t("Ubwoko bw’ikigo", "Facility type", "Type d’établissement")}
@@ -248,6 +278,15 @@ export default function RwandaFacilitiesMap() {
         <p className="font-bold text-[#264653]" aria-live="polite">{loading ? t("Turimo gushaka ibigo...", "Loading facilities...", "Chargement des établissements...") : t(`${filtered.length} bigo byabonetse`, `${filtered.length} facilities found`, `${filtered.length} établissements trouvés`)}</p>
         <button type="button" onClick={resetMap} className="rounded-full border border-[#2A9D8F] px-4 py-2 font-bold text-[#264653] hover:bg-[#F5FFFE]">{t("Subiza ku ntangiriro","Reset map","Réinitialiser la carte")}</button>
       </div>
+      {!loading && !error && facilities.length === 0 && (
+        <p role="status" className="mt-3 rounded-xl border border-[#D1F4F2] bg-[#F5FFFE] p-4 text-sm leading-6 text-[#264653]">
+          {t(
+            "Nta kigo kirashyirwa ku ikarita. Ikarita yerekana gusa ibigo biri muri database byagenzuwe kandi byatangajwe; ibitaragenzurwa ntibiragaragara.",
+            "No facilities are currently listed. The map only displays database records that have been verified and published; unverified records remain hidden.",
+            "Aucun établissement n’est actuellement affiché. La carte ne montre que les établissements de la base de données vérifiés et publiés ; les fiches non vérifiées restent masquées."
+          )}
+        </p>
+      )}
       {error && <p role="alert" className="mt-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-950">{error}</p>}
       {warning && !error && <p role="status" className="mt-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950">{warning} {t("Amakuru aboneka aracyagaragara ku ikarita.","Available facility data is still shown on the map.","Les données disponibles restent visibles sur la carte.")}</p>}
       <div className="kizere-photo mt-4 overflow-hidden rounded-2xl border border-[#D1F4F2] bg-white shadow-xl shadow-[#264653]/10">
